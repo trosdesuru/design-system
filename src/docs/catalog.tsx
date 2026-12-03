@@ -1,7 +1,9 @@
 import type { PropDefinition } from "@/docs/props-table";
 import type { PreviewControl } from "@/docs/preview-controls";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+).replace(/\/$/, "");
 
 export type AtomicLevel = "atom" | "molecule" | "organism" | "template";
 
@@ -23,7 +25,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "atom",
     description:
       "Elemento disparador de acciones con variantes semánticas, tamaños normalizados y estado de carga integrado.",
-    installCommand: "npx shadcn@latest add http://localhost:3000/r/button.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/button.json`,
     usageCode: `<Button variant="primary">Guardar</Button>
 <Button variant="brand">Publicar</Button>
 <Button variant="outline">Cancelar</Button>
@@ -105,7 +107,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "atom",
     description:
       "Etiqueta compacta para comunicar estados operativos, categorías o conteos.",
-    installCommand: "npx shadcn@latest add http://localhost:3000/r/badge.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/badge.json`,
     usageCode: `<Badge variant="neutral">Borrador</Badge>
 <Badge variant="brand">Nuevo</Badge>
 <Badge variant="success">Activo</Badge>
@@ -141,7 +143,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "atom",
     description:
       "Campo de entrada de texto conectado a los tokens de altura, borde y anillo de foco.",
-    installCommand: "npx shadcn@latest add http://localhost:3000/r/input.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/input.json`,
     usageCode: `<Input placeholder="Nombre del proyecto..." />
 <Input aria-invalid="true" defaultValue="Valor inválido" />
 <Input disabled placeholder="Deshabilitado" />`,
@@ -193,7 +195,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     name: "Label",
     level: "atom",
     description: "Etiqueta tipográfica vinculable a controles de entrada.",
-    installCommand: "npx shadcn@latest add http://localhost:3000/r/label.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/label.json`,
     usageCode: `<div className="flex flex-col gap-2">
   <Label htmlFor="email">Correo electrónico</Label>
   <Input id="email" type="email" placeholder="nombre@empresa.com" />
@@ -227,8 +229,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "atom",
     description:
       "Divisor estructural horizontal o vertical basado en el borde semántico.",
-    installCommand:
-      "npx shadcn@latest add http://localhost:3000/r/separator.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/separator.json`,
     usageCode: `<div className="space-y-3">
   <p className="text-sm">Sección superior</p>
   <Separator />
@@ -258,7 +259,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "molecule",
     description:
       "Superficie modular compuesta por cabecera, título, descripción, contenido y pie.",
-    installCommand: "npx shadcn@latest add http://localhost:3000/r/card.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/card.json`,
     usageCode: `<Card className="max-w-md">
   <CardHeader>
     <CardTitle>Nueva integración</CardTitle>
@@ -307,8 +308,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "molecule",
     description:
       "Tarjeta de métrica clave (KPI) con soporte para icono, variación porcentual y tendencia semántica.",
-    installCommand:
-      "npx shadcn@latest add http://localhost:3000/r/stat-card.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/stat-card.json`,
     usageCode: `<StatCard
   title="Ingresos mensuales"
   value="24.580 €"
@@ -380,8 +380,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "molecule",
     description:
       "Campo de formulario accesible que enlaza etiqueta, input, texto descriptivo y validación de errores.",
-    installCommand:
-      "npx shadcn@latest add http://localhost:3000/r/form-field.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/form-field.json`,
     usageCode: `<FormField
   label="Nombre de la organización"
   placeholder="Ej. Moventis Tech"
@@ -453,8 +452,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "molecule",
     description:
       "Contenedor centrado para estados sin datos, resultados vacíos o flujos de bienvenida.",
-    installCommand:
-      "npx shadcn@latest add http://localhost:3000/r/empty-state.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/empty-state.json`,
     usageCode: `<EmptyState
   icon={<IconFolderOff className="size-6" />}
   title="No hay proyectos creados"
@@ -525,8 +523,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "organism",
     description:
       "Navegación lateral componible con estado colapsable en escritorio, drawer accesible en móvil y soporte asChild para enlaces.",
-    installCommand:
-      "npx shadcn@latest add http://localhost:3000/r/sidebar.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/sidebar.json`,
     usageCode: `<SidebarProvider>
   <Sidebar>
     <SidebarHeader>ACME CORP</SidebarHeader>
@@ -590,8 +587,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "organism",
     description:
       "Tabla de datos genérica fuertemente tipada (DataTable<TData>) con filtrado en tiempo real, ordenación por columnas, celdas personalizadas y paginación.",
-    installCommand:
-      "npx shadcn@latest add http://localhost:3000/r/data-table.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/data-table.json`,
     usageCode: `const columns: ColumnDef<User>[] = [
   { id: "name", header: "Nombre", accessorKey: "name", sortable: true },
   { id: "status", header: "Estado", cell: (row) => <Badge>{row.status}</Badge> },
@@ -669,8 +665,7 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
     level: "template",
     description:
       "Esqueleto estructural completo que orquesta Sidebar, barra superior sticky con SidebarTrigger y contenedor principal fluido.",
-    installCommand:
-      "npx shadcn@latest add http://localhost:3000/r/dashboard-shell.json",
+    installCommand: `npx shadcn@latest add ${SITE_URL}/r/dashboard-shell.json`,
     usageCode: `<DashboardShell
   sidebar={<AppSidebar />}
   topbar={<TopbarActions />}
