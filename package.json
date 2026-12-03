@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
+    "prebuild": "shadcn build",
     "build": "next build",
     "build:registry": "shadcn build",
     "start": "next start",

@@ -1,6 +1,8 @@
 import type { PropDefinition } from "@/docs/props-table";
 import type { PreviewControl } from "@/docs/preview-controls";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export type AtomicLevel = "atom" | "molecule" | "organism" | "template";
 
 export interface ComponentDoc {
@@ -32,7 +34,14 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
         type: "select",
         key: "variant",
         label: "variant",
-        options: ["primary", "brand", "secondary", "outline", "ghost", "destructive"],
+        options: [
+          "primary",
+          "brand",
+          "secondary",
+          "outline",
+          "ghost",
+          "destructive",
+        ],
         defaultValue: "primary",
       },
       {
@@ -72,13 +81,15 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
         name: "size",
         type: '"sm" | "md" | "lg" | "icon"',
         defaultValue: '"md"',
-        description: "Controla la altura y espaciado interno según los tokens de control.",
+        description:
+          "Controla la altura y espaciado interno según los tokens de control.",
       },
       {
         name: "isLoading",
         type: "boolean",
         defaultValue: "false",
-        description: "Muestra un indicador giratorio y bloquea la interacción automáticamente.",
+        description:
+          "Muestra un indicador giratorio y bloquea la interacción automáticamente.",
       },
       {
         name: "disabled",
@@ -159,13 +170,15 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
         name: "type",
         type: "React.HTMLInputTypeAttribute",
         defaultValue: '"text"',
-        description: "Tipo nativo del campo HTML (text, email, password, number, etc.).",
+        description:
+          "Tipo nativo del campo HTML (text, email, password, number, etc.).",
       },
       {
         name: "aria-invalid",
         type: 'boolean | "true" | "false"',
         defaultValue: "undefined",
-        description: "Activa el borde y anillo de foco en color de error semántico.",
+        description:
+          "Activa el borde y anillo de foco en color de error semántico.",
       },
       {
         name: "disabled",
@@ -203,7 +216,8 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
       {
         name: "htmlFor",
         type: "string",
-        description: "ID del elemento de formulario asociado para mejorar accesibilidad y área de clic.",
+        description:
+          "ID del elemento de formulario asociado para mejorar accesibilidad y área de clic.",
       },
     ],
   },
@@ -349,12 +363,14 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
       {
         name: "trend",
         type: '{ value: string; direction: "up" | "down" | "neutral"; label?: string }',
-        description: "Configuración del badge de variación porcentual y dirección.",
+        description:
+          "Configuración del badge de variación porcentual y dirección.",
       },
       {
         name: "description",
         type: "string",
-        description: "Texto secundario alternativo cuando no se define trend.label.",
+        description:
+          "Texto secundario alternativo cuando no se define trend.label.",
       },
     ],
   },
@@ -408,7 +424,8 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
       {
         name: "description",
         type: "string",
-        description: "Texto de ayuda mostrado debajo del campo cuando no hay error.",
+        description:
+          "Texto de ayuda mostrado debajo del campo cuando no hay error.",
       },
       {
         name: "error",
@@ -419,12 +436,14 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
         name: "required",
         type: "boolean",
         defaultValue: "false",
-        description: "Añade indicador visual obligatorio y atributo HTML required.",
+        description:
+          "Añade indicador visual obligatorio y atributo HTML required.",
       },
       {
         name: "containerClassName",
         type: "string",
-        description: "Clases personalizadas para el contenedor externo del campo.",
+        description:
+          "Clases personalizadas para el contenedor externo del campo.",
       },
     ],
   },
@@ -483,12 +502,14 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
       {
         name: "icon",
         type: "React.ReactNode",
-        description: "Elemento gráfico superior dentro de un contenedor circular.",
+        description:
+          "Elemento gráfico superior dentro de un contenedor circular.",
       },
       {
         name: "action",
         type: "React.ReactNode",
-        description: "Botón o grupo de acciones principales para revertir el estado vacío.",
+        description:
+          "Botón o grupo de acciones principales para revertir el estado vacío.",
       },
       {
         name: "bordered",
@@ -532,29 +553,34 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
         name: "defaultCollapsed",
         type: "boolean",
         defaultValue: "false",
-        description: "Prop de SidebarProvider para iniciar colapsada en escritorio.",
+        description:
+          "Prop de SidebarProvider para iniciar colapsada en escritorio.",
       },
       {
         name: "icon",
         type: "React.ReactNode",
-        description: "Prop de SidebarItem para el icono alineado a la izquierda.",
+        description:
+          "Prop de SidebarItem para el icono alineado a la izquierda.",
       },
       {
         name: "active",
         type: "boolean",
         defaultValue: "false",
-        description: "Prop de SidebarItem que resalta la ruta o sección activa.",
+        description:
+          "Prop de SidebarItem que resalta la ruta o sección activa.",
       },
       {
         name: "badge",
         type: "React.ReactNode",
-        description: "Prop de SidebarItem para indicadores numéricos o de estado.",
+        description:
+          "Prop de SidebarItem para indicadores numéricos o de estado.",
       },
       {
         name: "asChild",
         type: "boolean",
         defaultValue: "false",
-        description: "Delega el renderizado al elemento hijo (por ejemplo, <Link>).",
+        description:
+          "Delega el renderizado al elemento hijo (por ejemplo, <Link>).",
       },
     ],
   },
@@ -609,7 +635,8 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
         name: "columns",
         type: "ColumnDef<TData>[]",
         required: true,
-        description: "Definición de cabeceras, claves de acceso, ordenación y celdas custom.",
+        description:
+          "Definición de cabeceras, claves de acceso, ordenación y celdas custom.",
       },
       {
         name: "searchKey",
@@ -626,7 +653,8 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
         name: "isLoading",
         type: "boolean",
         defaultValue: "false",
-        description: "Renderiza filas esqueleto animadas durante la carga de datos.",
+        description:
+          "Renderiza filas esqueleto animadas durante la carga de datos.",
       },
       {
         name: "onRowClick",
@@ -662,12 +690,14 @@ export const COMPONENT_CATALOG: ComponentDoc[] = [
         name: "sidebar",
         type: "React.ReactNode",
         required: true,
-        description: "Instancia del organismo Sidebar que ocupa el lateral izquierdo.",
+        description:
+          "Instancia del organismo Sidebar que ocupa el lateral izquierdo.",
       },
       {
         name: "topbar",
         type: "React.ReactNode",
-        description: "Contenido derecho de la cabecera sticky junto al SidebarTrigger.",
+        description:
+          "Contenido derecho de la cabecera sticky junto al SidebarTrigger.",
       },
       {
         name: "defaultCollapsed",
