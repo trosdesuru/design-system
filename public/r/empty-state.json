@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "EmptyState",
+  "description": "Molécula para comunicar ausencia de datos o estados iniciales con acción principal.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/registry/molecules/empty-state/empty-state.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/lib/cn\";\n\nexport interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {\n  icon?: React.ReactNode;\n  title: string;\n  description?: string;\n  action?: React.ReactNode;\n  bordered?: boolean;\n}\n\nexport function EmptyState({\n  icon,\n  title,\n  description,\n  action,\n  bordered = true,\n  className,\n  ...props\n}: Readonly<EmptyStateProps>) {\n  return (\n    <div\n      data-slot=\"empty-state\"\n      className={cn(\n        \"flex flex-col items-center justify-center rounded-surface px-6 py-12 text-center\",\n        bordered && \"border border-dashed border-border-strong bg-surface/50\",\n        className,\n      )}\n      {...props}\n    >\n      {icon && (\n        <div\n          data-slot=\"empty-state-icon\"\n          className=\"mb-4 flex size-12 items-center justify-center rounded-full bg-subtle text-ink-secondary\"\n        >\n          {icon}\n        </div>\n      )}\n\n      <h3\n        data-slot=\"empty-state-title\"\n        className=\"text-base font-semibold tracking-tight text-ink-primary\"\n      >\n        {title}\n      </h3>\n\n      {description && (\n        <p\n          data-slot=\"empty-state-description\"\n          className=\"mt-1.5 max-w-sm text-sm text-ink-secondary\"\n        >\n          {description}\n        </p>\n      )}\n\n      {action && (\n        <div\n          data-slot=\"empty-state-action\"\n          className=\"mt-6 flex items-center gap-3\"\n        >\n          {action}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

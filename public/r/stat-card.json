@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card",
+  "title": "StatCard",
+  "description": "Molécula KPI con valor principal, icono opcional e indicador de tendencia.",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "cn",
+    "card",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "src/registry/molecules/stat-card/stat-card.tsx",
+      "content": "import * as React from \"react\";\nimport {\n  IconTrendingUp,\n  IconTrendingDown,\n  IconMinus,\n} from \"@tabler/icons-react\";\nimport { cn } from \"@/registry/lib/cn\";\nimport {\n  Card,\n  CardHeader,\n  CardTitle,\n  CardContent,\n} from \"@/registry/molecules/card/card\";\nimport { Badge } from \"@/registry/atoms/badge/badge\";\n\nexport type TrendDirection = \"up\" | \"down\" | \"neutral\";\n\nexport interface StatTrend {\n  value: string;\n  direction: TrendDirection;\n  label?: string;\n}\n\nexport interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  title: string;\n  value: string | number;\n  icon?: React.ReactNode;\n  trend?: StatTrend;\n  description?: string;\n}\n\nconst TREND_CONFIG: Record<\n  TrendDirection,\n  {\n    variant: \"success\" | \"danger\" | \"neutral\";\n    Icon: React.ComponentType<{ className?: string }>;\n  }\n> = {\n  up: { variant: \"success\", Icon: IconTrendingUp },\n  down: { variant: \"danger\", Icon: IconTrendingDown },\n  neutral: { variant: \"neutral\", Icon: IconMinus },\n};\n\nexport function StatCard({\n  title,\n  value,\n  icon,\n  trend,\n  description,\n  className,\n  ...props\n}: Readonly<StatCardProps>) {\n  const trendMeta = trend ? TREND_CONFIG[trend.direction] : null;\n  const TrendIcon = trendMeta?.Icon;\n\n  return (\n    <Card\n      data-slot=\"stat-card\"\n      className={cn(\"flex flex-col justify-between\", className)}\n      {...props}\n    >\n      <CardHeader className=\"flex-row items-center justify-between space-y-0 pb-2\">\n        <CardTitle className=\"text-sm font-medium text-ink-secondary\">\n          {title}\n        </CardTitle>\n        {icon && (\n          <span\n            data-slot=\"stat-card-icon\"\n            className=\"flex size-8 items-center justify-center rounded-control bg-subtle text-ink-secondary\"\n          >\n            {icon}\n          </span>\n        )}\n      </CardHeader>\n\n      <CardContent className=\"space-y-2\">\n        <div\n          data-slot=\"stat-card-value\"\n          className=\"text-2xl font-bold tracking-tight text-ink-primary\"\n        >\n          {value}\n        </div>\n\n        {(trend || description) && (\n          <div\n            data-slot=\"stat-card-footer\"\n            className=\"flex flex-wrap items-center gap-2 text-xs text-ink-secondary\"\n          >\n            {trend && trendMeta && TrendIcon && (\n              <Badge variant={trendMeta.variant}>\n                <TrendIcon className=\"size-3.5\" />\n                <span>{trend.value}</span>\n              </Badge>\n            )}\n            <span>{trend?.label ?? description}</span>\n          </div>\n        )}\n      </CardContent>\n    </Card>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Átomo de acción con variantes semánticas y estado de carga.",
+  "dependencies": [
+    "class-variance-authority",
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/registry/atoms/button/button.tsx",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { IconLoader2 } from \"@tabler/icons-react\";\nimport { cn } from \"@/registry/lib/cn\";\n\nconst buttonVariants = cva(\n  \"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50 cursor-pointer\",\n  {\n    variants: {\n      variant: {\n        primary: \"bg-accent-primary text-accent-primary-fg hover:opacity-90\",\n        brand: \"bg-accent-brand text-accent-brand-fg hover:opacity-90\",\n        secondary: \"bg-subtle text-ink-primary hover:bg-border-default\",\n        outline:\n          \"border border-border-default bg-canvas text-ink-primary hover:bg-subtle\",\n        ghost: \"text-ink-primary hover:bg-subtle\",\n        destructive: \"bg-status-danger text-status-danger-fg hover:opacity-90\",\n      },\n      size: {\n        sm: \"h-control-sm px-3 text-xs\",\n        md: \"h-control-md px-4\",\n        lg: \"h-control-lg px-6 text-base\",\n        icon: \"h-control-md w-control-md p-0\",\n      },\n    },\n    defaultVariants: {\n      variant: \"primary\",\n      size: \"md\",\n    },\n  },\n);\n\nexport interface ButtonProps\n  extends\n    React.ButtonHTMLAttributes<HTMLButtonElement>,\n    VariantProps<typeof buttonVariants> {\n  isLoading?: boolean;\n}\n\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(\n  (\n    {\n      className,\n      variant,\n      size,\n      isLoading = false,\n      disabled,\n      children,\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <button\n        ref={ref}\n        data-slot=\"button\"\n        disabled={disabled || isLoading}\n        className={cn(buttonVariants({ variant, size }), className)}\n        {...props}\n      >\n        {isLoading && (\n          <IconLoader2\n            data-slot=\"button-spinner\"\n            className=\"size-4 animate-spin\"\n            aria-hidden=\"true\"\n          />\n        )}\n        {children}\n      </button>\n    );\n  },\n);\nButton.displayName = \"Button\";\n\nexport { buttonVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

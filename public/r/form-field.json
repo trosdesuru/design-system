@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-field",
+  "title": "FormField",
+  "description": "Molécula de campo de formulario accesible que combina Label, Input y mensajes de error.",
+  "registryDependencies": [
+    "cn",
+    "label",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "src/registry/molecules/form-field/form-field.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/lib/cn\";\nimport { Label } from \"@/registry/atoms/label/label\";\nimport { Input, type InputProps } from \"@/registry/atoms/input/input\";\n\nexport interface FormFieldProps extends InputProps {\n  label: string;\n  description?: string;\n  error?: string;\n  containerClassName?: string;\n}\n\nexport const FormField = React.forwardRef<HTMLInputElement, FormFieldProps>(\n  (\n    {\n      id,\n      label,\n      description,\n      error,\n      required,\n      disabled,\n      containerClassName,\n      className,\n      ...props\n    },\n    ref,\n  ) => {\n    const generatedId = React.useId();\n    const fieldId = id ?? generatedId;\n    const messageId = `${fieldId}-message`;\n    const hasMessage = Boolean(error || description);\n\n    return (\n      <div\n        data-slot=\"form-field\"\n        className={cn(\"flex w-full flex-col gap-1.5\", containerClassName)}\n      >\n        <Label\n          htmlFor={fieldId}\n          className={cn(disabled && \"cursor-not-allowed opacity-70\")}\n        >\n          <span>{label}</span>\n          {required && (\n            <span aria-hidden=\"true\" className=\"ml-1 text-status-danger\">\n              *\n            </span>\n          )}\n        </Label>\n\n        <Input\n          ref={ref}\n          id={fieldId}\n          required={required}\n          disabled={disabled}\n          aria-invalid={Boolean(error) || undefined}\n          aria-describedby={hasMessage ? messageId : undefined}\n          className={className}\n          {...props}\n        />\n\n        {error ? (\n          <p\n            id={messageId}\n            role=\"alert\"\n            data-slot=\"form-field-error\"\n            className=\"text-xs font-medium text-status-danger\"\n          >\n            {error}\n          </p>\n        ) : description ? (\n          <p\n            id={messageId}\n            data-slot=\"form-field-description\"\n            className=\"text-xs text-ink-secondary\"\n          >\n            {description}\n          </p>\n        ) : null}\n      </div>\n    );\n  },\n);\nFormField.displayName = \"FormField\";\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
