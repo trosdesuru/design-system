@@ -1,0 +1,194 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "mi-ds",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "Class Name Utility",
+      "description": "Utilidad clsx + tailwind-merge para fusionar clases sin conflictos.",
+      "files": [
+        {
+          "path": "src/registry/lib/cn.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "Design System Tokens",
+      "description": "Variables CSS primitivas, semánticas (Light/Dark) y tokens de componente.",
+      "files": [
+        {
+          "path": "src/registry/tokens/theme.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Átomo de acción con variantes semánticas y estado de carga.",
+      "dependencies": ["class-variance-authority", "@tabler/icons-react"],
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/atoms/button/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Átomo indicador de estado o categoría.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/atoms/badge/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Átomo de entrada de texto con soporte de foco y estado aria-invalid.",
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/atoms/input/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Átomo de etiqueta accesible para controles de formulario.",
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/atoms/label/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Átomo divisor horizontal o vertical.",
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/atoms/separator/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Molécula de superficie componible con cabecera, contenido y pie.",
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/molecules/card/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Organismo de navegación lateral colapsable en escritorio y drawer en móvil.",
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": ["cn", "button"],
+      "files": [
+        {
+          "path": "src/registry/organisms/sidebar/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-shell",
+      "type": "registry:ui",
+      "title": "DashboardShell",
+      "description": "Template estructural con sidebar, topbar sticky y contenedor principal fluido.",
+      "registryDependencies": ["cn", "sidebar"],
+      "files": [
+        {
+          "path": "src/registry/templates/dashboard-shell/dashboard-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "DataTable",
+      "description": "Organismo de tabla genérica tipada con búsqueda, ordenación y paginación.",
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": ["cn", "input", "button"],
+      "files": [
+        {
+          "path": "src/registry/organisms/data-table/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "StatCard",
+      "description": "Molécula KPI con valor principal, icono opcional e indicador de tendencia.",
+      "dependencies": ["@tabler/icons-react"],
+      "registryDependencies": ["cn", "card", "badge"],
+      "files": [
+        {
+          "path": "src/registry/molecules/stat-card/stat-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "FormField",
+      "description": "Molécula de campo de formulario accesible que combina Label, Input y mensajes de error.",
+      "registryDependencies": ["cn", "label", "input"],
+      "files": [
+        {
+          "path": "src/registry/molecules/form-field/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Molécula para comunicar ausencia de datos o estados iniciales con acción principal.",
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/molecules/empty-state/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

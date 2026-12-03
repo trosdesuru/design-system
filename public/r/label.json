@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "title": "Label",
+  "description": "Átomo de etiqueta accesible para controles de formulario.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/registry/atoms/label/label.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/lib/cn\";\n\nexport type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement>;\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\n  ({ className, children, ...props }, ref) => {\n    return (\n      <label\n        ref={ref}\n        data-slot=\"label\"\n        className={cn(\n          \"text-sm font-medium leading-none text-ink-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-70\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </label>\n    );\n  },\n);\nLabel.displayName = \"Label\";\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

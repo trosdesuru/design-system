@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* =========================================================
+     NIVEL 1: PRIMITIVOS (Escala neutra y cromática pura)
+     ========================================================= */
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafa;
+  --neutral-100: #f4f4f5;
+  --neutral-200: #e4e4e7;
+  --neutral-300: #d4d4d8;
+  --neutral-400: #a1a1aa;
+  --neutral-500: #71717a;
+  --neutral-600: #52525b;
+  --neutral-800: #27272a;
+  --neutral-900: #18181b;
+  --neutral-950: #09090b;
+
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --amber-500: #f59e0b;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+
+  /* =========================================================
+     NIVEL 2: SEMÁNTICOS — MODO CLARO
+     ========================================================= */
+  --bg-canvas: var(--neutral-0);
+  --bg-surface: var(--neutral-50);
+  --bg-subtle: var(--neutral-100);
+
+  --text-primary: var(--neutral-950);
+  --text-secondary: var(--neutral-600);
+  --text-muted: var(--neutral-400);
+
+  --border-default: var(--neutral-200);
+  --border-strong: var(--neutral-300);
+
+  --accent-primary: var(--neutral-900);
+  --accent-primary-fg: var(--neutral-0);
+  --accent-brand: var(--blue-600);
+  --accent-brand-fg: var(--neutral-0);
+
+  --status-success: var(--emerald-600);
+  --status-warning: var(--amber-500);
+  --status-danger: var(--red-600);
+  --status-danger-fg: var(--neutral-0);
+
+  --focus-ring: var(--blue-500);
+
+  /* =========================================================
+     NIVEL 3: TOKENS DE COMPONENTE (Geometría y densidad)
+     ========================================================= */
+  --radius-control: 0.5rem;
+  /* 8px: Button, Input */
+  --radius-surface: 0.75rem;
+  /* 12px: Card, Modal */
+  --control-height-sm: 2rem;
+  /* 32px */
+  --control-height-md: 2.375rem;
+  /* 38px */
+  --control-height-lg: 2.75rem;
+  /* 44px */
+}
+
+/* =========================================================
+   NIVEL 2: SEMÁNTICOS — MODO OSCURO
+   ========================================================= */
+.dark {
+  color-scheme: dark;
+  --bg-canvas: var(--neutral-950);
+  --bg-surface: var(--neutral-900);
+  --bg-subtle: var(--neutral-800);
+
+  --text-primary: var(--neutral-50);
+  --text-secondary: var(--neutral-400);
+  --text-muted: var(--neutral-500);
+
+  --border-default: var(--neutral-800);
+  --border-strong: var(--neutral-600);
+
+  --accent-primary: var(--neutral-50);
+  --accent-primary-fg: var(--neutral-950);
+  --accent-brand: var(--blue-500);
+  --accent-brand-fg: var(--neutral-0);
+
+  --status-success: var(--emerald-500);
+  --status-warning: var(--amber-500);
+  --status-danger: var(--red-500);
+  --status-danger-fg: var(--neutral-0);
+
+  --focus-ring: var(--blue-500);
+}
+
+/* =========================================================
+   PUENTE TAILWIND v4 (Genera clases utilitarias tipadas)
+   ========================================================= */
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-fg: var(--accent-primary-fg);
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-brand-fg: var(--accent-brand-fg);
+
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger: var(--status-danger);
+  --color-status-danger-fg: var(--status-danger-fg);
+
+  --color-focus-ring: var(--focus-ring);
+
+  --radius-control: var(--radius-control);
+  --radius-surface: var(--radius-surface);
+
+  --spacing-control-sm: var(--control-height-sm);
+  --spacing-control-md: var(--control-height-md);
+  --spacing-control-lg: var(--control-height-lg);
+}

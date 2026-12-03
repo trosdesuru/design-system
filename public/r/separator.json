@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "Átomo divisor horizontal o vertical.",
+  "registryDependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/registry/atoms/separator/separator.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/registry/lib/cn\";\n\nexport interface SeparatorProps extends React.HTMLAttributes<HTMLHRElement> {\n  orientation?: \"horizontal\" | \"vertical\";\n}\n\nexport function Separator({\n  className,\n  orientation = \"horizontal\",\n  ...props\n}: Readonly<SeparatorProps>) {\n  return (\n    <hr\n      aria-orientation={orientation}\n      data-slot=\"separator\"\n      className={cn(\n        \"shrink-0 border-0 bg-border-default\",\n        orientation === \"horizontal\" ? \"h-px w-full\" : \"h-full w-px\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
