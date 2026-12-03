@@ -39,6 +39,26 @@ export function SidebarProvider({
   const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed);
   const [isMobileOpen, setIsMobileOpen] = React.useState(false);
 
+  React.useEffect(() => {
+    if (!isMobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMobileOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileOpen]);
+
   const value = React.useMemo(
     () => ({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobileOpen }),
     [isCollapsed, isMobileOpen],
@@ -71,6 +91,7 @@ export function Sidebar({
       <aside
         data-slot="sidebar"
         data-collapsed={isCollapsed}
+        data-mobile-open={isMobileOpen}
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-border-default bg-surface text-ink-primary transition-all duration-200",
           "lg:static lg:translate-x-0",
@@ -183,6 +204,12 @@ export interface SidebarItemProps extends React.ButtonHTMLAttributes<HTMLButtonE
   asChild?: boolean;
 }
 
+interface SidebarChildElementProps extends React.HTMLAttributes<HTMLElement> {
+  children?: React.ReactNode;
+  "data-slot"?: string;
+  "data-active"?: boolean;
+}
+
 export function SidebarItem({
   icon,
   active = false,
@@ -224,21 +251,32 @@ export function SidebarItem({
     </>
   );
 
-  if (
-    asChild &&
-    React.isValidElement<{
-      className?: string;
-      children?: React.ReactNode;
-      onClick?: () => void;
-    }>(children)
-  ) {
+  if (asChild && React.isValidElement<SidebarChildElementProps>(children)) {
+    const childOnClick = children.props.onClick;
+    const itemOnClick = props.onClick as
+      | React.MouseEventHandler<HTMLElement>
+      | undefined;
+
     return React.cloneElement(children, {
+      "data-slot": "sidebar-item",
+      "data-active": active,
       className: cn(itemClasses, children.props.className),
-      onClick: () => setIsMobileOpen(false),
+      onClick: (event: React.MouseEvent<HTMLElement>) => {
+        childOnClick?.(event);
+        itemOnClick?.(event);
+        if (!event.defaultPrevented) {
+          setIsMobileOpen(false);
+        }
+      },
       children: (
         <>
-          {icon && <span className="shrink-0 size-4">{icon}</span>}
+          {icon && (
+            <span data-slot="sidebar-item-icon" className="shrink-0 size-4">
+              {icon}
+            </span>
+          )}
           <span
+            data-slot="sidebar-item-label"
             className={cn(
               "flex-1 truncate text-left",
               isCollapsed && "lg:hidden",
@@ -246,7 +284,11 @@ export function SidebarItem({
           >
             {children.props.children}
           </span>
-          {badge && !isCollapsed && <span className="shrink-0">{badge}</span>}
+          {badge && !isCollapsed && (
+            <span data-slot="sidebar-item-badge" className="shrink-0">
+              {badge}
+            </span>
+          )}
         </>
       ),
     });

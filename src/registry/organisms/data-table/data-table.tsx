@@ -25,6 +25,7 @@ export interface ColumnDef<TData> {
 export interface DataTableProps<TData> {
   data: TData[];
   columns: ColumnDef<TData>[];
+  getRowId?: (row: TData, index: number) => string;
   searchKey?: keyof TData;
   searchPlaceholder?: string;
   toolbarActions?: React.ReactNode;
@@ -37,9 +38,28 @@ export interface DataTableProps<TData> {
 
 type SortDirection = "asc" | "desc" | null;
 
+function resolveRowKey<TData>(
+  row: TData,
+  index: number,
+  page: number,
+  getRowId?: (row: TData, index: number) => string,
+): string {
+  if (getRowId) {
+    return getRowId(row, index);
+  }
+  if (typeof row === "object" && row !== null && "id" in row) {
+    const candidateId = (row as { id: unknown }).id;
+    if (typeof candidateId === "string" || typeof candidateId === "number") {
+      return String(candidateId);
+    }
+  }
+  return `row-${page}-${index}`;
+}
+
 export function DataTable<TData>({
   data,
   columns,
+  getRowId,
   searchKey,
   searchPlaceholder = "Buscar...",
   toolbarActions,
@@ -232,7 +252,7 @@ export function DataTable<TData>({
               {!isLoading &&
                 paginatedData.map((row, rowIdx) => (
                   <tr
-                    key={`row-${safePage}-${rowIdx}`}
+                    key={resolveRowKey(row, rowIdx, safePage, getRowId)}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
                     className={cn(
                       "transition-colors hover:bg-subtle/50",

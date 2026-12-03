@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "mi-ds",
-  "homepage": "http://localhost:3000",
+  "homepage": "https://trosdesuru-design-system.vercel.app",
   "items": [
     {
       "name": "cn",
@@ -107,7 +107,6 @@
         }
       ]
     },
-
     {
       "name": "sidebar",
       "type": "registry:ui",
@@ -149,7 +148,6 @@
         }
       ]
     },
-
     {
       "name": "stat-card",
       "type": "registry:ui",
