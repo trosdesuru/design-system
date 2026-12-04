@@ -10,11 +10,30 @@ import {
 import { cn } from "@/registry/lib/cn";
 import { Button } from "@/registry/atoms/button/button";
 
+export interface SidebarLabels {
+  navigationLabel?: string;
+  closeNavigationLabel?: string;
+  closeSidebarLabel?: string;
+  openSidebarLabel?: string;
+  expandSidebarLabel?: string;
+  collapseSidebarLabel?: string;
+}
+
+const DEFAULT_SIDEBAR_LABELS: Required<SidebarLabels> = {
+  navigationLabel: "Navegación lateral",
+  closeNavigationLabel: "Cerrar menú de navegación",
+  closeSidebarLabel: "Cerrar barra lateral",
+  openSidebarLabel: "Abrir menú lateral",
+  expandSidebarLabel: "Expandir barra lateral",
+  collapseSidebarLabel: "Colapsar barra lateral",
+};
+
 interface SidebarContextValue {
   isCollapsed: boolean;
   setIsCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   isMobileOpen: boolean;
   setIsMobileOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  labels: Required<SidebarLabels>;
 }
 
 const SidebarContext = React.createContext<SidebarContextValue | null>(null);
@@ -29,15 +48,22 @@ export function useSidebar() {
 
 export interface SidebarProviderProps {
   defaultCollapsed?: boolean;
+  labels?: SidebarLabels;
   children: React.ReactNode;
 }
 
 export function SidebarProvider({
   defaultCollapsed = false,
+  labels,
   children,
 }: Readonly<SidebarProviderProps>) {
   const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed);
   const [isMobileOpen, setIsMobileOpen] = React.useState(false);
+
+  const mergedLabels = React.useMemo(
+    () => ({ ...DEFAULT_SIDEBAR_LABELS, ...labels }),
+    [labels],
+  );
 
   React.useEffect(() => {
     if (!isMobileOpen) return;
@@ -60,8 +86,14 @@ export function SidebarProvider({
   }, [isMobileOpen]);
 
   const value = React.useMemo(
-    () => ({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobileOpen }),
-    [isCollapsed, isMobileOpen],
+    () => ({
+      isCollapsed,
+      setIsCollapsed,
+      isMobileOpen,
+      setIsMobileOpen,
+      labels: mergedLabels,
+    }),
+    [isCollapsed, isMobileOpen, mergedLabels],
   );
 
   return (
@@ -72,19 +104,20 @@ export function SidebarProvider({
 export function Sidebar({
   className,
   children,
+  "aria-label": ariaLabel,
   ...props
 }: React.HTMLAttributes<HTMLElement>) {
-  const { isCollapsed, isMobileOpen, setIsMobileOpen } = useSidebar();
+  const { isCollapsed, isMobileOpen, setIsMobileOpen, labels } = useSidebar();
 
   return (
     <>
-      {/* Backdrop accesible en móvil */}
       {isMobileOpen && (
         <button
           type="button"
-          aria-label="Cerrar menú de navegación"
+          tabIndex={-1}
+          aria-label={labels.closeNavigationLabel}
           onClick={() => setIsMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-neutral-950/50 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-ink-primary/50 backdrop-blur-xs lg:hidden"
         />
       )}
 
@@ -92,6 +125,7 @@ export function Sidebar({
         data-slot="sidebar"
         data-collapsed={isCollapsed}
         data-mobile-open={isMobileOpen}
+        aria-label={ariaLabel ?? labels.navigationLabel}
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-border-default bg-surface text-ink-primary transition-all duration-200",
           "lg:static lg:translate-x-0",
@@ -112,7 +146,7 @@ export function SidebarHeader({
   children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  const { isCollapsed, setIsMobileOpen } = useSidebar();
+  const { isCollapsed, setIsMobileOpen, labels } = useSidebar();
 
   return (
     <div
@@ -136,7 +170,7 @@ export function SidebarHeader({
       <Button
         variant="ghost"
         size="icon"
-        aria-label="Cerrar barra lateral"
+        aria-label={labels.closeSidebarLabel}
         onClick={() => setIsMobileOpen(false)}
         className="lg:hidden"
       >
@@ -180,7 +214,7 @@ export function SidebarGroupLabel({
   const { isCollapsed } = useSidebar();
 
   if (isCollapsed) {
-    return <div className="my-2 h-px bg-border-default hidden lg:block" />;
+    return <div className="my-2 hidden h-px bg-border-default lg:block" />;
   }
 
   return (
@@ -208,6 +242,7 @@ interface SidebarChildElementProps extends React.HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
   "data-slot"?: string;
   "data-active"?: boolean;
+  "aria-current"?: React.AriaAttributes["aria-current"];
 }
 
 export function SidebarItem({
@@ -223,6 +258,7 @@ export function SidebarItem({
 
   const itemClasses = cn(
     "group flex w-full items-center gap-3 rounded-control px-2.5 py-2 text-sm font-medium transition-colors cursor-pointer",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
     active
       ? "bg-accent-primary text-accent-primary-fg"
       : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
@@ -230,36 +266,27 @@ export function SidebarItem({
     className,
   );
 
-  const innerContent = (
-    <>
-      {icon && (
-        <span data-slot="sidebar-item-icon" className="shrink-0 size-4">
-          {icon}
-        </span>
-      )}
-      <span
-        data-slot="sidebar-item-label"
-        className={cn("flex-1 truncate text-left", isCollapsed && "lg:hidden")}
-      >
-        {children}
-      </span>
-      {badge && !isCollapsed && (
-        <span data-slot="sidebar-item-badge" className="shrink-0">
-          {badge}
-        </span>
-      )}
-    </>
-  );
-
   if (asChild && React.isValidElement<SidebarChildElementProps>(children)) {
     const childOnClick = children.props.onClick;
     const itemOnClick = props.onClick as
       | React.MouseEventHandler<HTMLElement>
       | undefined;
+    const childText =
+      typeof children.props.children === "string"
+        ? children.props.children
+        : undefined;
 
     return React.cloneElement(children, {
       "data-slot": "sidebar-item",
       "data-active": active,
+      "aria-current":
+        children.props["aria-current"] ??
+        props["aria-current"] ??
+        (active ? "page" : undefined),
+      title:
+        children.props.title ??
+        props.title ??
+        (isCollapsed ? childText : undefined),
       className: cn(itemClasses, children.props.className),
       onClick: (event: React.MouseEvent<HTMLElement>) => {
         childOnClick?.(event);
@@ -271,7 +298,11 @@ export function SidebarItem({
       children: (
         <>
           {icon && (
-            <span data-slot="sidebar-item-icon" className="shrink-0 size-4">
+            <span
+              data-slot="sidebar-item-icon"
+              aria-hidden="true"
+              className="shrink-0 size-4"
+            >
               {icon}
             </span>
           )}
@@ -279,7 +310,7 @@ export function SidebarItem({
             data-slot="sidebar-item-label"
             className={cn(
               "flex-1 truncate text-left",
-              isCollapsed && "lg:hidden",
+              isCollapsed && "lg:sr-only",
             )}
           >
             {children.props.children}
@@ -294,11 +325,15 @@ export function SidebarItem({
     });
   }
 
+  const labelText = typeof children === "string" ? children : undefined;
+
   return (
     <button
       type="button"
       data-slot="sidebar-item"
       data-active={active}
+      aria-current={props["aria-current"] ?? (active ? "page" : undefined)}
+      title={props.title ?? (isCollapsed ? labelText : undefined)}
       onClick={(e) => {
         setIsMobileOpen(false);
         props.onClick?.(e);
@@ -306,7 +341,26 @@ export function SidebarItem({
       className={itemClasses}
       {...props}
     >
-      {innerContent}
+      {icon && (
+        <span
+          data-slot="sidebar-item-icon"
+          aria-hidden="true"
+          className="shrink-0 size-4"
+        >
+          {icon}
+        </span>
+      )}
+      <span
+        data-slot="sidebar-item-label"
+        className={cn("flex-1 truncate text-left", isCollapsed && "lg:sr-only")}
+      >
+        {children}
+      </span>
+      {badge && !isCollapsed && (
+        <span data-slot="sidebar-item-badge" className="shrink-0">
+          {badge}
+        </span>
+      )}
     </button>
   );
 }
@@ -327,27 +381,25 @@ export function SidebarFooter({
 export function SidebarTrigger({
   className,
 }: Readonly<{ className?: string }>) {
-  const { isCollapsed, setIsCollapsed, setIsMobileOpen } = useSidebar();
+  const { isCollapsed, setIsCollapsed, setIsMobileOpen, labels } = useSidebar();
 
   return (
     <>
-      {/* Botón móvil: abre drawer */}
       <Button
         variant="ghost"
         size="icon"
-        aria-label="Abrir menú lateral"
+        aria-label={labels.openSidebarLabel}
         onClick={() => setIsMobileOpen(true)}
         className={cn("lg:hidden", className)}
       >
         <IconMenu2 className="size-4" />
       </Button>
 
-      {/* Botón escritorio: colapsa/expande */}
       <Button
         variant="ghost"
         size="icon"
         aria-label={
-          isCollapsed ? "Expandir barra lateral" : "Colapsar barra lateral"
+          isCollapsed ? labels.expandSidebarLabel : labels.collapseSidebarLabel
         }
         onClick={() => setIsCollapsed((prev) => !prev)}
         className={cn("hidden lg:inline-flex", className)}

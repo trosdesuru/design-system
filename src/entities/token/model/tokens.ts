@@ -71,20 +71,22 @@ export const GEOMETRY_TOKENS: readonly GeometryTokenDoc[] = [
   {
     token: "--radius-surface",
     utility: "rounded-surface",
-    description: "Radio de contenedores estructurales (cards, tablas, modales).",
+    description:
+      "Radio de contenedores estructurales (cards, tablas, modales).",
   },
   {
-    token: "--h-control-sm",
+    token: "--control-height-sm",
     utility: "h-control-sm",
     description: "Altura compacta (32px) para acciones en tablas o toolbars.",
   },
   {
-    token: "--h-control-md",
+    token: "--control-height-md",
     utility: "h-control-md",
-    description: "Altura estándar (36px) para formularios y acciones principales.",
+    description:
+      "Altura estándar (38px) para formularios y acciones principales.",
   },
   {
-    token: "--h-control-lg",
+    token: "--control-height-lg",
     utility: "h-control-lg",
     description: "Altura ampliada (44px) para áreas táctiles o hero actions.",
   },

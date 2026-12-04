@@ -7,9 +7,13 @@ import { Badge, type BadgeProps } from "@/registry/atoms/badge/badge";
 import { Input } from "@/registry/atoms/input/input";
 import { Label } from "@/registry/atoms/label/label";
 import { Separator } from "@/registry/atoms/separator/separator";
+import type { Locale } from "@/shared/i18n";
 import type { PreviewValues } from "../model/types";
 
-export type InteractiveRenderer = (values: PreviewValues) => React.ReactNode;
+export type InteractiveRenderer = (
+  values: PreviewValues,
+  locale?: Locale,
+) => React.ReactNode;
 
 export const ATOMS_RENDERERS: Record<string, InteractiveRenderer> = {
   button: (values) => {

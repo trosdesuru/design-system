@@ -32,10 +32,26 @@ export function generateLiveJsxSnippet(
       return `<Label htmlFor="campo">${String(values.text || "Correo electrónico")}</Label>`;
     case "separator":
       return `<Separator orientation="${String(values.orientation ?? "horizontal")}" />`;
-    case "card":
-      return `<Card>\n  <CardHeader>\n    <CardTitle>${String(values.title || "Nueva integración")}</CardTitle>\n  </CardHeader>\n  <CardContent>...</CardContent>\n</Card>`;
-    case "stat-card":
-      return `<StatCard title="${String(values.title || "Ingresos recurrentes")}" value="${String(values.value || "24.580 €")}" trend={{ value: "+12.5%", direction: "${String(values.direction ?? "up")}" }} />`;
+    case "card": {
+      const badgeLine = values.showBadge
+        ? '\n    <Badge variant="success">Listo</Badge>'
+        : "";
+      const footerBlock = values.showFooter
+        ? "\n  <CardFooter>\n    <Button>Guardar</Button>\n  </CardFooter>"
+        : "";
+      return `<Card>\n  <CardHeader>\n    <CardTitle>${String(values.title || "Nueva integración")}</CardTitle>${badgeLine}\n  </CardHeader>\n  <CardContent>...</CardContent>${footerBlock}\n</Card>`;
+    }
+    case "stat-card": {
+      const attrs = [
+        `title="${String(values.title || "Ingresos recurrentes")}"`,
+        `value="${String(values.value || "24.580 €")}"`,
+        values.showIcon ? "icon={<IconCurrencyEuro />}" : "",
+        `trend={{ value: "+12.5%", direction: "${String(values.direction ?? "up")}" }}`,
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `<StatCard ${attrs} />`;
+    }
     case "form-field": {
       const attrs = [
         `label="${String(values.label || "Nombre del proyecto")}"`,
@@ -47,14 +63,36 @@ export function generateLiveJsxSnippet(
         .join(" ");
       return `<FormField ${attrs} />`;
     }
-    case "empty-state":
-      return `<EmptyState${values.bordered ? " bordered" : ""} title="${String(values.title || "No hay registros disponibles")}" />`;
+    case "empty-state": {
+      const attrs = [
+        values.bordered ? "bordered" : "bordered={false}",
+        values.showIcon ? "icon={<IconFolderOff />}" : "",
+        `title="${String(values.title || "No hay registros disponibles")}"`,
+        values.showAction
+          ? 'action={<Button size="sm">Crear primer registro</Button>}'
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `<EmptyState ${attrs} />`;
+    }
     case "sidebar":
       return `<SidebarProvider defaultCollapsed={${Boolean(values.defaultCollapsed)}}>\n  <Sidebar>...</Sidebar>\n</SidebarProvider>`;
-    case "data-table":
-      return `<DataTable data={rows} columns={columns} getRowId={(row) => row.id} pageSize={${Number(values.pageSize || 4)}}${values.isLoading ? " isLoading" : ""} />`;
+    case "data-table": {
+      const attrs = [
+        "data={rows}",
+        "columns={columns}",
+        "getRowId={(row) => row.id}",
+        values.searchable ? 'searchKey="unit"' : "",
+        `pageSize={${Number(values.pageSize || 4)}}`,
+        values.isLoading ? "isLoading" : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `<DataTable ${attrs} />`;
+    }
     case "dashboard-shell":
-      return `<DashboardShell defaultCollapsed={${Boolean(values.defaultCollapsed)}} sidebar={<Sidebar />} topbar={<SidebarTrigger />}>\n  {children}\n</DashboardShell>`;
+      return `<DashboardShell defaultCollapsed={${Boolean(values.defaultCollapsed)}} sidebar={<Sidebar />} topbar={<span>Centro de control</span>}>\n  {children}\n</DashboardShell>`;
     default:
       return `<${slug} />`;
   }

@@ -15,7 +15,12 @@ export const MOLECULES_CATALOG: readonly ComponentDoc[] = [
         defaultValue: "Nueva integración",
       },
       { type: "boolean", key: "showBadge", label: "Badge", defaultValue: true },
-      { type: "boolean", key: "showFooter", label: "CardFooter", defaultValue: true },
+      {
+        type: "boolean",
+        key: "showFooter",
+        label: "CardFooter",
+        defaultValue: true,
+      },
     ],
     props: [
       {
@@ -83,9 +88,19 @@ export const MOLECULES_CATALOG: readonly ComponentDoc[] = [
         label: "label",
         defaultValue: "Nombre del proyecto",
       },
-      { type: "boolean", key: "required", label: "required", defaultValue: true },
+      {
+        type: "boolean",
+        key: "required",
+        label: "required",
+        defaultValue: true,
+      },
       { type: "boolean", key: "hasError", label: "error", defaultValue: false },
-      { type: "boolean", key: "disabled", label: "disabled", defaultValue: false },
+      {
+        type: "boolean",
+        key: "disabled",
+        label: "disabled",
+        defaultValue: false,
+      },
     ],
     props: [
       {
@@ -121,9 +136,19 @@ export const MOLECULES_CATALOG: readonly ComponentDoc[] = [
         label: "title",
         defaultValue: "No hay registros disponibles",
       },
-      { type: "boolean", key: "bordered", label: "bordered", defaultValue: true },
+      {
+        type: "boolean",
+        key: "bordered",
+        label: "bordered",
+        defaultValue: true,
+      },
       { type: "boolean", key: "showIcon", label: "icon", defaultValue: true },
-      { type: "boolean", key: "showAction", label: "action", defaultValue: true },
+      {
+        type: "boolean",
+        key: "showAction",
+        label: "action",
+        defaultValue: true,
+      },
     ],
     props: [
       {
@@ -135,7 +160,7 @@ export const MOLECULES_CATALOG: readonly ComponentDoc[] = [
       {
         name: "bordered",
         type: "boolean",
-        defaultValue: "false",
+        defaultValue: "true",
         description: "Añade borde discontinuo de contenedor.",
       },
       {

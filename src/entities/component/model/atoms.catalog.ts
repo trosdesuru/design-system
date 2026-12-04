@@ -12,7 +12,14 @@ export const ATOMS_CATALOG: readonly ComponentDoc[] = [
         type: "select",
         key: "variant",
         label: "variant",
-        options: ["primary", "secondary", "outline", "ghost", "danger"],
+        options: [
+          "primary",
+          "brand",
+          "secondary",
+          "outline",
+          "ghost",
+          "destructive",
+        ],
         defaultValue: "primary",
       },
       {
@@ -22,14 +29,29 @@ export const ATOMS_CATALOG: readonly ComponentDoc[] = [
         options: ["sm", "md", "lg", "icon"],
         defaultValue: "md",
       },
-      { type: "text", key: "label", label: "children", defaultValue: "Guardar cambios" },
-      { type: "boolean", key: "isLoading", label: "isLoading", defaultValue: false },
-      { type: "boolean", key: "disabled", label: "disabled", defaultValue: false },
+      {
+        type: "text",
+        key: "label",
+        label: "children",
+        defaultValue: "Guardar cambios",
+      },
+      {
+        type: "boolean",
+        key: "isLoading",
+        label: "isLoading",
+        defaultValue: false,
+      },
+      {
+        type: "boolean",
+        key: "disabled",
+        label: "disabled",
+        defaultValue: false,
+      },
     ],
     props: [
       {
         name: "variant",
-        type: '"primary" | "secondary" | "outline" | "ghost" | "danger"',
+        type: '"primary" | "brand" | "secondary" | "outline" | "ghost" | "destructive"',
         defaultValue: '"primary"',
         description: "Define la jerarquía visual y semántica de la acción.",
       },
@@ -37,13 +59,14 @@ export const ATOMS_CATALOG: readonly ComponentDoc[] = [
         name: "size",
         type: '"sm" | "md" | "lg" | "icon"',
         defaultValue: '"md"',
-        description: "Altura y relleno vinculados a --h-control-*.",
+        description: "Altura y relleno vinculados a --control-height-*.",
       },
       {
         name: "isLoading",
         type: "boolean",
         defaultValue: "false",
-        description: "Muestra indicador de progreso y bloquea clics duplicados.",
+        description:
+          "Muestra indicador de progreso y bloquea clics duplicados.",
       },
       {
         name: "disabled",
@@ -64,15 +87,20 @@ export const ATOMS_CATALOG: readonly ComponentDoc[] = [
         type: "select",
         key: "variant",
         label: "variant",
-        options: ["neutral", "success", "warning", "danger"],
+        options: ["neutral", "brand", "success", "warning", "danger"],
         defaultValue: "neutral",
       },
-      { type: "text", key: "label", label: "children", defaultValue: "En servicio" },
+      {
+        type: "text",
+        key: "label",
+        label: "children",
+        defaultValue: "En servicio",
+      },
     ],
     props: [
       {
         name: "variant",
-        type: '"neutral" | "success" | "warning" | "danger"',
+        type: '"neutral" | "brand" | "success" | "warning" | "danger"',
         defaultValue: '"neutral"',
         description: "Color semántico del indicador.",
       },
@@ -91,8 +119,18 @@ export const ATOMS_CATALOG: readonly ComponentDoc[] = [
         label: "placeholder",
         defaultValue: "Escribe aquí...",
       },
-      { type: "boolean", key: "invalid", label: "aria-invalid", defaultValue: false },
-      { type: "boolean", key: "disabled", label: "disabled", defaultValue: false },
+      {
+        type: "boolean",
+        key: "invalid",
+        label: "aria-invalid",
+        defaultValue: false,
+      },
+      {
+        type: "boolean",
+        key: "disabled",
+        label: "disabled",
+        defaultValue: false,
+      },
     ],
     props: [
       {
@@ -128,7 +166,12 @@ export const ATOMS_CATALOG: readonly ComponentDoc[] = [
         label: "children",
         defaultValue: "Correo electrónico",
       },
-      { type: "boolean", key: "disabled", label: "disabled", defaultValue: false },
+      {
+        type: "boolean",
+        key: "disabled",
+        label: "disabled",
+        defaultValue: false,
+      },
     ],
     props: [
       {

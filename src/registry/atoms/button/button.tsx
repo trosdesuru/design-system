@@ -1,3 +1,4 @@
+// src/registry/atoms/button/button.tsx
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { IconLoader2 } from "@tabler/icons-react";
@@ -55,6 +56,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         data-slot="button"
         disabled={disabled || isLoading}
+        aria-busy={isLoading || undefined}
         className={cn(buttonVariants({ variant, size }), className)}
         {...props}
       >

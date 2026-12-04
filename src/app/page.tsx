@@ -1,5 +1,6 @@
-import { HomeView } from "@/views/home/ui/home-view";
+import { redirect } from "next/navigation";
+import { DEFAULT_LOCALE } from "@/shared/i18n";
 
-export default function HomePage() {
-  return <HomeView />;
+export default function RootIndexPage() {
+  redirect(`/${DEFAULT_LOCALE}`);
 }

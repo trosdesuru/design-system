@@ -22,6 +22,28 @@ export interface ColumnDef<TData> {
   align?: "left" | "center" | "right";
 }
 
+export interface DataTableLabels {
+  searchPlaceholder?: string;
+  emptyMessage?: string;
+  showing?: string;
+  of?: string;
+  records?: string;
+  pageLabel?: string;
+  previousPageLabel?: string;
+  nextPageLabel?: string;
+}
+
+const DEFAULT_DATA_TABLE_LABELS: Required<DataTableLabels> = {
+  searchPlaceholder: "Buscar...",
+  emptyMessage: "No se encontraron resultados.",
+  showing: "Mostrando",
+  of: "de",
+  records: "registros",
+  pageLabel: "Página",
+  previousPageLabel: "Página anterior",
+  nextPageLabel: "Página siguiente",
+};
+
 export interface DataTableProps<TData> {
   data: TData[];
   columns: ColumnDef<TData>[];
@@ -32,6 +54,7 @@ export interface DataTableProps<TData> {
   pageSize?: number;
   isLoading?: boolean;
   emptyMessage?: string;
+  labels?: DataTableLabels;
   onRowClick?: (row: TData) => void;
   className?: string;
 }
@@ -61,11 +84,12 @@ export function DataTable<TData>({
   columns,
   getRowId,
   searchKey,
-  searchPlaceholder = "Buscar...",
+  searchPlaceholder,
   toolbarActions,
   pageSize = 10,
   isLoading = false,
-  emptyMessage = "No se encontraron resultados.",
+  emptyMessage,
+  labels,
   onRowClick,
   className,
 }: Readonly<DataTableProps<TData>>) {
@@ -74,7 +98,15 @@ export function DataTable<TData>({
   const [sortDir, setSortDir] = React.useState<SortDirection>(null);
   const [page, setPage] = React.useState(1);
 
-  // 1. Filtrado por búsqueda
+  const mergedLabels = React.useMemo(
+    () => ({ ...DEFAULT_DATA_TABLE_LABELS, ...labels }),
+    [labels],
+  );
+
+  const effectiveSearchPlaceholder =
+    searchPlaceholder ?? mergedLabels.searchPlaceholder;
+  const effectiveEmptyMessage = emptyMessage ?? mergedLabels.emptyMessage;
+
   const filteredData = React.useMemo(() => {
     if (!searchKey || !query.trim()) return data;
     const lowerQuery = query.toLowerCase();
@@ -86,7 +118,6 @@ export function DataTable<TData>({
     });
   }, [data, searchKey, query]);
 
-  // 2. Ordenación
   const sortedData = React.useMemo(() => {
     if (!sortCol || !sortDir) return filteredData;
     return [...filteredData].sort((a, b) => {
@@ -99,13 +130,14 @@ export function DataTable<TData>({
       const comparison =
         typeof valA === "number" && typeof valB === "number"
           ? valA - valB
-          : String(valA).localeCompare(String(valB), "es", { numeric: true });
+          : String(valA).localeCompare(String(valB), undefined, {
+              numeric: true,
+            });
 
       return sortDir === "asc" ? comparison : -comparison;
     });
   }, [filteredData, sortCol, sortDir]);
 
-  // 3. Paginación
   const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize));
   const safePage = Math.min(page, totalPages);
   const paginatedData = React.useMemo(() => {
@@ -135,7 +167,6 @@ export function DataTable<TData>({
 
   return (
     <div data-slot="data-table" className={cn("space-y-4", className)}>
-      {/* Barra superior de búsqueda y acciones */}
       {(searchKey || toolbarActions) && (
         <div
           data-slot="data-table-toolbar"
@@ -153,7 +184,8 @@ export function DataTable<TData>({
                   setQuery(e.target.value);
                   setPage(1);
                 }}
-                placeholder={searchPlaceholder}
+                placeholder={effectiveSearchPlaceholder}
+                aria-label={effectiveSearchPlaceholder}
                 className="pl-9"
               />
             </div>
@@ -169,10 +201,12 @@ export function DataTable<TData>({
         </div>
       )}
 
-      {/* Contenedor de tabla */}
       <div className="overflow-hidden rounded-surface border border-border-default bg-surface">
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
+          <table
+            aria-busy={isLoading || undefined}
+            className="w-full border-collapse text-sm"
+          >
             <thead>
               <tr className="border-b border-border-default bg-subtle/60 text-xs font-medium uppercase tracking-wider text-ink-secondary">
                 {columns.map((col) => {
@@ -189,6 +223,7 @@ export function DataTable<TData>({
                   return (
                     <th
                       key={col.id}
+                      scope="col"
                       aria-sort={ariaSort}
                       className={cn(
                         "px-4 py-3 font-semibold",
@@ -206,13 +241,22 @@ export function DataTable<TData>({
                         >
                           <span>{col.header}</span>
                           {!isSorted && (
-                            <IconArrowsSort className="size-3.5 text-ink-muted" />
+                            <IconArrowsSort
+                              aria-hidden="true"
+                              className="size-3.5 text-ink-muted"
+                            />
                           )}
                           {isSorted && sortDir === "asc" && (
-                            <IconArrowUp className="size-3.5 text-accent-brand" />
+                            <IconArrowUp
+                              aria-hidden="true"
+                              className="size-3.5 text-accent-brand"
+                            />
                           )}
                           {isSorted && sortDir === "desc" && (
-                            <IconArrowDown className="size-3.5 text-accent-brand" />
+                            <IconArrowDown
+                              aria-hidden="true"
+                              className="size-3.5 text-accent-brand"
+                            />
                           )}
                         </button>
                       ) : (
@@ -244,7 +288,7 @@ export function DataTable<TData>({
                     colSpan={columns.length}
                     className="px-4 py-12 text-center text-sm text-ink-secondary"
                   >
-                    {emptyMessage}
+                    {effectiveEmptyMessage}
                   </td>
                 </tr>
               )}
@@ -253,10 +297,22 @@ export function DataTable<TData>({
                 paginatedData.map((row, rowIdx) => (
                   <tr
                     key={resolveRowKey(row, rowIdx, safePage, getRowId)}
+                    tabIndex={onRowClick ? 0 : undefined}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
+                    onKeyDown={
+                      onRowClick
+                        ? (event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              onRowClick(row);
+                            }
+                          }
+                        : undefined
+                    }
                     className={cn(
                       "transition-colors hover:bg-subtle/50",
-                      onRowClick && "cursor-pointer",
+                      onRowClick &&
+                        "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus-ring",
                     )}
                   >
                     {columns.map((col) => (
@@ -280,31 +336,30 @@ export function DataTable<TData>({
           </table>
         </div>
 
-        {/* Pie con conteo y paginación */}
         <div
           data-slot="data-table-footer"
           className="flex items-center justify-between border-t border-border-default bg-surface px-4 py-3 text-xs text-ink-secondary"
         >
-          <span>
-            Mostrando{" "}
+          <span aria-live="polite" aria-atomic="true">
+            {mergedLabels.showing}{" "}
             <strong className="font-medium text-ink-primary">
               {paginatedData.length}
             </strong>{" "}
-            de{" "}
+            {mergedLabels.of}{" "}
             <strong className="font-medium text-ink-primary">
               {sortedData.length}
             </strong>{" "}
-            registros
+            {mergedLabels.records}
           </span>
 
           <div className="flex items-center gap-2">
             <span>
-              Página {safePage} de {totalPages}
+              {mergedLabels.pageLabel} {safePage} {mergedLabels.of} {totalPages}
             </span>
             <Button
               variant="outline"
               size="icon"
-              aria-label="Página anterior"
+              aria-label={mergedLabels.previousPageLabel}
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               className="h-8 w-8"
@@ -314,7 +369,7 @@ export function DataTable<TData>({
             <Button
               variant="outline"
               size="icon"
-              aria-label="Página siguiente"
+              aria-label={mergedLabels.nextPageLabel}
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               className="h-8 w-8"

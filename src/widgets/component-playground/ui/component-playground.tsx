@@ -2,6 +2,14 @@
 
 import * as React from "react";
 import { cn } from "@/registry/lib/cn";
+import { ErrorBoundary } from "@/shared/ui/error-boundary";
+import {
+  DEFAULT_LOCALE,
+  formatMessage,
+  getDictionary,
+  type Locale,
+} from "@/shared/i18n";
+import { telemetry } from "@/shared/lib/telemetry";
 import {
   getInitialControlValues,
   INTERACTIVE_RENDERERS,
@@ -16,14 +24,18 @@ import { ControlsPanel } from "@/features/playground-controls/ui/controls-panel"
 export interface ComponentPlaygroundProps {
   slug: string;
   controls: readonly PreviewControl[];
+  locale?: Locale;
   className?: string;
 }
 
 export function ComponentPlayground({
   slug,
   controls,
+  locale = DEFAULT_LOCALE,
   className,
 }: Readonly<ComponentPlaygroundProps>) {
+  const dict = getDictionary(locale).playground;
+
   const initialValues = React.useMemo(
     () => getInitialControlValues(controls),
     [controls],
@@ -49,6 +61,18 @@ export function ComponentPlayground({
     [slug, values],
   );
 
+  const renderComponent = INTERACTIVE_RENDERERS[slug];
+
+  React.useEffect(() => {
+    if (!renderComponent) {
+      telemetry.warn("Renderizador interactivo ausente en el catálogo", {
+        component: "ComponentPlayground",
+        action: "resolveRenderer",
+        metadata: { slug },
+      });
+    }
+  }, [renderComponent, slug]);
+
   const updateValue = (key: string, nextValue: PreviewControlValue) => {
     setOverridesBySlug((prev) => ({
       ...prev,
@@ -59,15 +83,13 @@ export function ComponentPlayground({
     }));
   };
 
-  const resetValues = () => {
+  const resetValues = React.useCallback(() => {
     setOverridesBySlug((prev) => {
       const next = { ...prev };
       delete next[slug];
       return next;
     });
-  };
-
-  const renderComponent = INTERACTIVE_RENDERERS[slug];
+  }, [slug]);
 
   return (
     <div
@@ -79,10 +101,19 @@ export function ComponentPlayground({
     >
       <div className="flex min-h-56 items-center justify-center bg-canvas p-8">
         {renderComponent ? (
-          renderComponent(values)
+          <ErrorBoundary
+            boundaryName={`ComponentPlayground:${slug}`}
+            resetKeys={[slug, values, locale]}
+            onReset={resetValues}
+            title={formatMessage(dict.errorTitle, { slug })}
+            description={dict.errorDescription}
+            retryLabel={dict.errorRetryLabel}
+          >
+            {renderComponent(values, locale)}
+          </ErrorBoundary>
         ) : (
           <p className="text-sm text-ink-secondary">
-            Vista previa no disponible para este componente.
+            {dict.unavailablePreview}
           </p>
         )}
       </div>
@@ -91,6 +122,7 @@ export function ComponentPlayground({
         controls={controls}
         values={values}
         hasChanges={hasChanges}
+        locale={locale}
         onUpdate={updateValue}
         onReset={resetValues}
       />
@@ -99,7 +131,7 @@ export function ComponentPlayground({
         <pre className="overflow-x-auto font-mono text-xs text-ink-primary">
           <code>{liveJsx}</code>
         </pre>
-        <CopyButton value={liveJsx} label="Copiar código JSX" />
+        <CopyButton value={liveJsx} label={dict.copyJsxLabel} locale={locale} />
       </div>
     </div>
   );
