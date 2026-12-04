@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { telemetry } from "@/shared/lib/telemetry";
 
 export const RegistryItemTypeSchema = z.enum([
   "registry:lib",
@@ -68,3 +69,25 @@ export const RegistryManifestSchema = z
 
 export type RegistryManifest = z.infer<typeof RegistryManifestSchema>;
 export type RegistryItem = z.infer<typeof RegistryItemSchema>;
+
+export function parseRegistryManifestSafe(input: unknown): {
+  success: boolean;
+  data?: RegistryManifest;
+} {
+  const result = RegistryManifestSchema.safeParse(input);
+  if (!result.success) {
+    telemetry.error("Fallo de validación de contrato en registry.json", {
+      component: "RegistryManifestSchema",
+      action: "safeParse",
+      metadata: {
+        issues: result.error.issues.map((issue) => ({
+          path: issue.path.join("."),
+          message: issue.message,
+        })),
+      },
+      error: result.error,
+    });
+    return { success: false };
+  }
+  return { success: true, data: result.data };
+}

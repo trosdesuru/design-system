@@ -29,6 +29,7 @@ describe("Atoms - Comportamiento y WCAG", () => {
       </Button>,
     );
     expect(btn).toBeDisabled();
+    expect(btn).toHaveAttribute("aria-busy", "true");
     expect(btn.querySelector("svg")).not.toBeNull();
     await user.click(btn);
     expect(handleClick).toHaveBeenCalledTimes(1);

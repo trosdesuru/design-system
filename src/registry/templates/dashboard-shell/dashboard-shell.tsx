@@ -5,12 +5,14 @@ import { cn } from "@/registry/lib/cn";
 import {
   SidebarProvider,
   SidebarTrigger,
+  type SidebarLabels,
 } from "@/registry/organisms/sidebar/sidebar";
 
 export interface DashboardShellProps {
   sidebar: React.ReactNode;
   topbar?: React.ReactNode;
   defaultCollapsed?: boolean;
+  sidebarLabels?: SidebarLabels;
   className?: string;
   children: React.ReactNode;
 }
@@ -19,11 +21,12 @@ export function DashboardShell({
   sidebar,
   topbar,
   defaultCollapsed = false,
+  sidebarLabels,
   className,
   children,
 }: Readonly<DashboardShellProps>) {
   return (
-    <SidebarProvider defaultCollapsed={defaultCollapsed}>
+    <SidebarProvider defaultCollapsed={defaultCollapsed} labels={sidebarLabels}>
       <div
         data-slot="dashboard-shell"
         className="flex min-h-screen bg-canvas text-ink-primary"

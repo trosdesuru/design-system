@@ -3,7 +3,12 @@ import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 import { SITE_URL } from "@/shared/config/env";
 import {
-  CATEGORY_LABELS,
+  DEFAULT_LOCALE,
+  getDictionary,
+  localizePath,
+  type Locale,
+} from "@/shared/i18n";
+import {
   getComponentsByCategory,
   type ComponentCategory,
 } from "@/entities/component";
@@ -25,35 +30,40 @@ const ORDERED_CATEGORIES: readonly ComponentCategory[] = [
   "templates",
 ];
 
-export function HomeView() {
+export interface HomeViewProps {
+  locale?: Locale;
+}
+
+export function HomeView({ locale = DEFAULT_LOCALE }: Readonly<HomeViewProps>) {
   const grouped = getComponentsByCategory();
+  const dict = getDictionary(locale);
 
   return (
     <div className="space-y-8">
       <header className="space-y-3">
-        <Badge variant="neutral">Single Source of Truth</Badge>
+        <Badge variant="neutral">{dict.home.badge}</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-ink-primary">
-          trosdesuru Design System
+          {dict.home.title}
         </h1>
         <p className="max-w-2xl text-base text-ink-secondary">
-          Sistema de diseño modular gobernado por tokens CSS de 3 niveles en
-          Tailwind v4 y distribuido mediante registry compatible con shadcn CLI.
+          {dict.home.description}
         </p>
       </header>
 
       <Card>
         <CardHeader>
-          <CardTitle>Instalación rápida de tokens</CardTitle>
-          <CardDescription>
-            Incorpora la paleta semántica (Light/Dark) y la geometría base en
-            cualquier aplicación consumidora.
-          </CardDescription>
+          <CardTitle>{dict.home.quickInstallTitle}</CardTitle>
+          <CardDescription>{dict.home.quickInstallDescription}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <code className="overflow-x-auto rounded-control border border-border-default bg-canvas px-3 py-2 font-mono text-xs text-ink-primary">
             {INSTALL_THEME_CMD}
           </code>
-          <CopyButton value={INSTALL_THEME_CMD} label="Copiar comando CLI" />
+          <CopyButton
+            value={INSTALL_THEME_CMD}
+            label={dict.home.copyCliLabel}
+            locale={locale}
+          />
         </CardContent>
       </Card>
 
@@ -64,7 +74,7 @@ export function HomeView() {
             <Card key={category}>
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle>{CATEGORY_LABELS[category]}</CardTitle>
+                  <CardTitle>{dict.categories[category]}</CardTitle>
                   <Badge variant="neutral">{items.length}</Badge>
                 </div>
               </CardHeader>
@@ -72,7 +82,7 @@ export function HomeView() {
                 {items.map((item) => (
                   <Link
                     key={item.slug}
-                    href={`/components/${item.slug}`}
+                    href={localizePath(locale, `/components/${item.slug}`)}
                     className="flex items-center justify-between rounded-control px-2.5 py-1.5 text-sm text-ink-secondary transition-colors hover:bg-subtle hover:text-ink-primary"
                   >
                     <span className="font-medium">{item.name}</span>

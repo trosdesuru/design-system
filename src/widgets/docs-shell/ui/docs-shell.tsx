@@ -12,11 +12,17 @@ import {
   IconPuzzle,
 } from "@tabler/icons-react";
 import {
-  CATEGORY_LABELS,
   getComponentsByCategory,
   type ComponentCategory,
 } from "@/entities/component";
+import { LocaleToggle } from "@/features/locale-switcher/ui/locale-toggle";
 import { ThemeToggle } from "@/features/theme-switcher/ui/theme-toggle";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  localizePath,
+  type Locale,
+} from "@/shared/i18n";
 import {
   Sidebar,
   SidebarContent,
@@ -25,7 +31,6 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarItem,
-  SidebarTrigger,
 } from "@/registry/organisms/sidebar/sidebar";
 import { DashboardShell } from "@/registry/templates/dashboard-shell/dashboard-shell";
 
@@ -43,19 +48,30 @@ const ORDERED_CATEGORIES: readonly ComponentCategory[] = [
   "templates",
 ];
 
+export interface DocsShellProps {
+  locale?: Locale;
+  children: React.ReactNode;
+}
+
 export function DocsShell({
+  locale = DEFAULT_LOCALE,
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<DocsShellProps>) {
   const pathname = usePathname();
   const grouped = React.useMemo(() => getComponentsByCategory(), []);
+  const dict = getDictionary(locale);
+
+  const homeHref = localizePath(locale, "/");
+  const tokensHref = localizePath(locale, "/tokens");
 
   return (
     <DashboardShell
+      sidebarLabels={dict.shell.sidebarLabels}
       sidebar={
         <Sidebar>
           <SidebarHeader>
             <Link
-              href="/"
+              href={homeHref}
               className="flex items-center gap-2 font-semibold tracking-tight text-ink-primary"
             >
               <span className="inline-flex size-6 items-center justify-center rounded-control bg-accent-primary font-mono text-xs text-accent-primary-fg">
@@ -67,30 +83,32 @@ export function DocsShell({
 
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel>Fundamentos</SidebarGroupLabel>
+              <SidebarGroupLabel>
+                {dict.shell.navFundamentals}
+              </SidebarGroupLabel>
               <SidebarItem
                 asChild
                 icon={<IconHome className="size-4" />}
-                active={pathname === "/"}
+                active={pathname === homeHref}
               >
-                <Link href="/">Introducción</Link>
+                <Link href={homeHref}>{dict.shell.navIntro}</Link>
               </SidebarItem>
               <SidebarItem
                 asChild
                 icon={<IconPalette className="size-4" />}
-                active={pathname === "/tokens"}
+                active={pathname === tokensHref}
               >
-                <Link href="/tokens">Design Tokens</Link>
+                <Link href={tokensHref}>{dict.shell.navTokens}</Link>
               </SidebarItem>
             </SidebarGroup>
 
             {ORDERED_CATEGORIES.map((category) => (
               <SidebarGroup key={category}>
                 <SidebarGroupLabel>
-                  {CATEGORY_LABELS[category]}
+                  {dict.categories[category]}
                 </SidebarGroupLabel>
                 {grouped[category].map((item) => {
-                  const href = `/components/${item.slug}`;
+                  const href = localizePath(locale, `/components/${item.slug}`);
                   return (
                     <SidebarItem
                       key={item.slug}
@@ -107,21 +125,21 @@ export function DocsShell({
           </SidebarContent>
 
           <SidebarFooter>
-            <ThemeToggle />
+            <ThemeToggle locale={locale} />
           </SidebarFooter>
         </Sidebar>
       }
       topbar={
         <div className="flex w-full items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <SidebarTrigger />
-            <span className="font-mono text-xs text-ink-muted">
-              @mi-ds · Registry v0.1
-            </span>
-          </div>
-          <span className="hidden text-xs text-ink-secondary sm:inline">
-            Tailwind CSS v4 · React 19 · Next.js 16
+          <span className="font-mono text-xs text-ink-muted">
+            {dict.shell.registryTag}
           </span>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-xs text-ink-secondary md:inline">
+              {dict.shell.stackTag}
+            </span>
+            <LocaleToggle locale={locale} />
+          </div>
         </div>
       }
     >

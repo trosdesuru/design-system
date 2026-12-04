@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "title": "trosdesuru Design System (@mi-ds)",
+    "description": "Sistema de diseño modular gobernado por tokens CSS y distribuido mediante shadcn registry."
+  },
+  "shell": {
+    "registryTag": "@mi-ds · Registry v0.1",
+    "stackTag": "Tailwind CSS v4 · React 19 · Next.js 16",
+    "navFundamentals": "Fundamentos",
+    "navIntro": "Introducción",
+    "navTokens": "Design Tokens",
+    "languageSelectorLabel": "Seleccionar idioma",
+    "languageAnnounced": "Idioma cambiado a {language}",
+    "sidebarLabels": {
+      "navigationLabel": "Navegación lateral",
+      "closeNavigationLabel": "Cerrar menú de navegación",
+      "closeSidebarLabel": "Cerrar barra lateral",
+      "openSidebarLabel": "Abrir menú lateral",
+      "expandSidebarLabel": "Expandir barra lateral",
+      "collapseSidebarLabel": "Colapsar barra lateral"
+    }
+  },
+  "categories": {
+    "atoms": "Átomos",
+    "molecules": "Moléculas",
+    "organisms": "Organismos",
+    "templates": "Templates"
+  },
+  "home": {
+    "badge": "Single Source of Truth",
+    "title": "trosdesuru Design System",
+    "description": "Sistema de diseño modular gobernado por tokens CSS de 3 niveles en Tailwind v4 y distribuido mediante registry compatible con shadcn CLI.",
+    "quickInstallTitle": "Instalación rápida de tokens",
+    "quickInstallDescription": "Incorpora la paleta semántica (Light/Dark) y la geometría base en cualquier aplicación consumidora.",
+    "copyCliLabel": "Copiar comando CLI"
+  },
+  "tokens": {
+    "badge": "Arquitectura de 3 Niveles",
+    "title": "Design Tokens",
+    "description": "Ningún componente referencia valores hexadecimales directos. Toda clase de Tailwind v4 consume variables semánticas adaptables a modo Claro y Oscuro.",
+    "semanticHeading": "Nivel 2 · Tokens Semánticos de Color",
+    "geometryHeading": "Nivel 3 · Tokens de Geometría y Altura",
+    "semanticUsage": {
+      "--bg-canvas": "Fondo principal de la aplicación y lienzos base.",
+      "--bg-surface": "Superficies elevadas: tarjetas, sidebar y cabeceras.",
+      "--bg-subtle": "Estados hover suaves, cabeceras de tabla y fondos secundarios.",
+      "--accent-primary": "Acciones principales de alto contraste e ítems activos.",
+      "--accent-brand": "Acento de marca, interruptores activos e indicadores destacados.",
+      "--status-success": "Confirmaciones, estados operativos y métricas positivas.",
+      "--status-warning": "Alertas preventivas y estados pendientes.",
+      "--status-danger": "Errores de validación, estados críticos y acciones destructivas."
+    },
+    "geometryDescription": {
+      "--radius-control": "Radio de controles interactivos (botones, inputs, badges).",
+      "--radius-surface": "Radio de contenedores estructurales (cards, tablas, modales).",
+      "--control-height-sm": "Altura compacta (32px) para acciones en tablas o toolbars.",
+      "--control-height-md": "Altura estándar (38px) para formularios y acciones principales.",
+      "--control-height-lg": "Altura ampliada (44px) para áreas táctiles o hero actions."
+    }
+  },
+  "componentDetail": {
+    "cliHeading": "Instalación CLI",
+    "copyInstallLabel": "Copiar comando de instalación",
+    "previewHeading": "Vista previa interactiva",
+    "propsHeading": "Referencia de propiedades"
+  },
+  "playground": {
+    "unavailablePreview": "Vista previa no disponible para este componente.",
+    "copyJsxLabel": "Copiar código JSX",
+    "controlsHeading": "Controles interactivos",
+    "resetLabel": "Restablecer",
+    "errorTitle": "Error en la vista previa de {slug}",
+    "errorDescription": "La excepción ha quedado aislada en este contenedor para proteger el resto de la aplicación.",
+    "errorRetryLabel": "Restablecer vista previa"
+  },
+  "propsTable": {
+    "propCol": "Prop",
+    "typeCol": "Tipo",
+    "defaultCol": "Por defecto",
+    "descriptionCol": "Descripción"
+  },
+  "copyButton": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyError": "Error al copiar",
+    "defaultAriaLabel": "Copiar código",
+    "announcedCopied": "Código copiado al portapapeles",
+    "announcedError": "No se pudo copiar el código al portapapeles"
+  },
+  "themeToggle": {
+    "groupLabel": "Seleccionar tema de color",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema",
+    "announcedChanged": "Tema de color cambiado a {theme}"
+  },
+  "dataTable": {
+    "searchPlaceholder": "Buscar...",
+    "emptyMessage": "No se encontraron resultados.",
+    "showing": "Mostrando",
+    "of": "de",
+    "records": "registros",
+    "pageLabel": "Página",
+    "previousPageLabel": "Página anterior",
+    "nextPageLabel": "Página siguiente"
+  },
+  "catalogDescriptions": {
+    "button": "Átomo de acción principal con variantes semánticas, tamaños gobernados por tokens y estado de carga accesible.",
+    "badge": "Indicador compacto de estado operativo, prioridad o categoría semántica.",
+    "input": "Campo de entrada de texto con foco de alto contraste y soporte nativo para aria-invalid.",
+    "label": "Etiqueta semántica vinculable a controles de formulario mediante htmlFor.",
+    "separator": "Divisor visual y semántico horizontal o vertical con role='separator'.",
+    "card": "Superficie componible con cabecera, descripción, cuerpo y pie para agrupar información.",
+    "stat-card": "Tarjeta KPI para métricas operativas con valor destacado, icono opcional y tendencia.",
+    "form-field": "Campo de formulario completo que vincula Label, Input, descripción y mensajes de error WCAG.",
+    "empty-state": "Estado vacío estructurado para listas sin resultados o vistas iniciales sin datos.",
+    "sidebar": "Navegación lateral colapsable en escritorio y drawer accesible en móvil con cierre por Escape.",
+    "data-table": "Tabla genérica tipada con búsqueda, ordenación, paginación y reconciliación estable por fila.",
+    "dashboard-shell": "Esqueleto estructural completo que orquesta SidebarProvider, barra superior fija y área principal fluida."
+  }
+}

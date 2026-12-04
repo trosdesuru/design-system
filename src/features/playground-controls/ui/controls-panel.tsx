@@ -5,6 +5,7 @@ import { IconRotateClockwise } from "@tabler/icons-react";
 import { cn } from "@/registry/lib/cn";
 import { Button } from "@/registry/atoms/button/button";
 import { Input } from "@/registry/atoms/input/input";
+import { DEFAULT_LOCALE, getDictionary, type Locale } from "@/shared/i18n";
 import type {
   PreviewControl,
   PreviewControlValue,
@@ -15,6 +16,7 @@ export interface ControlsPanelProps {
   controls: readonly PreviewControl[];
   values: PreviewValues;
   hasChanges: boolean;
+  locale?: Locale;
   onUpdate: (key: string, value: PreviewControlValue) => void;
   onReset: () => void;
 }
@@ -23,16 +25,19 @@ export function ControlsPanel({
   controls,
   values,
   hasChanges,
+  locale = DEFAULT_LOCALE,
   onUpdate,
   onReset,
 }: Readonly<ControlsPanelProps>) {
   if (controls.length === 0) return null;
 
+  const dict = getDictionary(locale).playground;
+
   return (
     <div className="border-t border-border-default bg-surface p-5">
       <div className="mb-4 flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          Controles interactivos
+          {dict.controlsHeading}
         </span>
 
         {hasChanges && (
@@ -44,7 +49,7 @@ export function ControlsPanel({
             className="h-7 px-2.5 text-xs"
           >
             <IconRotateClockwise className="size-3.5" />
-            <span>Restablecer</span>
+            <span>{dict.resetLabel}</span>
           </Button>
         )}
       </div>
@@ -113,7 +118,7 @@ export function ControlsPanel({
                 >
                   <span
                     className={cn(
-                      "inline-block size-3.5 rounded-full bg-neutral-0 transition-transform",
+                      "inline-block size-3.5 rounded-full bg-canvas transition-transform",
                       isChecked ? "translate-x-4.5" : "translate-x-1",
                     )}
                   />

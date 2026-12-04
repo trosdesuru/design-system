@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "title": "trosdesuru Design System (@mi-ds)",
+    "description": "Modular design system governed by CSS tokens and distributed via shadcn registry."
+  },
+  "shell": {
+    "registryTag": "@mi-ds · Registry v0.1",
+    "stackTag": "Tailwind CSS v4 · React 19 · Next.js 16",
+    "navFundamentals": "Fundamentals",
+    "navIntro": "Introduction",
+    "navTokens": "Design Tokens",
+    "languageSelectorLabel": "Select language",
+    "languageAnnounced": "Language changed to {language}",
+    "sidebarLabels": {
+      "navigationLabel": "Sidebar navigation",
+      "closeNavigationLabel": "Close navigation menu",
+      "closeSidebarLabel": "Close sidebar",
+      "openSidebarLabel": "Open sidebar menu",
+      "expandSidebarLabel": "Expand sidebar",
+      "collapseSidebarLabel": "Collapse sidebar"
+    }
+  },
+  "categories": {
+    "atoms": "Atoms",
+    "molecules": "Molecules",
+    "organisms": "Organisms",
+    "templates": "Templates"
+  },
+  "home": {
+    "badge": "Single Source of Truth",
+    "title": "trosdesuru Design System",
+    "description": "Modular design system governed by 3-tier CSS tokens in Tailwind v4 and distributed via a shadcn CLI-compatible registry.",
+    "quickInstallTitle": "Quick token installation",
+    "quickInstallDescription": "Add the semantic palette (Light/Dark) and base geometry tokens to any consuming application.",
+    "copyCliLabel": "Copy CLI command"
+  },
+  "tokens": {
+    "badge": "3-Tier Architecture",
+    "title": "Design Tokens",
+    "description": "No component references raw hexadecimal colors. Every Tailwind v4 utility consumes semantic variables adaptable to Light and Dark modes.",
+    "semanticHeading": "Tier 2 · Semantic Color Tokens",
+    "geometryHeading": "Tier 3 · Geometry & Height Tokens",
+    "semanticUsage": {
+      "--bg-canvas": "Main application background and base canvases.",
+      "--bg-surface": "Elevated surfaces: cards, sidebar, and headers.",
+      "--bg-subtle": "Soft hover states, table headers, and secondary backgrounds.",
+      "--accent-primary": "High-contrast primary actions and active navigation items.",
+      "--accent-brand": "Brand accent, active switches, and highlighted indicators.",
+      "--status-success": "Confirmations, operational statuses, and positive metrics.",
+      "--status-warning": "Preventive alerts and pending statuses.",
+      "--status-danger": "Validation errors, critical states, and destructive actions."
+    },
+    "geometryDescription": {
+      "--radius-control": "Corner radius for interactive controls (buttons, inputs, badges).",
+      "--radius-surface": "Corner radius for structural containers (cards, tables, modals).",
+      "--control-height-sm": "Compact height (32px) for actions inside tables or toolbars.",
+      "--control-height-md": "Standard height (38px) for forms and primary actions.",
+      "--control-height-lg": "Expanded height (44px) for touch targets or hero actions."
+    }
+  },
+  "componentDetail": {
+    "cliHeading": "CLI Installation",
+    "copyInstallLabel": "Copy installation command",
+    "previewHeading": "Interactive preview",
+    "propsHeading": "Properties reference"
+  },
+  "playground": {
+    "unavailablePreview": "Preview is not available for this component.",
+    "copyJsxLabel": "Copy JSX code",
+    "controlsHeading": "Interactive controls",
+    "resetLabel": "Reset",
+    "errorTitle": "Error rendering {slug} preview",
+    "errorDescription": "The exception has been isolated inside this container to protect the rest of the application.",
+    "errorRetryLabel": "Reset preview"
+  },
+  "propsTable": {
+    "propCol": "Prop",
+    "typeCol": "Type",
+    "defaultCol": "Default",
+    "descriptionCol": "Description"
+  },
+  "copyButton": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyError": "Copy failed",
+    "defaultAriaLabel": "Copy code",
+    "announcedCopied": "Code copied to clipboard",
+    "announcedError": "Could not copy code to clipboard"
+  },
+  "themeToggle": {
+    "groupLabel": "Select color theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "announcedChanged": "Color theme changed to {theme}"
+  },
+  "dataTable": {
+    "searchPlaceholder": "Search...",
+    "emptyMessage": "No results found.",
+    "showing": "Showing",
+    "of": "of",
+    "records": "records",
+    "pageLabel": "Page",
+    "previousPageLabel": "Previous page",
+    "nextPageLabel": "Next page"
+  },
+  "catalogDescriptions": {
+    "button": "Primary action atom with semantic variants, token-governed sizes, and accessible loading state.",
+    "badge": "Compact indicator for operational status, priority, or semantic category.",
+    "input": "Text input field with high-contrast focus ring and native support for aria-invalid.",
+    "label": "Semantic label associable with form controls via htmlFor.",
+    "separator": "Horizontal or vertical visual and semantic divider with role='separator'.",
+    "card": "Composable surface with header, description, body, and footer to group information.",
+    "stat-card": "KPI card for operational metrics with prominent value, optional icon, and trend badge.",
+    "form-field": "Complete form field linking Label, Input, helper text, and WCAG error messages.",
+    "empty-state": "Structured empty state for lists without results or initial views without data.",
+    "sidebar": "Collapsible desktop navigation sidebar and accessible mobile drawer with Escape support.",
+    "data-table": "Typed generic table with search, sorting, pagination, and stable row reconciliation.",
+    "dashboard-shell": "Complete structural layout orchestrating SidebarProvider, sticky topbar, and fluid main area."
+  }
+}

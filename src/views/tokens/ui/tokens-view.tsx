@@ -1,25 +1,35 @@
 import * as React from "react";
-import { GEOMETRY_TOKENS, SEMANTIC_TOKENS } from "@/entities/token/model/tokens";
+import {
+  GEOMETRY_TOKENS,
+  SEMANTIC_TOKENS,
+} from "@/entities/token/model/tokens";
 import { Badge } from "@/registry/atoms/badge/badge";
+import { DEFAULT_LOCALE, getDictionary, type Locale } from "@/shared/i18n";
 
-export function TokensView() {
+export interface TokensViewProps {
+  locale?: Locale;
+}
+
+export function TokensView({
+  locale = DEFAULT_LOCALE,
+}: Readonly<TokensViewProps>) {
+  const dict = getDictionary(locale).tokens;
+  const semanticUsageMap = dict.semanticUsage as Record<string, string>;
+  const geometryDescMap = dict.geometryDescription as Record<string, string>;
+
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <Badge variant="neutral">Arquitectura de 3 Niveles</Badge>
+        <Badge variant="neutral">{dict.badge}</Badge>
         <h1 className="text-2xl font-bold tracking-tight text-ink-primary">
-          Design Tokens
+          {dict.title}
         </h1>
-        <p className="text-sm text-ink-secondary">
-          Ningún componente referencia valores hexadecimales directos. Toda
-          clase de Tailwind v4 consume variables semánticas adaptables a modo
-          Claro y Oscuro.
-        </p>
+        <p className="text-sm text-ink-secondary">{dict.description}</p>
       </header>
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold text-ink-primary">
-          Nivel 2 · Tokens Semánticos de Color
+          {dict.semanticHeading}
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {SEMANTIC_TOKENS.map((item) => (
@@ -37,7 +47,9 @@ export function TokensView() {
                 <p className="font-mono text-xs text-accent-brand">
                   .{item.utility}
                 </p>
-                <p className="text-xs text-ink-secondary">{item.usage}</p>
+                <p className="text-xs text-ink-secondary">
+                  {semanticUsageMap[item.token] ?? item.usage}
+                </p>
               </div>
             </div>
           ))}
@@ -46,7 +58,7 @@ export function TokensView() {
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold text-ink-primary">
-          Nivel 3 · Tokens de Geometría y Altura
+          {dict.geometryHeading}
         </h2>
         <div className="divide-y divide-border-default overflow-hidden rounded-surface border border-border-default bg-surface">
           {GEOMETRY_TOKENS.map((item) => (
@@ -58,7 +70,9 @@ export function TokensView() {
                 <p className="font-mono text-xs font-semibold text-ink-primary">
                   {item.token}
                 </p>
-                <p className="text-xs text-ink-secondary">{item.description}</p>
+                <p className="text-xs text-ink-secondary">
+                  {geometryDescMap[item.token] ?? item.description}
+                </p>
               </div>
               <code className="font-mono text-xs text-accent-brand">
                 .{item.utility}

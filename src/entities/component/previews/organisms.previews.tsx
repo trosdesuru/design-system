@@ -18,9 +18,13 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/registry/organisms/sidebar/sidebar";
-import { DataTable, type ColumnDef } from "@/registry/organisms/data-table/data-table";
+import {
+  DataTable,
+  type ColumnDef,
+} from "@/registry/organisms/data-table/data-table";
 import { DashboardShell } from "@/registry/templates/dashboard-shell/dashboard-shell";
 import type { InteractiveRenderer } from "./atoms.previews";
+import { getDictionary } from "@/shared/i18n";
 
 interface FleetRow {
   id: string;
@@ -106,7 +110,8 @@ export const ORGANISMS_RENDERERS: Record<string, InteractiveRenderer> = {
                 </span>
               </div>
               <p className="mt-4 text-sm text-ink-secondary">
-                Usa el botón superior para colapsar o expandir la barra en escritorio.
+                Usa el botón superior para colapsar o expandir la barra en
+                escritorio.
               </p>
             </div>
           </div>
@@ -115,22 +120,27 @@ export const ORGANISMS_RENDERERS: Record<string, InteractiveRenderer> = {
     );
   },
 
-  "data-table": (values) => (
-    <div className="w-full">
-      <DataTable
-        data={FLEET_DATA}
-        columns={FLEET_COLUMNS}
-        getRowId={(row) => row.id}
-        searchKey={Boolean(values.searchable) ? "unit" : undefined}
-        searchPlaceholder="Filtrar por unidad..."
-        isLoading={Boolean(values.isLoading)}
-        pageSize={Number(values.pageSize || 4)}
-      />
-    </div>
-  ),
+  // En ORGANISMS_RENDERERS:
+  "data-table": (values, locale) => {
+    const tableLabels = getDictionary(locale).dataTable;
+    return (
+      <div className="w-full">
+        <DataTable
+          data={FLEET_DATA}
+          columns={FLEET_COLUMNS}
+          getRowId={(row) => row.id}
+          searchKey={Boolean(values.searchable) ? "unit" : undefined}
+          labels={tableLabels}
+          isLoading={Boolean(values.isLoading)}
+          pageSize={Number(values.pageSize || 4)}
+        />
+      </div>
+    );
+  },
 
-  "dashboard-shell": (values) => {
+  "dashboard-shell": (values, locale) => {
     const collapsed = Boolean(values.defaultCollapsed);
+    const sidebarLabels = getDictionary(locale).shell.sidebarLabels;
     return (
       <div
         key={String(collapsed)}
@@ -138,6 +148,7 @@ export const ORGANISMS_RENDERERS: Record<string, InteractiveRenderer> = {
       >
         <DashboardShell
           defaultCollapsed={collapsed}
+          sidebarLabels={sidebarLabels}
           className="min-h-80"
           sidebar={
             <Sidebar className="static translate-x-0">
@@ -146,10 +157,7 @@ export const ORGANISMS_RENDERERS: Record<string, InteractiveRenderer> = {
           }
           topbar={
             <div className="flex w-full items-center justify-between">
-              <div className="flex items-center gap-2">
-                <SidebarTrigger />
-                <span className="text-sm font-medium">Centro de control</span>
-              </div>
+              <span className="text-sm font-medium">Centro de control</span>
               <Badge variant="success">Operativo</Badge>
             </div>
           }

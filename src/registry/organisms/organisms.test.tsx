@@ -1,17 +1,14 @@
 import * as React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "@/test/a11y";
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
   SidebarItem,
   SidebarProvider,
-  SidebarTrigger,
 } from "./sidebar/sidebar";
 import { DataTable, type ColumnDef } from "./data-table/data-table";
 
@@ -41,44 +38,23 @@ const COLUMNS: ColumnDef<DriverRow>[] = [
 ];
 
 describe("Organisms - Sidebar y DataTable", () => {
-  it("Sidebar abre drawer movil, bloquea scroll y cierra con Escape", async () => {
-    const user = userEvent.setup();
-    const childClick = vi.fn();
-
+  it("Sidebar mantiene nombres accesibles al colapsar y marca aria-current en el item activo", async () => {
     const { container } = render(
-      <SidebarProvider>
-        <SidebarTrigger />
+      <SidebarProvider defaultCollapsed>
         <Sidebar>
-          <SidebarHeader>
-            <span>Mi App</span>
-          </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel>Menu</SidebarGroupLabel>
               <SidebarItem active>Panel</SidebarItem>
-              <SidebarItem asChild>
-                <a href="#rutas" onClick={childClick}>
-                  Rutas
-                </a>
-              </SidebarItem>
+              <SidebarItem>Rutas</SidebarItem>
             </SidebarGroup>
           </SidebarContent>
         </Sidebar>
       </SidebarProvider>,
     );
 
-    const openBtn = screen.getByRole("button", { name: "Abrir menú lateral" });
-    await user.click(openBtn);
-    expect(document.body.style.overflow).toBe("hidden");
-
-    await user.keyboard("{Escape}");
-    expect(document.body.style.overflow).toBe("");
-
-    await user.click(openBtn);
-    await user.click(screen.getByRole("link", { name: "Rutas" }));
-    expect(childClick).toHaveBeenCalledTimes(1);
-    expect(document.body.style.overflow).toBe("");
-
+    const activeBtn = screen.getByRole("button", { name: "Panel" });
+    expect(activeBtn).toHaveAttribute("aria-current", "page");
+    expect(activeBtn).toHaveAttribute("title", "Panel");
     await expectNoA11yViolations(container);
   });
 

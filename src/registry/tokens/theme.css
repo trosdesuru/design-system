@@ -35,7 +35,7 @@
 
   --text-primary: var(--neutral-950);
   --text-secondary: var(--neutral-600);
-  --text-muted: var(--neutral-400);
+  --text-muted: var(--neutral-500);
 
   --border-default: var(--neutral-200);
   --border-strong: var(--neutral-300);
@@ -78,7 +78,7 @@
 
   --text-primary: var(--neutral-50);
   --text-secondary: var(--neutral-400);
-  --text-muted: var(--neutral-500);
+  --text-muted: var(--neutral-400);
 
   --border-default: var(--neutral-800);
   --border-strong: var(--neutral-600);

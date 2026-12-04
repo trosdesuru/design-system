@@ -3,21 +3,27 @@
 import * as React from "react";
 import { IconDeviceDesktop, IconMoon, IconSun } from "@tabler/icons-react";
 import { cn } from "@/registry/lib/cn";
+import {
+  DEFAULT_LOCALE,
+  formatMessage,
+  getDictionary,
+  type Locale,
+} from "@/shared/i18n";
+import { telemetry } from "@/shared/lib/telemetry";
 
 export type ThemeMode = "light" | "dark" | "system";
 
 const STORAGE_KEY = "ds-theme";
 const THEME_EVENT = "ds-theme-change";
 
-const THEME_OPTIONS: readonly {
-  value: ThemeMode;
-  label: string;
-  Icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { value: "light", label: "Claro", Icon: IconSun },
-  { value: "dark", label: "Oscuro", Icon: IconMoon },
-  { value: "system", label: "Sistema", Icon: IconDeviceDesktop },
-];
+const THEME_ICONS: Record<
+  ThemeMode,
+  React.ComponentType<{ className?: string }>
+> = {
+  light: IconSun,
+  dark: IconMoon,
+  system: IconDeviceDesktop,
+};
 
 function isThemeMode(value: string | null): value is ThemeMode {
   return value === "light" || value === "dark" || value === "system";
@@ -27,7 +33,13 @@ function getStoredTheme(): ThemeMode {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     return isThemeMode(saved) ? saved : "system";
-  } catch {
+  } catch (error) {
+    telemetry.warn("No se pudo leer la preferencia de tema en localStorage", {
+      component: "ThemeToggle",
+      action: "localStorage.getItem",
+      metadata: { storageKey: STORAGE_KEY },
+      error,
+    });
     return "system";
   }
 }
@@ -79,50 +91,92 @@ function getServerThemeSnapshot(): ThemeMode | null {
   return null;
 }
 
-export function ThemeToggle() {
+export interface ThemeToggleProps {
+  locale?: Locale;
+}
+
+export function ThemeToggle({
+  locale = DEFAULT_LOCALE,
+}: Readonly<ThemeToggleProps>) {
   const theme = React.useSyncExternalStore(
     subscribeTheme,
     getStoredTheme,
     getServerThemeSnapshot,
   );
+  const [announcement, setAnnouncement] = React.useState("");
+  const dict = getDictionary(locale).themeToggle;
+
+  const options: readonly { value: ThemeMode; label: string }[] = [
+    { value: "light", label: dict.light },
+    { value: "dark", label: dict.dark },
+    { value: "system", label: dict.system },
+  ];
 
   const handleSelect = (nextTheme: ThemeMode) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, nextTheme);
-    } catch {
-      // Ignorar si el almacenamiento está bloqueado
+    } catch (error) {
+      telemetry.warn(
+        "No se pudo persistir la preferencia de tema en localStorage",
+        {
+          component: "ThemeToggle",
+          action: "localStorage.setItem",
+          metadata: { storageKey: STORAGE_KEY, nextTheme },
+          error,
+        },
+      );
     }
+
     applyTheme(nextTheme);
     window.dispatchEvent(new Event(THEME_EVENT));
+
+    const matchedOption = options.find((opt) => opt.value === nextTheme);
+    if (matchedOption) {
+      setAnnouncement(
+        formatMessage(dict.announcedChanged, { theme: matchedOption.label }),
+      );
+    }
   };
 
   return (
-    <div
-      role="group"
-      aria-label="Seleccionar tema de color"
-      className="grid grid-cols-3 gap-1 rounded-control border border-border-default bg-canvas p-1"
-    >
-      {THEME_OPTIONS.map(({ value, label, Icon }) => {
-        const isActive = theme === value;
-        return (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={isActive}
-            onClick={() => handleSelect(value)}
-            className={cn(
-              "flex items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-2px)] px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
-              isActive
-                ? "bg-accent-primary text-accent-primary-fg"
-                : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
-            )}
-          >
-            <Icon className="size-3.5" aria-hidden="true" />
-            <span>{label}</span>
-          </button>
-        );
-      })}
-    </div>
+    <>
+      <div
+        role="group"
+        aria-label={dict.groupLabel}
+        className="grid grid-cols-3 gap-1 rounded-control border border-border-default bg-canvas p-1"
+      >
+        {options.map(({ value, label }) => {
+          const isActive = theme === value;
+          const Icon = THEME_ICONS[value];
+          return (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => handleSelect(value)}
+              className={cn(
+                "flex items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-2px)] px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
+                isActive
+                  ? "bg-accent-primary text-accent-primary-fg"
+                  : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
+              )}
+            >
+              <Icon className="size-3.5" aria-hidden="true" />
+              <span>{label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <span
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+      >
+        {announcement}
+      </span>
+    </>
   );
 }
