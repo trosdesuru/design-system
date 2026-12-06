@@ -7,6 +7,7 @@ import { DocsShell } from "@/widgets/docs-shell/ui/docs-shell";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/es",
+  useRouter: () => ({ push: vi.fn() }),
 }));
 
 const ROOT_DIR = process.cwd();
@@ -41,7 +42,7 @@ describe("Fase 7 - Rebranding designsystemcn, Identidad SVG y Scroll Independien
     expect(registryJson.homepage).toBe("https://suruestudio.com");
   });
 
-  it("dispone de favicon SVG en app/icon.svg y logo vectorial en public/brand/logo.svg", () => {
+  it("dispone de favicon SVG en src/app/icon.svg y logo vectorial en public/brand/logo.svg", () => {
     const iconSvgPath = path.join(ROOT_DIR, "src", "app", "icon.svg");
     const brandLogoPath = path.join(ROOT_DIR, "public", "brand", "logo.svg");
 

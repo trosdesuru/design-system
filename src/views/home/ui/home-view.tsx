@@ -116,32 +116,35 @@ export function HomeView({ locale = DEFAULT_LOCALE }: Readonly<HomeViewProps>) {
           </dl>
 
           {/* Instalación rápida CLI */}
-          <Card>
-            <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div className="space-y-1">
-                <CardTitle className="flex items-center gap-2 text-sm">
-                  <IconTerminal2
-                    className="size-4 text-accent-brand"
-                    aria-hidden="true"
-                  />
-                  <span>{dict.home.quickInstallTitle}</span>
-                </CardTitle>
-                <CardDescription>
-                  {dict.home.quickInstallDescription}
-                </CardDescription>
-              </div>
-              <CopyButton
-                value={themeCliCommand}
-                label={dict.home.copyCliLabel}
-                locale={locale}
-              />
-            </CardHeader>
-            <CardContent>
-              <pre className="overflow-x-auto rounded-control border border-border-default bg-canvas px-3.5 py-2.5 font-mono text-xs text-ink-primary">
-                <code>{themeCliCommand}</code>
-              </pre>
-            </CardContent>
-          </Card>
+          <div>
+            <h2 className="sr-only">{dict.home.quickInstallTitle}</h2>
+            <Card>
+              <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="space-y-1">
+                  <CardTitle className="flex items-center gap-2 text-sm">
+                    <IconTerminal2
+                      className="size-4 text-accent-brand"
+                      aria-hidden="true"
+                    />
+                    <span>{dict.home.quickInstallTitle}</span>
+                  </CardTitle>
+                  <CardDescription>
+                    {dict.home.quickInstallDescription}
+                  </CardDescription>
+                </div>
+                <CopyButton
+                  value={themeCliCommand}
+                  label={dict.home.copyCliLabel}
+                  locale={locale}
+                />
+              </CardHeader>
+              <CardContent>
+                <pre className="overflow-x-auto rounded-control border border-border-default bg-canvas px-3.5 py-2.5 font-mono text-xs text-ink-primary">
+                  <code>{themeCliCommand}</code>
+                </pre>
+              </CardContent>
+            </Card>
+          </div>
         </div>
 
         <HeroShowcase locale={locale} />

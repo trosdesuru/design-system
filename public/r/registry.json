@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "designsystemcn",
-  "homepage": "https://designsystemcn.vercel.app",
+  "homepage": "https://suruestudio.com",
   "items": [
     {
       "name": "cn",
@@ -18,12 +18,13 @@
     {
       "name": "theme",
       "type": "registry:style",
-      "title": "Design System Tokens",
-      "description": "Variables CSS primitivas, semánticas (Light/Dark) y tokens de componente.",
+      "title": "Design Tokens Theme",
+      "description": "Tokens CSS semánticos (Light/Dark) y geometría base encapsulados en @layer base para Tailwind CSS v4.",
       "files": [
         {
           "path": "src/registry/tokens/theme.css",
-          "type": "registry:style"
+          "type": "registry:style",
+          "target": "src/registry/tokens/theme.css"
         }
       ]
     },

@@ -96,19 +96,33 @@ describe("Fase 4 - Internacionalización (i18n) y Props labels", () => {
   });
 
   it("HomeView y TokensView renderizan completamente en inglés", () => {
-    const { rerender } = render(<HomeView locale="en" />);
+    const { unmount } = render(<HomeView locale="en" />);
     expect(
-      screen.getByRole("heading", { name: "Design System · Registry" }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Build design systems governed by semantic tokens.",
+      }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Quick token installation")).toBeInTheDocument();
-    expect(screen.getByText("Atoms")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "Quick base theme installation",
+      }),
+    ).toBeInTheDocument();
+    unmount();
 
-    rerender(<TokensView locale="en" />);
+    render(<TokensView locale="en" />);
     expect(
-      screen.getByRole("heading", { name: "Design Tokens" }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Design Tokens",
+      }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Tier 2 · Semantic Color Tokens"),
+      screen.getByRole("heading", {
+        level: 2,
+        name: "Microfrontend Governance & Multi-Brand Theming",
+      }),
     ).toBeInTheDocument();
   });
 });
