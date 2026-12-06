@@ -1,39 +1,55 @@
 import * as React from "react";
 import { notFound } from "next/navigation";
-import { COMPONENT_CATALOG, getComponentBySlug } from "@/entities/component";
+import {
+  getComponentBySlug,
+  getComponentsByCategory,
+} from "@/entities/component";
 import { isValidLocale, SUPPORTED_LOCALES } from "@/shared/i18n";
+import { isDynamicParamPlaceholder } from "@/shared/lib/next-params";
 import { ComponentDetailView } from "@/views/component-detail/ui/component-detail-view";
 
 export function generateStaticParams() {
+  const components = Object.values(getComponentsByCategory()).flat();
   return SUPPORTED_LOCALES.flatMap((locale) =>
-    COMPONENT_CATALOG.map((item) => ({ locale, slug: item.slug })),
+    components.map((component) => ({
+      locale,
+      slug: component.slug,
+    })),
   );
 }
 
-async function ResolvedComponentDetail({
+async function ResolvedComponentDetailPage({
   params,
-}: Readonly<{ params: Promise<{ locale: string; slug: string }> }>) {
+}: Readonly<{
+  params: Promise<{ locale: string; slug: string }>;
+}>) {
   const { locale, slug } = await params;
-  if (!isValidLocale(locale)) {
-    notFound();
+
+  if (isDynamicParamPlaceholder(locale) || isDynamicParamPlaceholder(slug)) {
+    return <div className="h-96 animate-pulse rounded-surface bg-subtle" />;
   }
+
   const doc = getComponentBySlug(slug);
-  if (!doc) {
+
+  if (!isValidLocale(locale) || !doc) {
     notFound();
   }
+
   return <ComponentDetailView doc={doc} locale={locale} />;
 }
 
-export default function ComponentDetailPage({
+export default function LocaleComponentDetailPage({
   params,
-}: Readonly<{ params: Promise<{ locale: string; slug: string }> }>) {
+}: Readonly<{
+  params: Promise<{ locale: string; slug: string }>;
+}>) {
   return (
     <React.Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-surface bg-subtle" />
+        <div className="h-96 animate-pulse rounded-surface bg-subtle" />
       }
     >
-      <ResolvedComponentDetail params={params} />
+      <ResolvedComponentDetailPage params={params} />
     </React.Suspense>
   );
 }

@@ -93,10 +93,12 @@ function getServerThemeSnapshot(): ThemeMode | null {
 
 export interface ThemeToggleProps {
   locale?: Locale;
+  className?: string;
 }
 
 export function ThemeToggle({
   locale = DEFAULT_LOCALE,
+  className,
 }: Readonly<ThemeToggleProps>) {
   const theme = React.useSyncExternalStore(
     subscribeTheme,
@@ -140,11 +142,13 @@ export function ThemeToggle({
 
   return (
     <>
-      <div
-        role="group"
-        aria-label={dict.groupLabel}
-        className="grid grid-cols-3 gap-1 rounded-control border border-border-default bg-canvas p-1"
+      <fieldset
+        className={cn(
+          "m-0 inline-flex h-8 min-w-0 items-center gap-0.5 rounded-control border border-border-default bg-canvas p-0.5",
+          className,
+        )}
       >
+        <legend className="sr-only">{dict.groupLabel}</legend>
         {options.map(({ value, label }) => {
           const isActive = theme === value;
           const Icon = THEME_ICONS[value];
@@ -153,21 +157,23 @@ export function ThemeToggle({
               key={value}
               type="button"
               aria-pressed={isActive}
+              aria-label={label}
+              title={label}
               onClick={() => handleSelect(value)}
               className={cn(
-                "flex items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-2px)] px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
+                "inline-flex size-6.5 items-center justify-center rounded-[calc(var(--radius-control)-2px)] text-xs font-medium transition-colors cursor-pointer",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
                 isActive
-                  ? "bg-accent-primary text-accent-primary-fg"
+                  ? "bg-accent-primary text-accent-primary-fg shadow-2xs"
                   : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
               )}
             >
               <Icon className="size-3.5" aria-hidden="true" />
-              <span>{label}</span>
+              <span className="sr-only">{label}</span>
             </button>
           );
         })}
-      </div>
+      </fieldset>
 
       <span
         role="status"

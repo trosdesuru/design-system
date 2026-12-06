@@ -24,6 +24,7 @@ import {
   localizePath,
   type Locale,
 } from "@/shared/i18n";
+import { StackIconStrip } from "@/shared/ui/stack-icons/stack-icons";
 import {
   Sidebar,
   SidebarContent,
@@ -73,6 +74,19 @@ function DocsBrandHeader({ href }: Readonly<{ href: string }>) {
           {SITE_CONFIG.name}
         </span>
       )}
+    </Link>
+  );
+}
+
+function DocsBrandFooter({ href }: Readonly<{ href: string }>) {
+  const { isCollapsed } = useSidebar();
+
+  return (
+    <Link
+      href={href}
+      className="flex items-center justify-center rounded-control py-0.5 font-mono text-[11px] text-ink-muted transition-colors hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring lg:justify-start"
+    >
+      {isCollapsed ? "v0.1" : SITE_CONFIG.domain}
     </Link>
   );
 }
@@ -146,25 +160,71 @@ export function DocsShell({
           </SidebarContent>
 
           <SidebarFooter>
-            <ThemeToggle locale={locale} />
+            <DocsBrandFooter href={homeHref} />
           </SidebarFooter>
         </Sidebar>
       }
       topbar={
-        <div className="flex w-full items-center justify-between gap-4">
-          <span className="font-mono text-xs text-ink-muted">
-            {dict.shell.registryTag}
-          </span>
-          <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-ink-secondary md:inline">
-              {dict.shell.stackTag}
+        <div className="flex w-full min-w-0 items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="truncate rounded-control border border-border-default bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
+              {dict.shell.registryTag}
             </span>
+            <StackIconStrip
+              ariaLabel={dict.shell.stackAriaLabel}
+              compact
+              className="hidden md:flex"
+            />
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
             <LocaleToggle locale={locale} />
+            <span aria-hidden="true" className="h-4 w-px bg-border-default" />
+            <ThemeToggle locale={locale} />
           </div>
         </div>
       }
     >
-      <div className="mx-auto max-w-4xl">{children}</div>
+      <div className="mx-auto flex min-h-full max-w-4xl flex-col justify-between gap-12">
+        <div>{children}</div>
+
+        <footer
+          data-slot="docs-footer"
+          className="border-t border-border-default pt-6 pb-2"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={SITE_CONFIG.brandLogoPath}
+                  alt=""
+                  width={20}
+                  height={20}
+                  aria-hidden="true"
+                  className="size-5 shrink-0 rounded-xs"
+                />
+                <span className="text-sm font-semibold tracking-tight text-ink-primary">
+                  {SITE_CONFIG.name}
+                </span>
+                <span className="font-mono text-xs text-ink-muted">
+                  · {SITE_CONFIG.domain}
+                </span>
+              </div>
+              <p className="text-xs text-ink-secondary">
+                {dict.shell.footerTagline}
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start gap-1.5 sm:items-end">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+                {dict.shell.footerBuiltWith}
+              </span>
+              <StackIconStrip ariaLabel={dict.shell.stackAriaLabel} />
+            </div>
+          </div>
+        </footer>
+      </div>
     </DashboardShell>
   );
 }

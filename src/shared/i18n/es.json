@@ -1,16 +1,19 @@
 {
   "metadata": {
-    "title": "Design System · Registry",
+    "title": "designsystemcn · Registry",
     "description": "Sistema de diseño modular gobernado por tokens CSS y distribuido mediante shadcn registry."
   },
   "brand": {
     "name": "designsystemcn",
-    "domain": "https://designsystemcn.vercel.app",
+    "domain": "suruestudio.com",
     "tagline": "Sistema de Diseño · Registry"
   },
   "shell": {
-    "registryTag": "@mi-ds · Registry v0.1",
+    "registryTag": "designsystemcn · Registry v0.1",
     "stackTag": "Tailwind CSS v4 · React 19 · Next.js 16",
+    "stackAriaLabel": "Stack tecnológico oficial",
+    "footerTagline": "Sistema de diseño multi-marca, accesible (WCAG AA) y distribuible mediante shadcn CLI.",
+    "footerBuiltWith": "Construido con",
     "navFundamentals": "Fundamentos",
     "navIntro": "Introducción",
     "navTokens": "Design Tokens",
@@ -32,12 +35,77 @@
     "templates": "Templates"
   },
   "home": {
-    "badge": "Single Source of Truth",
-    "title": "Design System · Registry",
-    "description": "Sistema de diseño modular gobernado por tokens CSS de 3 niveles en Tailwind v4 y distribuido mediante registry compatible con shadcn CLI.",
-    "quickInstallTitle": "Instalación rápida de tokens",
-    "quickInstallDescription": "Incorpora la paleta semántica (Light/Dark) y la geometría base en cualquier aplicación consumidora.",
-    "copyCliLabel": "Copiar comando CLI"
+    "badge": "Single Source of Truth · v0.1",
+    "title": "Construye sistemas de diseño gobernados por tokens.",
+    "description": "designsystemcn es un registry modular de componentes accesibles (WCAG AA), multi-marca y gobernados por tokens CSS de 3 niveles en Tailwind v4, listo para instalar con shadcn CLI.",
+    "primaryCta": "Explorar componentes",
+    "secondaryCta": "Ver Design Tokens",
+    "quickInstallTitle": "Instalación rápida del tema base",
+    "quickInstallDescription": "Incorpora la paleta semántica (Light/Dark) encapsulada en @layer base y la geometría de controles en tu proyecto.",
+    "copyCliLabel": "Copiar comando CLI",
+    "stats": {
+      "componentsLabel": "Componentes",
+      "componentsValue": "16",
+      "tokensLabel": "Tokens semánticos",
+      "tokensValue": "24",
+      "wcagLabel": "Conformidad",
+      "wcagValue": "WCAG AA"
+    },
+    "heroShowcase": {
+      "windowTitle": "Vitrina interactiva en vivo · Dogfooding",
+      "liveBadge": "En vivo",
+      "tabOverview": "Métricas y Estado",
+      "tabControls": "Controles y Modal",
+      "selectLabel": "Entorno operativo",
+      "selectPlaceholder": "Selecciona entorno",
+      "envProduction": "Producción · suruestudio.com",
+      "envStaging": "Staging · Buswagen Multi-Brand",
+      "envPreview": "Preview · Canary Build",
+      "kpiLatencyTitle": "Latencia P95 Registry",
+      "kpiLatencyDesc": "Artefactos JSON estáticos en edge",
+      "kpiA11yTitle": "Auditoría axe-core",
+      "kpiA11yDesc": "0 violaciones críticas o serias",
+      "inputLabel": "Identificador de despliegue",
+      "inputPlaceholder": "Ej. release-2026.12",
+      "openDialogButton": "Inspeccionar artefacto",
+      "resetButton": "Restablecer",
+      "dialogTitle": "Artefacto verificado por contrato Zod",
+      "dialogDescription": "El componente y sus dependencias transitivas cumplen el esquema Zero Trust y están listos para distribución CLI.",
+      "dialogEnvironmentLabel": "Entorno activo",
+      "dialogReleaseLabel": "Identificador",
+      "dialogConfirmButton": "Confirmar despliegue",
+      "dialogCloseLabel": "Cerrar ventana de inspección",
+      "announcedTab": "Pestaña activa: {tab}",
+      "announcedEnv": "Entorno cambiado a {env}",
+      "announcedConfirmed": "Despliegue {release} confirmado en {env}"
+    },
+    "pillarsHeading": "Arquitectura diseñada para escalar",
+    "pillarsDescription": "Cada pieza del sistema separa estrictamente la lógica de interfaz, los tokens visuales y la capa documental.",
+    "pillars": [
+      {
+        "badge": "Tokens · 3 Niveles",
+        "title": "Single Source of Truth",
+        "description": "Primitivos aislados, variables semánticas Light/Dark en @layer base y puente @theme inline sin colores hardcodeados."
+      },
+      {
+        "badge": "FSD + Registry",
+        "title": "Núcleo 100 % desacoplado",
+        "description": "src/registry/ no importa Next.js ni lógica de aplicación: cada componente se compila a JSON autocontenido."
+      },
+      {
+        "badge": "Zero Trust · CI",
+        "title": "Contratos Zod y E2E CLI",
+        "description": "Validación bidireccional entre catálogo, esquemas Zod, pruebas WCAG AA con vitest-axe e instalación real en CI."
+      },
+      {
+        "badge": "Multi-Marca",
+        "title": "Gobernanza Microfrontend",
+        "description": "Adapta cualquier producto mediante [data-brand] sobrescribiendo acentos y radios sin bifurcar componentes."
+      }
+    ],
+    "exploreHeading": "Explorar por nivel atómico",
+    "exploreDescription": "Selecciona cualquier categoría o componente para probar sus variantes en vivo, consultar sus props y copiar su comando CLI.",
+    "exploreCountLabel": "{count} componentes"
   },
   "tokens": {
     "badge": "Arquitectura de 3 Niveles",
