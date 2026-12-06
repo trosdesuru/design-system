@@ -6,20 +6,26 @@ import path from "node:path";
 
 const ROOT_DIR = process.cwd();
 const PUBLIC_R_DIR = path.join(ROOT_DIR, "public", "r");
-
 const REGISTRY_JSON_PATH = path.join(ROOT_DIR, "registry.json");
+const ROOT_PACKAGE_JSON_PATH = path.join(ROOT_DIR, "package.json");
 
 function loadRegistryTargets() {
   const manifest = JSON.parse(fs.readFileSync(REGISTRY_JSON_PATH, "utf-8"));
+  const homepage =
+    typeof manifest.homepage === "string"
+      ? manifest.homepage.replace(/\/$/, "")
+      : "https://designsystemcn.vercel.app";
   const itemNames = manifest.items.map((item) => item.name);
   const expectedFiles = manifest.items.flatMap((item) =>
     item.files.map((file) => file.path),
   );
-  return { itemNames, expectedFiles };
+  return { homepage, itemNames, expectedFiles };
 }
 
-function createStaticRegistryServer(directory) {
+function createStaticRegistryServer(directory, remoteBaseUrl) {
   return new Promise((resolve, reject) => {
+    let localBaseUrl = "";
+
     const server = http.createServer((req, res) => {
       const requestUrl = new URL(req.url ?? "/", "http://127.0.0.1");
       const relativePath = requestUrl.pathname.replace(/^\/r\//, "");
@@ -34,7 +40,12 @@ function createStaticRegistryServer(directory) {
         return;
       }
 
-      const content = fs.readFileSync(filePath, "utf-8");
+      const rawContent = fs.readFileSync(filePath, "utf-8");
+      const content =
+        remoteBaseUrl && localBaseUrl
+          ? rawContent.replaceAll(`${remoteBaseUrl}/r/`, `${localBaseUrl}/r/`)
+          : rawContent;
+
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(content);
     });
@@ -46,6 +57,7 @@ function createStaticRegistryServer(directory) {
         reject(new Error("No se pudo resolver el puerto del servidor E2E"));
         return;
       }
+      localBaseUrl = `http://127.0.0.1:${address.port}`;
       resolve({ server, port: address.port });
     });
   });
@@ -54,6 +66,8 @@ function createStaticRegistryServer(directory) {
 function scaffoldConsumerProject(tempDir) {
   fs.mkdirSync(path.join(tempDir, "src", "app"), { recursive: true });
 
+  const rootPkg = JSON.parse(fs.readFileSync(ROOT_PACKAGE_JSON_PATH, "utf-8"));
+
   fs.writeFileSync(
     path.join(tempDir, "package.json"),
     JSON.stringify(
@@ -61,6 +75,23 @@ function scaffoldConsumerProject(tempDir) {
         name: "consumer-app-e2e",
         private: true,
         version: "0.0.0",
+        dependencies: rootPkg.dependencies ?? {},
+        devDependencies: rootPkg.devDependencies ?? {},
+      },
+      null,
+      2,
+    ),
+  );
+
+  fs.writeFileSync(
+    path.join(tempDir, "package-lock.json"),
+    JSON.stringify(
+      {
+        name: "consumer-app-e2e",
+        version: "0.0.0",
+        lockfileVersion: 3,
+        requires: true,
+        packages: {},
       },
       null,
       2,
@@ -136,9 +167,12 @@ async function run() {
     );
   }
 
-  const { itemNames, expectedFiles } = loadRegistryTargets();
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "mi-ds-e2e-"));
-  const { server, port } = await createStaticRegistryServer(PUBLIC_R_DIR);
+  const { homepage, itemNames, expectedFiles } = loadRegistryTargets();
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "designsystemcn-e2e-"));
+  const { server, port } = await createStaticRegistryServer(
+    PUBLIC_R_DIR,
+    homepage,
+  );
 
   try {
     scaffoldConsumerProject(tempDir);
@@ -154,7 +188,8 @@ async function run() {
 
     execFileSync(shadcnBin, ["add", ...urls, "--yes", "--overwrite"], {
       cwd: tempDir,
-      stdio: "inherit",
+      stdio: ["ignore", "inherit", "inherit"],
+      timeout: 30_000,
       env: {
         ...process.env,
         CI: "true",
@@ -177,7 +212,8 @@ async function run() {
       ["--noEmit", "-p", path.join(tempDir, "tsconfig.json")],
       {
         cwd: tempDir,
-        stdio: "inherit",
+        stdio: ["ignore", "inherit", "inherit"],
+        timeout: 30_000,
       },
     );
 

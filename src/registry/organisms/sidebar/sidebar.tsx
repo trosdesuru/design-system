@@ -106,7 +106,7 @@ export function Sidebar({
   children,
   "aria-label": ariaLabel,
   ...props
-}: React.HTMLAttributes<HTMLElement>) {
+}: Readonly<React.HTMLAttributes<HTMLElement>>) {
   const { isCollapsed, isMobileOpen, setIsMobileOpen, labels } = useSidebar();
 
   return (
@@ -127,8 +127,8 @@ export function Sidebar({
         data-mobile-open={isMobileOpen}
         aria-label={ariaLabel ?? labels.navigationLabel}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-border-default bg-surface text-ink-primary transition-all duration-200",
-          "lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex shrink-0 flex-col overflow-hidden border-r border-border-default bg-surface text-ink-primary transition-all duration-200",
+          "lg:static lg:h-full lg:translate-x-0",
           isMobileOpen ? "translate-x-0" : "-translate-x-full",
           isCollapsed ? "lg:w-16" : "w-64",
           className,
@@ -145,7 +145,7 @@ export function SidebarHeader({
   className,
   children,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: Readonly<React.HTMLAttributes<HTMLDivElement>>) {
   const { isCollapsed, setIsMobileOpen, labels } = useSidebar();
 
   return (
@@ -160,7 +160,7 @@ export function SidebarHeader({
     >
       <div
         className={cn(
-          "flex items-center gap-2.5 overflow-hidden",
+          "flex min-w-0 items-center gap-2.5 overflow-hidden",
           isCollapsed && "lg:justify-center",
         )}
       >
@@ -183,11 +183,14 @@ export function SidebarHeader({
 export function SidebarContent({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: Readonly<React.HTMLAttributes<HTMLDivElement>>) {
   return (
     <div
       data-slot="sidebar-content"
-      className={cn("flex-1 space-y-6 overflow-y-auto p-3", className)}
+      className={cn(
+        "min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-y-contain p-3",
+        className,
+      )}
       {...props}
     />
   );
@@ -196,7 +199,7 @@ export function SidebarContent({
 export function SidebarGroup({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: Readonly<React.HTMLAttributes<HTMLDivElement>>) {
   return (
     <div
       data-slot="sidebar-group"
@@ -210,7 +213,7 @@ export function SidebarGroupLabel({
   className,
   children,
   ...props
-}: React.HTMLAttributes<HTMLParagraphElement>) {
+}: Readonly<React.HTMLAttributes<HTMLParagraphElement>>) {
   const { isCollapsed } = useSidebar();
 
   if (isCollapsed) {
@@ -368,7 +371,7 @@ export function SidebarItem({
 export function SidebarFooter({
   className,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: Readonly<React.HTMLAttributes<HTMLDivElement>>) {
   return (
     <div
       data-slot="sidebar-footer"
