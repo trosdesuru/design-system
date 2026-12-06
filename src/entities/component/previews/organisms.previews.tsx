@@ -131,7 +131,7 @@ export const ORGANISMS_RENDERERS: Record<string, InteractiveRenderer> = {
           data={FLEET_DATA}
           columns={FLEET_COLUMNS}
           getRowId={(row) => row.id}
-          searchKey={Boolean(values.searchable) ? "unit" : undefined}
+          searchKey={values.searchable ? "unit" : undefined}
           labels={tableLabels}
           isLoading={Boolean(values.isLoading)}
           pageSize={Number(values.pageSize || 4)}

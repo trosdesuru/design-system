@@ -1,7 +1,8 @@
 import * as React from "react";
 import { cn } from "@/registry/lib/cn";
 
-export function NextJsIcon({
+
+export function FigmaIcon({
   className,
   ...props
 }: Readonly<React.SVGProps<SVGSVGElement>>) {
@@ -23,6 +24,35 @@ export function NextJsIcon({
       />
       <path
         d="M15 8.5V13.2"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+export function NextJsIcon({
+  className,
+  ...props
+}: Readonly<React.SVGProps<SVGSVGElement>>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={cn("size-4 shrink-0", className)}
+      {...props}
+    >
+      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M8.5 16.5V7.5L16.5 16.5V7.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16.5 16.5L19.5 13.5"
         stroke="currentColor"
         strokeWidth="1.75"
         strokeLinecap="round"
@@ -162,6 +192,12 @@ export interface StackTechnology {
 }
 
 export const STACK_TECHNOLOGIES: readonly StackTechnology[] = [
+  {
+    id: "figma",
+    name: "Figma",
+    href: "https://figma.com",
+    Icon: FigmaIcon,
+  },
   {
     id: "nextjs",
     name: "Next.js 16",

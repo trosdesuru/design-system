@@ -145,6 +145,15 @@ export function DataTable<TData>({
     return sortedData.slice(start, start + pageSize);
   }, [sortedData, safePage, pageSize]);
 
+  const skeletonRowIds = React.useMemo(
+    () =>
+      Array.from(
+        { length: Math.min(pageSize, 5) },
+        (_, idx) => `skeleton-row-${idx}`,
+      ),
+    [pageSize],
+  );
+
   const handleSort = (key?: keyof TData) => {
     if (!key) return;
     setPage(1);
@@ -270,17 +279,18 @@ export function DataTable<TData>({
 
             <tbody className="divide-y divide-border-default bg-canvas">
               {isLoading &&
-                Array.from({ length: Math.min(pageSize, 5) }).map(
-                  (_, rowIdx) => (
-                    <tr key={`skeleton-row-${rowIdx}`}>
-                      {columns.map((col) => (
-                        <td key={`${col.id}-${rowIdx}`} className="px-4 py-3.5">
-                          <div className="h-4 w-3/4 animate-pulse rounded-control bg-subtle" />
-                        </td>
-                      ))}
-                    </tr>
-                  ),
-                )}
+                skeletonRowIds.map((skeletonRowId) => (
+                  <tr key={skeletonRowId}>
+                    {columns.map((col) => (
+                      <td
+                        key={`${col.id}-${skeletonRowId}`}
+                        className="px-4 py-3.5"
+                      >
+                        <div className="h-4 w-3/4 animate-pulse rounded-control bg-subtle" />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
 
               {!isLoading && paginatedData.length === 0 && (
                 <tr>
