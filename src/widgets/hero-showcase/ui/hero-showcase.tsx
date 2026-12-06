@@ -115,154 +115,164 @@ export function HeroShowcase({
   const inputId = `hero-release-input-${locale}`;
 
   return (
-    <Card
-      data-slot="hero-showcase"
-      className="border-border-strong/80 bg-surface shadow-sm"
-    >
-      <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border-default pb-3.5">
-        <div className="flex items-center gap-2 min-w-0">
-          <span aria-hidden="true" className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-border-strong" />
-            <span className="size-2.5 rounded-full bg-border-strong" />
-            <span className="size-2.5 rounded-full bg-accent-brand" />
-          </span>
-          <CardTitle className="truncate font-mono text-xs font-medium text-ink-secondary">
-            {dict.windowTitle}
-          </CardTitle>
-        </div>
-
-        <Badge variant="success" className="shrink-0">
-          {dict.liveBadge}
-        </Badge>
-      </CardHeader>
-
-      <CardContent className="space-y-5 pt-5">
-        <div className="space-y-1.5">
-          <Label htmlFor={selectId}>{dict.selectLabel}</Label>
-          <Select value={environment} onValueChange={handleEnvironmentChange}>
-            <SelectTrigger id={selectId}>
-              <SelectValue placeholder={dict.selectPlaceholder} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="production">{dict.envProduction}</SelectItem>
-              <SelectItem value="staging">{dict.envStaging}</SelectItem>
-              <SelectItem value="preview">{dict.envPreview}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-
-        <Tabs value={activeTab} onValueChange={handleTabChange}>
-          <TabsList className="w-full">
-            <TabsTrigger value="overview" className="flex-1">
-              {dict.tabOverview}
-            </TabsTrigger>
-            <TabsTrigger value="controls" className="flex-1">
-              {dict.tabControls}
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview" className="mt-4 space-y-3">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <StatCard
-                title={dict.kpiLatencyTitle}
-                value={latencyByEnv[environment]}
-                description={dict.kpiLatencyDesc}
-                icon={<IconActivity className="size-4 text-accent-brand" />}
-              />
-              <StatCard
-                title={dict.kpiA11yTitle}
-                value="100%"
-                description={dict.kpiA11yDesc}
-                icon={
-                  <IconShieldCheck className="size-4 text-status-success" />
-                }
-              />
-            </div>
-          </TabsContent>
-
-          <TabsContent value="controls" className="mt-4 space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor={inputId}>{dict.inputLabel}</Label>
-              <Input
-                id={inputId}
-                value={releaseId}
-                onChange={(event) => setReleaseId(event.target.value)}
-                placeholder={dict.inputPlaceholder}
-              />
-            </div>
-          </TabsContent>
-        </Tabs>
-
-        <Separator />
-
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogTrigger asChild>
-              <Button type="button" size="sm">
-                <IconRocket className="size-4" aria-hidden="true" />
-                <span>{dict.openDialogButton}</span>
-              </Button>
-            </DialogTrigger>
-
-            <DialogContent closeLabel={dict.dialogCloseLabel}>
-              <DialogHeader>
-                <DialogTitle>{dict.dialogTitle}</DialogTitle>
-                <DialogDescription>{dict.dialogDescription}</DialogDescription>
-              </DialogHeader>
-
-              <div className="space-y-2 rounded-control border border-border-default bg-surface p-3 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-ink-secondary">
-                    {dict.dialogEnvironmentLabel}:
-                  </span>
-                  <span className="font-mono font-medium text-ink-primary">
-                    {environmentLabels[environment]}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-ink-secondary">
-                    {dict.dialogReleaseLabel}:
-                  </span>
-                  <span className="font-mono font-medium text-accent-brand">
-                    {releaseId || "release-2026.12"}
-                  </span>
-                </div>
-              </div>
-
-              <DialogFooter>
-                <DialogClose asChild>
-                  <Button type="button" variant="outline">
-                    {dict.dialogCloseLabel}
-                  </Button>
-                </DialogClose>
-                <Button type="button" onClick={handleConfirmDeployment}>
-                  <IconCheck className="size-4" aria-hidden="true" />
-                  <span>{dict.dialogConfirmButton}</span>
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-
-          <Button type="button" variant="ghost" size="sm" onClick={handleReset}>
-            {dict.resetButton}
-          </Button>
-        </div>
-      </CardContent>
-
-      <CardFooter className="border-t border-border-default bg-canvas/60 py-2.5">
-        <p className="truncate font-mono text-[11px] text-ink-muted">
-          Tabs · Select · StatCard · Input · Button · Badge · Dialog
-        </p>
-      </CardFooter>
-
-      <span
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-        className="sr-only"
+    <div>
+      <h2 className="sr-only">{dict.windowTitle}</h2>
+      <Card
+        data-slot="hero-showcase"
+        className="border-border-strong/80 bg-surface shadow-sm"
       >
-        {announcement}
-      </span>
-    </Card>
+        <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border-default pb-3.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span aria-hidden="true" className="flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-border-strong" />
+              <span className="size-2.5 rounded-full bg-border-strong" />
+              <span className="size-2.5 rounded-full bg-accent-brand" />
+            </span>
+            <CardTitle className="truncate font-mono text-xs font-medium text-ink-secondary">
+              {dict.windowTitle}
+            </CardTitle>
+          </div>
+
+          <Badge variant="success" className="shrink-0">
+            {dict.liveBadge}
+          </Badge>
+        </CardHeader>
+
+        <CardContent className="space-y-5 pt-5">
+          <div className="space-y-1.5">
+            <Label htmlFor={selectId}>{dict.selectLabel}</Label>
+            <Select value={environment} onValueChange={handleEnvironmentChange}>
+              <SelectTrigger id={selectId}>
+                <SelectValue placeholder={dict.selectPlaceholder} />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="production">{dict.envProduction}</SelectItem>
+                <SelectItem value="staging">{dict.envStaging}</SelectItem>
+                <SelectItem value="preview">{dict.envPreview}</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <Tabs value={activeTab} onValueChange={handleTabChange}>
+            <TabsList className="w-full">
+              <TabsTrigger value="overview" className="flex-1">
+                {dict.tabOverview}
+              </TabsTrigger>
+              <TabsTrigger value="controls" className="flex-1">
+                {dict.tabControls}
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="overview" className="mt-4 space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <StatCard
+                  title={dict.kpiLatencyTitle}
+                  value={latencyByEnv[environment]}
+                  description={dict.kpiLatencyDesc}
+                  icon={<IconActivity className="size-4 text-accent-brand" />}
+                />
+                <StatCard
+                  title={dict.kpiA11yTitle}
+                  value="100%"
+                  description={dict.kpiA11yDesc}
+                  icon={
+                    <IconShieldCheck className="size-4 text-status-success" />
+                  }
+                />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="controls" className="mt-4 space-y-4">
+              <div className="space-y-1.5">
+                <Label htmlFor={inputId}>{dict.inputLabel}</Label>
+                <Input
+                  id={inputId}
+                  value={releaseId}
+                  onChange={(event) => setReleaseId(event.target.value)}
+                  placeholder={dict.inputPlaceholder}
+                />
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          <Separator />
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+              <DialogTrigger asChild>
+                <Button type="button" size="sm">
+                  <IconRocket className="size-4" aria-hidden="true" />
+                  <span>{dict.openDialogButton}</span>
+                </Button>
+              </DialogTrigger>
+
+              <DialogContent closeLabel={dict.dialogCloseLabel}>
+                <DialogHeader>
+                  <DialogTitle>{dict.dialogTitle}</DialogTitle>
+                  <DialogDescription>
+                    {dict.dialogDescription}
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-2 rounded-control border border-border-default bg-surface p-3 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-ink-secondary">
+                      {dict.dialogEnvironmentLabel}:
+                    </span>
+                    <span className="font-mono font-medium text-ink-primary">
+                      {environmentLabels[environment]}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-ink-secondary">
+                      {dict.dialogReleaseLabel}:
+                    </span>
+                    <span className="font-mono font-medium text-accent-brand">
+                      {releaseId || "release-2026.12"}
+                    </span>
+                  </div>
+                </div>
+
+                <DialogFooter>
+                  <DialogClose asChild>
+                    <Button type="button" variant="outline">
+                      {dict.dialogCloseLabel}
+                    </Button>
+                  </DialogClose>
+                  <Button type="button" onClick={handleConfirmDeployment}>
+                    <IconCheck className="size-4" aria-hidden="true" />
+                    <span>{dict.dialogConfirmButton}</span>
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={handleReset}
+            >
+              {dict.resetButton}
+            </Button>
+          </div>
+        </CardContent>
+
+        <CardFooter className="border-t border-border-default bg-canvas/60 py-2.5">
+          <p className="truncate font-mono text-[11px] text-ink-muted">
+            Tabs · Select · StatCard · Input · Button · Badge · Dialog
+          </p>
+        </CardFooter>
+
+        <span
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="sr-only"
+        >
+          {announcement}
+        </span>
+      </Card>
+    </div>
   );
 }

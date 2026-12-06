@@ -1,17 +1,12 @@
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://suruestudio.com";
+
 export const SITE_CONFIG = {
   name: "designsystemcn",
-  domain: "designsystemcn.vercel.app",
-  defaultUrl: "https://designsystemcn.vercel.app",
+  domain: "suruestudio.com",
+  url: SITE_URL,
   brandLogoPath: "/brand/logo.svg",
+  description:
+    "Sistema de diseño modular gobernado por tokens CSS y distribuido mediante shadcn registry.",
 } as const;
-
-const stripTrailingSlashes = (value: string) => {
-  let end = value.length;
-  while (end > 0 && value[end - 1] === "/") end--;
-  return value.slice(0, end);
-};
-
-export const SITE_URL =
-  (process.env.NEXT_PUBLIC_SITE_URL
-    ? stripTrailingSlashes(process.env.NEXT_PUBLIC_SITE_URL)
-    : undefined) || SITE_CONFIG.defaultUrl;

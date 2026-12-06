@@ -67,10 +67,10 @@ function loadRegistryTargets() {
   const homepage =
     typeof manifest.homepage === "string"
       ? manifest.homepage.replace(/\/$/, "")
-      : "https://suruestudio.com";
+      : "https://designsystemcn.vercel.app";
   const itemNames = manifest.items.map((item) => item.name);
   const expectedFiles = manifest.items.flatMap((item) =>
-    item.files.map((file) => file.path),
+    item.files.map((file) => file.target ?? file.path),
   );
   return { homepage, itemNames, expectedFiles };
 }
