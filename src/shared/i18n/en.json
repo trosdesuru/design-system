@@ -204,5 +204,25 @@
     "select": "Accessible dropdown selector with keyboard navigation, option groups, and validation states.",
     "popover": "Floating container anchored to a trigger with smart positioning and focus management.",
     "tabs": "Accessible tabbed navigation with WAI-ARIA keyboard support and dynamic panels."
+  },
+  "search": {
+    "triggerLabel": "Search...",
+    "dialogTitle": "Quick search",
+    "dialogDescription": "Jump to components, design tokens, and system documentation.",
+    "placeholder": "Type a component, token, or CSS utility...",
+    "emptyState": "No results matched your search.",
+    "resultsAnnouncement": "{count} results available",
+    "groups": {
+      "pages": "Section",
+      "components": "Component",
+      "tokens": "Token"
+    },
+    "pages": {
+      "homeTitle": "Introduction",
+      "homeSubtitle": "System overview, live interactive showcase, and quick install",
+      "tokensTitle": "Design Tokens",
+      "tokensSubtitle": "Semantic variables, geometry scales, and multi-brand theming",
+      "tokenBadge": "CSS Token"
+    }
   }
 }

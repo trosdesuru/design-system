@@ -204,5 +204,25 @@
     "select": "Selector desplegable accesible con navegación por teclado, grupos y estados de validación.",
     "popover": "Contenedor flotante anclado a un disparador con posicionamiento inteligente y gestión de foco.",
     "tabs": "Navegación por pestañas accesible con soporte de teclado WAI-ARIA y paneles dinámicos."
+  },
+  "search": {
+    "triggerLabel": "Buscar...",
+    "dialogTitle": "Búsqueda rápida",
+    "dialogDescription": "Navega por componentes, tokens de diseño y guías del sistema.",
+    "placeholder": "Escribe un componente, token o clase CSS...",
+    "emptyState": "No se encontraron resultados para tu búsqueda.",
+    "resultsAnnouncement": "{count} resultados disponibles",
+    "groups": {
+      "pages": "Sección",
+      "components": "Componente",
+      "tokens": "Token"
+    },
+    "pages": {
+      "homeTitle": "Introducción",
+      "homeSubtitle": "Visión general, vitrina interactiva e instalación rápida",
+      "tokensTitle": "Design Tokens",
+      "tokensSubtitle": "Variables semánticas, escalas de geometría y multi-marca",
+      "tokenBadge": "Token CSS"
+    }
   }
 }

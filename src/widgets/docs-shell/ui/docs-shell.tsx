@@ -1,5 +1,7 @@
 "use client";
 
+import { CommandSearchDialog } from "@/features/command-search";
+
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -170,6 +172,7 @@ export function DocsShell({
             <span className="truncate rounded-control border border-border-default bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
               {dict.shell.registryTag}
             </span>
+            <CommandSearchDialog locale={locale} copy={dict.search} />
             <StackIconStrip
               ariaLabel={dict.shell.stackAriaLabel}
               compact
