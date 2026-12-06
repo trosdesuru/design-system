@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
@@ -8,18 +8,97 @@ const ROOT_DIR = process.cwd();
 const PUBLIC_R_DIR = path.join(ROOT_DIR, "public", "r");
 const REGISTRY_JSON_PATH = path.join(ROOT_DIR, "registry.json");
 const ROOT_PACKAGE_JSON_PATH = path.join(ROOT_DIR, "package.json");
+const DEFAULT_COMMAND_TIMEOUT_MS = 120_000;
+
+function spawnCommand(command, args, options = {}) {
+  const {
+    cwd = ROOT_DIR,
+    env = process.env,
+    timeoutMs = DEFAULT_COMMAND_TIMEOUT_MS,
+  } = options;
+
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, {
+      cwd,
+      stdio: ["ignore", "inherit", "inherit"],
+      env,
+    });
+
+    let timedOut = false;
+
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill("SIGTERM");
+    }, timeoutMs);
+
+    child.on("error", (error) => {
+      clearTimeout(timer);
+      reject(error);
+    });
+
+    child.on("close", (code, signal) => {
+      clearTimeout(timer);
+
+      if (timedOut) {
+        reject(
+          new Error(
+            `Tiempo límite agotado (${timeoutMs}ms) ejecutando: ${command} ${args.join(" ")}`,
+          ),
+        );
+        return;
+      }
+
+      if (code !== 0) {
+        reject(
+          new Error(
+            `Comando falló (exit=${code ?? "null"}, signal=${signal ?? "none"}): ${command} ${args.join(" ")}`,
+          ),
+        );
+        return;
+      }
+
+      resolve();
+    });
+  });
+}
 
 function loadRegistryTargets() {
   const manifest = JSON.parse(fs.readFileSync(REGISTRY_JSON_PATH, "utf-8"));
   const homepage =
     typeof manifest.homepage === "string"
       ? manifest.homepage.replace(/\/$/, "")
-      : "https://designsystemcn.vercel.app";
+      : "https://suruestudio.com";
   const itemNames = manifest.items.map((item) => item.name);
   const expectedFiles = manifest.items.flatMap((item) =>
     item.files.map((file) => file.path),
   );
   return { homepage, itemNames, expectedFiles };
+}
+
+function rewriteRegistryArtifact(rawContent, remoteBaseUrl, localBaseUrl) {
+  const parsed = JSON.parse(rawContent);
+
+  if (Array.isArray(parsed.registryDependencies) && localBaseUrl) {
+    parsed.registryDependencies = parsed.registryDependencies.map((dep) => {
+      if (typeof dep !== "string") return dep;
+
+      if (remoteBaseUrl && dep.startsWith(`${remoteBaseUrl}/r/`)) {
+        return dep.replace(`${remoteBaseUrl}/r/`, `${localBaseUrl}/r/`);
+      }
+
+      if (
+        !dep.startsWith("http://") &&
+        !dep.startsWith("https://") &&
+        !dep.startsWith("@")
+      ) {
+        return `${localBaseUrl}/r/${dep}.json`;
+      }
+
+      return dep;
+    });
+  }
+
+  return JSON.stringify(parsed, null, 2);
 }
 
 function createStaticRegistryServer(directory, remoteBaseUrl) {
@@ -41,10 +120,11 @@ function createStaticRegistryServer(directory, remoteBaseUrl) {
       }
 
       const rawContent = fs.readFileSync(filePath, "utf-8");
-      const content =
-        remoteBaseUrl && localBaseUrl
-          ? rawContent.replaceAll(`${remoteBaseUrl}/r/`, `${localBaseUrl}/r/`)
-          : rawContent;
+      const content = rewriteRegistryArtifact(
+        rawContent,
+        remoteBaseUrl,
+        localBaseUrl,
+      );
 
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(content);
@@ -186,10 +266,9 @@ async function run() {
       `[E2E] Instalando ${itemNames.length} artefactos desde http://127.0.0.1:${port}/r ...`,
     );
 
-    execFileSync(shadcnBin, ["add", ...urls, "--yes", "--overwrite"], {
+    await spawnCommand(shadcnBin, ["add", ...urls, "--yes", "--overwrite"], {
       cwd: tempDir,
-      stdio: ["ignore", "inherit", "inherit"],
-      timeout: 30_000,
+      timeoutMs: 120_000,
       env: {
         ...process.env,
         CI: "true",
@@ -207,18 +286,19 @@ async function run() {
     console.log(
       "[E2E] Validando compilación TypeScript estricta en consumidor...",
     );
-    execFileSync(
+
+    await spawnCommand(
       tscBin,
       ["--noEmit", "-p", path.join(tempDir, "tsconfig.json")],
       {
         cwd: tempDir,
-        stdio: ["ignore", "inherit", "inherit"],
-        timeout: 30_000,
+        timeoutMs: 60_000,
       },
     );
 
     console.log("[E2E] Verificación completada con éxito.");
   } finally {
+    server.closeAllConnections?.();
     server.close();
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
