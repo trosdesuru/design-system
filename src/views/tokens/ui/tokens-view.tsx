@@ -3,8 +3,31 @@ import {
   GEOMETRY_TOKENS,
   SEMANTIC_TOKENS,
 } from "@/entities/token/model/tokens";
+import { CopyButton } from "@/features/copy-snippet/ui/copy-button";
 import { Badge } from "@/registry/atoms/badge/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/registry/molecules/card/card";
 import { DEFAULT_LOCALE, getDictionary, type Locale } from "@/shared/i18n";
+
+const MULTI_BRAND_CSS_SNIPPET = `/* Sobrescritura multi-marca en aplicacion consumidora (ej. Buswagen) */
+[data-brand="buswagen"] {
+  --accent-brand: #0284c7;
+  --accent-brand-fg: #ffffff;
+  --focus-ring: #0284c7;
+  --radius-control: 0.375rem;
+  --radius-surface: 0.5rem;
+}
+
+.dark [data-brand="buswagen"] {
+  --accent-brand: #38bdf8;
+  --accent-brand-fg: #09090b;
+  --focus-ring: #38bdf8;
+}`;
 
 export interface TokensViewProps {
   locale?: Locale;
@@ -80,6 +103,50 @@ export function TokensView({
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="space-y-1.5">
+          <h2 className="text-lg font-semibold text-ink-primary">
+            {dict.multiBrandHeading}
+          </h2>
+          <p className="text-sm text-ink-secondary">
+            {dict.multiBrandDescription}
+          </p>
+        </div>
+
+        <ul className="space-y-2 rounded-surface border border-border-default bg-surface p-4 text-xs text-ink-secondary">
+          {dict.multiBrandRules.map((rule) => (
+            <li key={rule} className="flex items-start gap-2">
+              <span
+                aria-hidden="true"
+                className="mt-1 size-1.5 shrink-0 rounded-full bg-accent-brand"
+              />
+              <span>{rule}</span>
+            </li>
+          ))}
+        </ul>
+
+        <Card>
+          <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="space-y-1">
+              <CardTitle>{dict.multiBrandCardTitle}</CardTitle>
+              <CardDescription>
+                {dict.multiBrandCardDescription}
+              </CardDescription>
+            </div>
+            <CopyButton
+              value={MULTI_BRAND_CSS_SNIPPET}
+              label={dict.multiBrandCopyLabel}
+              locale={locale}
+            />
+          </CardHeader>
+          <CardContent>
+            <pre className="overflow-x-auto rounded-control border border-border-default bg-canvas p-4 font-mono text-xs text-ink-primary">
+              <code>{MULTI_BRAND_CSS_SNIPPET}</code>
+            </pre>
+          </CardContent>
+        </Card>
       </section>
     </div>
   );
