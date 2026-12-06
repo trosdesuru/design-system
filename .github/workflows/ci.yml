@@ -13,7 +13,7 @@ env:
 
 jobs:
   verify:
-    name: Lint, Typecheck, Registry, Tests & Build
+    name: Lint, Typecheck, Registry, E2E, Tests & Build
     runs-on: ubuntu-latest
 
     steps:
@@ -37,6 +37,9 @@ jobs:
 
       - name: Build shadcn registry artifacts
         run: npm run build:registry
+
+      - name: Verify E2E registry installation in clean consumer
+        run: npm run verify:e2e
 
       - name: Run Vitest & WCAG accessibility suite
         run: npm test

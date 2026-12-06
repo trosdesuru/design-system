@@ -93,6 +93,23 @@ export function generateLiveJsxSnippet(
     }
     case "dashboard-shell":
       return `<DashboardShell defaultCollapsed={${Boolean(values.defaultCollapsed)}} sidebar={<Sidebar />} topbar={<span>Centro de control</span>}>\n  {children}\n</DashboardShell>`;
+
+    case "dialog":
+      return `<Dialog>\n  <DialogTrigger asChild><Button>Abrir diálogo</Button></DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>${String(values.title ?? "Confirmar asignación")}</DialogTitle>\n      <DialogDescription>${String(values.description ?? "")}</DialogDescription>\n    </DialogHeader>\n  </DialogContent>\n</Dialog>`;
+
+    case "select": {
+      const attrs = [values.disabled ? "disabled" : ""]
+        .filter(Boolean)
+        .join(" ");
+      const triggerAttrs = values.invalid ? " aria-invalid={true}" : "";
+      return `<Select${attrs ? ` ${attrs}` : ""}>\n  <SelectTrigger${triggerAttrs}><SelectValue placeholder="Selecciona..." /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="l1">Línea 1</SelectItem>\n  </SelectContent>\n</Select>`;
+    }
+
+    case "popover":
+      return `<Popover>\n  <PopoverTrigger asChild><Button variant="outline">Configurar</Button></PopoverTrigger>\n  <PopoverContent align="${String(values.align ?? "center")}">Contenido flotante</PopoverContent>\n</Popover>`;
+
+    case "tabs":
+      return `<Tabs defaultValue="${String(values.defaultValue ?? "resumen")}">\n  <TabsList>\n    <TabsTrigger value="resumen">Resumen</TabsTrigger>\n    <TabsTrigger value="telemetria">Telemetría</TabsTrigger>\n  </TabsList>\n  <TabsContent value="resumen">Panel resumen</TabsContent>\n</Tabs>`;
     default:
       return `<${slug} />`;
   }

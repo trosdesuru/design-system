@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { RADIX_ORGANISMS_RENDERERS } from "./radix-organisms.previews";
 import {
   IconBus,
   IconDashboard,
@@ -119,6 +120,7 @@ export const ORGANISMS_RENDERERS: Record<string, InteractiveRenderer> = {
       </div>
     );
   },
+  ...RADIX_ORGANISMS_RENDERERS,
 
   // En ORGANISMS_RENDERERS:
   "data-table": (values, locale) => {

@@ -11,6 +11,18 @@ Sistema de diseño modular gobernado por tokens CSS de 3 niveles en **Tailwind C
 
 ---
 
+## Inventario del Registry
+
+| Categoría | Componentes |
+| :--- | :--- |
+| **Utilidades y Tokens** | `cn`, `theme` (`theme.css` encapsulado en `@layer base` + soporte multi-marca) |
+| **Átomos** | `Button`, `Badge`, `Input`, `Label`, `Separator` |
+| **Moléculas** | `Card`, `StatCard`, `FormField`, `EmptyState` |
+| **Organismos** | `Sidebar`, `DataTable`, `Dialog`, `Select`, `Popover`, `Tabs` |
+| **Templates** | `DashboardShell` |
+
+---
+
 ## Arquitectura (FSD + Núcleo Registry Aislado)
 
 El repositorio separa de forma estricta el **núcleo distribuible (`src/registry/`)** de la **aplicación expositora estructurada bajo Feature-Sliced Design (FSD)**:

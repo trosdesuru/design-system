@@ -40,6 +40,16 @@
     "description": "Ningún componente referencia valores hexadecimales directos. Toda clase de Tailwind v4 consume variables semánticas adaptables a modo Claro y Oscuro.",
     "semanticHeading": "Nivel 2 · Tokens Semánticos de Color",
     "geometryHeading": "Nivel 3 · Tokens de Geometría y Altura",
+    "multiBrandHeading": "Gobernanza Microfrontend y Theming Multi-Marca",
+    "multiBrandDescription": "Todas las variables base y resets de theme.css están encapsulados en @layer base para convivir en arquitecturas Multi-Zones o Module Federation sin colisiones de especificidad. Para adaptar el sistema a otra marca (por ejemplo, Buswagen), sobrescribe exclusivamente los tokens semánticos y de geometría sin modificar componentes.",
+    "multiBrandCardTitle": "Patrón de personalización por producto ([data-brand])",
+    "multiBrandCardDescription": "Declara un selector de ámbito en tu hoja de estilos consumidora manteniendo intactos los primitivos de Nivel 1 y la accesibilidad WCAG.",
+    "multiBrandCopyLabel": "Copiar CSS multi-marca",
+    "multiBrandRules": [
+      "Encapsulación @layer base: los estilos anfitriones o utilidades de cada microfrontend mantienen prioridad predecible.",
+      "Sobrescritura exclusiva de Nivel 2/3: modifica --accent-brand, --focus-ring, --radius-control y --radius-surface; nunca edites el código fuente de src/registry/.",
+      "Paridad Light/Dark automática: redefine variantes oscuras bajo .dark [data-brand='...'] preservando el contraste mínimo 4.5:1."
+    ],
     "semanticUsage": {
       "--bg-canvas": "Fondo principal de la aplicación y lienzos base.",
       "--bg-surface": "Superficies elevadas: tarjetas, sidebar y cabeceras.",
@@ -116,6 +126,10 @@
     "empty-state": "Estado vacío estructurado para listas sin resultados o vistas iniciales sin datos.",
     "sidebar": "Navegación lateral colapsable en escritorio y drawer accesible en móvil con cierre por Escape.",
     "data-table": "Tabla genérica tipada con búsqueda, ordenación, paginación y reconciliación estable por fila.",
-    "dashboard-shell": "Esqueleto estructural completo que orquesta SidebarProvider, barra superior fija y área principal fluida."
+    "dashboard-shell": "Esqueleto estructural completo que orquesta SidebarProvider, barra superior fija y área principal fluida.",
+    "dialog": "Ventana modal accesible con bloqueo de foco, backdrop y cierre por Escape.",
+    "select": "Selector desplegable accesible con navegación por teclado, grupos y estados de validación.",
+    "popover": "Contenedor flotante anclado a un disparador con posicionamiento inteligente y gestión de foco.",
+    "tabs": "Navegación por pestañas accesible con soporte de teclado WAI-ARIA y paneles dinámicos."
   }
 }

@@ -40,6 +40,16 @@
     "description": "No component references raw hexadecimal colors. Every Tailwind v4 utility consumes semantic variables adaptable to Light and Dark modes.",
     "semanticHeading": "Tier 2 · Semantic Color Tokens",
     "geometryHeading": "Tier 3 · Geometry & Height Tokens",
+    "multiBrandHeading": "Microfrontend Governance & Multi-Brand Theming",
+    "multiBrandDescription": "All base variables and element resets in theme.css are wrapped inside @layer base so multiple microfrontends (Multi-Zones or Module Federation) coexist without CSS specificity collisions. To adapt the system to another brand (such as Buswagen), override only semantic and geometry tokens without forking components.",
+    "multiBrandCardTitle": "Product-scoped theming pattern ([data-brand])",
+    "multiBrandCardDescription": "Scope semantic overrides in your consuming application stylesheet while keeping Tier 1 primitives and WCAG contrast intact.",
+    "multiBrandCopyLabel": "Copy multi-brand CSS",
+    "multiBrandRules": [
+      "@layer base encapsulation: host styles and microfrontend utilities retain predictable cascade priority.",
+      "Tier 2/3 overrides only: customize --accent-brand, --focus-ring, --radius-control, and --radius-surface without editing src/registry/ source files.",
+      "Automatic Light/Dark parity: provide dark mode overrides under .dark [data-brand='...'] while preserving 4.5:1 contrast."
+    ],
     "semanticUsage": {
       "--bg-canvas": "Main application background and base canvases.",
       "--bg-surface": "Elevated surfaces: cards, sidebar, and headers.",
@@ -116,6 +126,10 @@
     "empty-state": "Structured empty state for lists without results or initial views without data.",
     "sidebar": "Collapsible desktop navigation sidebar and accessible mobile drawer with Escape support.",
     "data-table": "Typed generic table with search, sorting, pagination, and stable row reconciliation.",
-    "dashboard-shell": "Complete structural layout orchestrating SidebarProvider, sticky topbar, and fluid main area."
+    "dashboard-shell": "Complete structural layout orchestrating SidebarProvider, sticky topbar, and fluid main area.",
+    "dialog": "Accessible modal window with focus trap, backdrop overlay, and Escape key dismissal.",
+    "select": "Accessible dropdown selector with keyboard navigation, option groups, and validation states.",
+    "popover": "Floating container anchored to a trigger with smart positioning and focus management.",
+    "tabs": "Accessible tabbed navigation with WAI-ARIA keyboard support and dynamic panels."
   }
 }

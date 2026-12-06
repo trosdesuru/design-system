@@ -187,6 +187,62 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Ventana modal accesible con bloqueo de foco, backdrop y cierre por Escape.",
+      "dependencies": ["@radix-ui/react-dialog", "@tabler/icons-react"],
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/organisms/dialog/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Selector desplegable accesible con navegación por teclado, grupos y estados de validación.",
+      "dependencies": ["@radix-ui/react-select", "@tabler/icons-react"],
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/organisms/select/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Contenedor flotante anclado a un disparador con posicionamiento inteligente y gestión de foco.",
+      "dependencies": ["@radix-ui/react-popover"],
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/organisms/popover/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Navegación por pestañas accesible con soporte de teclado WAI-ARIA y paneles dinámicos.",
+      "dependencies": ["@radix-ui/react-tabs"],
+      "registryDependencies": ["cn"],
+      "files": [
+        {
+          "path": "src/registry/organisms/tabs/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

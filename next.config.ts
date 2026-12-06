@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
+import { DEFAULT_LOCALE } from "./src/shared/i18n/config";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  redirects() {
+    return Promise.resolve([
+      {
+        source: "/",
+        destination: `/${DEFAULT_LOCALE}`,
+        permanent: false,
+      },
+    ]);
   },
 };
 

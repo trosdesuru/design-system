@@ -114,7 +114,7 @@ describe("Contrato Zero Trust y Sincronización Bidireccional del Registry", () 
     }
   });
 
-  it("sincroniza bidireccionalmente registry.json con los artefactos compilados en public/r/*.json", (context) => {
+  it("sincroniza bidireccionalmente registry.json con los componentes compilados en public/r/*.json", (context) => {
     if (!fs.existsSync(PUBLIC_R_DIR)) {
       context.skip();
       return;
