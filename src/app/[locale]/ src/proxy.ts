@@ -21,8 +21,9 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const segments = pathname.split("/").filter(Boolean);
-  const firstSegment = segments[0];
+  const firstSegment = pathname
+    .split("/")
+    .find((segment) => segment.length > 0);
 
   if (isValidLocale(firstSegment)) {
     const response = NextResponse.next();
@@ -51,5 +52,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: [
+    String.raw`/((?!_next/static|_next/image|favicon.ico|icon.svg|brand/|r/|.*\..*).*)`,
+  ],
 };
