@@ -7,7 +7,7 @@ export const RegistryItemTypeSchema = z.enum([
 ]);
 
 export const RegistryFileSchema = z.object({
-  path: z.string().min(1, "La ruta del archivo no puede estar vacia"),
+  path: z.string().min(1, "La ruta del archivo no puede estar vacía"),
   type: RegistryItemTypeSchema,
 });
 
@@ -16,11 +16,11 @@ export const RegistryItemSchema = z.object({
     .string()
     .regex(
       /^[a-z0-9-]+$/,
-      "El nombre del item debe estar en kebab-case (a-z, 0-9, -)",
+      "El nombre del ítem debe estar en kebab-case (a-z, 0-9, -)",
     ),
   type: RegistryItemTypeSchema,
-  title: z.string().min(1),
-  description: z.string().min(1),
+  title: z.string().min(1, "El título del ítem es obligatorio"),
+  description: z.string().min(1, "La descripción del ítem es obligatoria"),
   dependencies: z.array(z.string().min(1)).optional(),
   registryDependencies: z.array(z.string().min(1)).optional(),
   files: z.array(RegistryFileSchema).min(1),
@@ -28,10 +28,9 @@ export const RegistryItemSchema = z.object({
 
 export const RegistryManifestSchema = z
   .object({
-    $schema: z.string().url(),
+    $schema: z.url(),
     name: z.string().min(1),
     homepage: z
-      .string()
       .url()
       .refine(
         (url) => !url.includes("localhost") && !url.includes("127.0.0.1"),
@@ -47,7 +46,7 @@ export const RegistryManifestSchema = z
         ctx.addIssue({
           code: "custom",
           path: ["items", index, "name"],
-          message: `Item duplicado en registry.json: "${item.name}"`,
+          message: `Ítem duplicado en registry.json: "${item.name}"`,
         });
       }
       declaredNames.add(item.name);
@@ -66,5 +65,7 @@ export const RegistryManifestSchema = z
     }
   });
 
-export type RegistryManifest = z.infer<typeof RegistryManifestSchema>;
+export type RegistryItemType = z.infer<typeof RegistryItemTypeSchema>;
+export type RegistryFile = z.infer<typeof RegistryFileSchema>;
 export type RegistryItem = z.infer<typeof RegistryItemSchema>;
+export type RegistryManifest = z.infer<typeof RegistryManifestSchema>;

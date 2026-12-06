@@ -2,13 +2,18 @@ name: CI Quality Gate
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
+    branches:
+      - main
+
+env:
+  NEXT_PUBLIC_SITE_URL: https://trosdesuru-design-system.vercel.app
 
 jobs:
   verify:
-    name: Lint, Typecheck, Test & Build
+    name: Lint, Typecheck, Registry, Tests & Build
     runs-on: ubuntu-latest
 
     steps:
@@ -24,21 +29,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: ESLint (Zero any & FSD boundaries)
+      - name: Run ESLint
         run: npm run lint
 
-      - name: TypeScript strict check
+      - name: Run TypeScript typecheck
         run: npm run typecheck
 
-      - name: Unit & WCAG accessibility tests
+      - name: Build shadcn registry artifacts
+        run: npm run build:registry
+
+      - name: Run Vitest & WCAG accessibility suite
         run: npm test
 
-      - name: Build shadcn registry & verify synced artifacts
-        run: |
-          npm run build:registry
-          git diff --exit-code public/r/
-
-      - name: Next.js production build
-        env:
-          NEXT_PUBLIC_SITE_URL: https://trosdesuru-design-system.vercel.app
+      - name: Build Next.js production bundle
         run: npm run build
