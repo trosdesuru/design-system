@@ -17,6 +17,7 @@ import {
 } from "@/entities/component";
 import { LocaleToggle } from "@/features/locale-switcher/ui/locale-toggle";
 import { ThemeToggle } from "@/features/theme-switcher/ui/theme-toggle";
+import { SITE_CONFIG } from "@/shared/config/env";
 import {
   DEFAULT_LOCALE,
   getDictionary,
@@ -31,6 +32,7 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarItem,
+  useSidebar,
 } from "@/registry/organisms/sidebar/sidebar";
 import { DashboardShell } from "@/registry/templates/dashboard-shell/dashboard-shell";
 
@@ -47,6 +49,33 @@ const ORDERED_CATEGORIES: readonly ComponentCategory[] = [
   "organisms",
   "templates",
 ];
+
+function DocsBrandHeader({ href }: Readonly<{ href: string }>) {
+  const { isCollapsed } = useSidebar();
+
+  return (
+    <Link
+      href={href}
+      aria-label={SITE_CONFIG.name}
+      className="flex items-center gap-2.5 rounded-control font-semibold tracking-tight text-ink-primary transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={SITE_CONFIG.brandLogoPath}
+        alt=""
+        width={28}
+        height={28}
+        aria-hidden="true"
+        className="size-7 shrink-0 rounded-control"
+      />
+      {!isCollapsed && (
+        <span className="truncate text-sm font-semibold text-ink-primary">
+          {SITE_CONFIG.name}
+        </span>
+      )}
+    </Link>
+  );
+}
 
 export interface DocsShellProps {
   locale?: Locale;
@@ -70,15 +99,7 @@ export function DocsShell({
       sidebar={
         <Sidebar>
           <SidebarHeader>
-            <Link
-              href={homeHref}
-              className="flex items-center gap-2 font-semibold tracking-tight text-ink-primary"
-            >
-              <span className="inline-flex size-6 items-center justify-center rounded-control bg-accent-primary font-mono text-xs text-accent-primary-fg">
-                DS
-              </span>
-              <span>trosdesuru</span>
-            </Link>
+            <DocsBrandHeader href={homeHref} />
           </SidebarHeader>
 
           <SidebarContent>

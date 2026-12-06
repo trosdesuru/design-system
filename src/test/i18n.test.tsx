@@ -98,7 +98,7 @@ describe("Fase 4 - Internacionalización (i18n) y Props labels", () => {
   it("HomeView y TokensView renderizan completamente en inglés", () => {
     const { rerender } = render(<HomeView locale="en" />);
     expect(
-      screen.getByRole("heading", { name: "trosdesuru Design System" }),
+      screen.getByRole("heading", { name: "Design System · Registry" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Quick token installation")).toBeInTheDocument();
     expect(screen.getByText("Atoms")).toBeInTheDocument();

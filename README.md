@@ -1,4 +1,4 @@
-# trosdesuru Design System (`@mi-ds`)
+# Design System
 
 Sistema de diseño modular gobernado por tokens CSS de 3 niveles en **Tailwind CSS v4** y distribuido mediante un registry compatible con **shadcn CLI**, diseñado como fuente única de verdad para aplicaciones consumidoras (`Dashboard`, `Buswagen` y futuros microfrontends).
 

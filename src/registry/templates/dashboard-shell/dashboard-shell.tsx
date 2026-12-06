@@ -13,6 +13,7 @@ export interface DashboardShellProps {
   topbar?: React.ReactNode;
   defaultCollapsed?: boolean;
   sidebarLabels?: SidebarLabels;
+  mainClassName?: string;
   className?: string;
   children: React.ReactNode;
 }
@@ -22,6 +23,7 @@ export function DashboardShell({
   topbar,
   defaultCollapsed = false,
   sidebarLabels,
+  mainClassName,
   className,
   children,
 }: Readonly<DashboardShellProps>) {
@@ -29,26 +31,31 @@ export function DashboardShell({
     <SidebarProvider defaultCollapsed={defaultCollapsed} labels={sidebarLabels}>
       <div
         data-slot="dashboard-shell"
-        className="flex min-h-screen bg-canvas text-ink-primary"
+        className={cn(
+          "flex h-dvh w-full overflow-hidden bg-canvas text-ink-primary",
+          className,
+        )}
       >
         {sidebar}
-
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <header
             data-slot="dashboard-topbar"
-            className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-border-default bg-canvas/85 px-4 backdrop-blur-sm lg:px-8"
+            className="flex h-14 shrink-0 items-center gap-3 border-b border-border-default bg-surface/95 px-4 backdrop-blur-xs sm:px-6"
           >
             <SidebarTrigger />
-            <div className="flex flex-1 items-center justify-between gap-4">
-              {topbar}
-            </div>
+            {topbar ? (
+              <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
+                {topbar}
+              </div>
+            ) : null}
           </header>
-
           <main
+            id="main-content"
             data-slot="dashboard-main"
+            tabIndex={-1}
             className={cn(
-              "mx-auto w-full max-w-7xl flex-1 p-4 md:p-8",
-              className,
+              "min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 py-6 focus:outline-none sm:px-8 sm:py-8",
+              mainClassName,
             )}
           >
             {children}

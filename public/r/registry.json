@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "mi-ds",
-  "homepage": "https://trosdesuru-design-system.vercel.app",
+  "name": "designsystemcn",
+  "homepage": "https://designsystemcn.vercel.app",
   "items": [
     {
       "name": "cn",

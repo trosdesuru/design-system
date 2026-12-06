@@ -1,7 +1,12 @@
 {
   "metadata": {
-    "title": "trosdesuru Design System (@mi-ds)",
+    "title": "Design System · Registry",
     "description": "Sistema de diseño modular gobernado por tokens CSS y distribuido mediante shadcn registry."
+  },
+  "brand": {
+    "name": "designsystemcn",
+    "domain": "https://designsystemcn.vercel.app",
+    "tagline": "Sistema de Diseño · Registry"
   },
   "shell": {
     "registryTag": "@mi-ds · Registry v0.1",
@@ -28,7 +33,7 @@
   },
   "home": {
     "badge": "Single Source of Truth",
-    "title": "trosdesuru Design System",
+    "title": "Design System · Registry",
     "description": "Sistema de diseño modular gobernado por tokens CSS de 3 niveles en Tailwind v4 y distribuido mediante registry compatible con shadcn CLI.",
     "quickInstallTitle": "Instalación rápida de tokens",
     "quickInstallDescription": "Incorpora la paleta semántica (Light/Dark) y la geometría base en cualquier aplicación consumidora.",
