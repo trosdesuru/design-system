@@ -1,32 +1,33 @@
 import * as React from "react";
 import type { Metadata } from "next";
-import { SITE_CONFIG, SITE_URL } from "@/shared/config/env";
-
 import { notFound } from "next/navigation";
-import { isValidLocale, SUPPORTED_LOCALES } from "@/shared/i18n";
+import {
+  DEFAULT_LOCALE,
+  getDictionary,
+  isValidLocale,
+  SUPPORTED_LOCALES,
+} from "@/shared/i18n";
+import { isDynamicParamPlaceholder } from "@/shared/lib/next-params";
 import { DocsShell } from "@/widgets/docs-shell/ui/docs-shell";
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_CONFIG.name} · Sistema de Diseño y Registry`,
-    template: `%s · ${SITE_CONFIG.name}`,
-  },
-  description:
-    "Sistema de diseño, accesible (WCAG AA) y distribuible mediante shadcn CLI.",
-  icons: {
-    icon: "/icon.svg",
-  },
-  openGraph: {
-    siteName: SITE_CONFIG.name,
-    url: SITE_URL,
-    type: "website",
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = isValidLocale(locale) ? locale : DEFAULT_LOCALE;
+  const dict = getDictionary(resolvedLocale);
+
+  return {
+    title: dict.metadata.title,
+    description: dict.metadata.description,
+  };
+}
 
 async function ResolvedLocaleLayout({
   params,
@@ -36,18 +37,24 @@ async function ResolvedLocaleLayout({
   children: React.ReactNode;
 }>) {
   const { locale } = await params;
+
+  if (isDynamicParamPlaceholder(locale)) {
+    return <DocsShell locale={DEFAULT_LOCALE}>{children}</DocsShell>;
+  }
+
   if (!isValidLocale(locale)) {
     notFound();
   }
+
   return <DocsShell locale={locale}>{children}</DocsShell>;
 }
 
 export default function LocaleLayout({
-  params,
   children,
+  params,
 }: Readonly<{
-  params: Promise<{ locale: string }>;
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
   return (
     <React.Suspense

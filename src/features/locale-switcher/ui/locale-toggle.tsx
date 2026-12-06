@@ -69,16 +69,15 @@ export function LocaleToggle({
 
   return (
     <>
-      <div
-        role="group"
-        aria-label={dict.shell.languageSelectorLabel}
+      <fieldset
         className={cn(
-          "inline-flex items-center gap-1 rounded-control border border-border-default bg-surface p-0.5",
+          "m-0 inline-flex h-8 min-w-0 items-center gap-0.5 rounded-control border border-border-default bg-canvas p-0.5",
           className,
         )}
       >
+        <legend className="sr-only">{dict.shell.languageSelectorLabel}</legend>
         <IconLanguage
-          className="ml-1.5 size-3.5 text-ink-muted"
+          className="mx-1.5 hidden size-3.5 text-ink-muted sm:inline-block"
           aria-hidden="true"
         />
         {LOCALE_OPTIONS.map((option) => {
@@ -91,10 +90,10 @@ export function LocaleToggle({
               aria-label={option.name}
               onClick={() => handleSelectLocale(option.value)}
               className={cn(
-                "rounded-[calc(var(--radius-control)-2px)] px-2 py-0.5 font-mono text-xs font-medium transition-colors cursor-pointer",
+                "inline-flex h-6.5 items-center justify-center rounded-[calc(var(--radius-control)-2px)] px-2 font-mono text-[11px] font-semibold uppercase tracking-wide transition-colors cursor-pointer",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
                 isActive
-                  ? "bg-accent-primary text-accent-primary-fg"
+                  ? "bg-accent-primary text-accent-primary-fg shadow-2xs"
                   : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
               )}
             >
@@ -102,7 +101,7 @@ export function LocaleToggle({
             </button>
           );
         })}
-      </div>
+      </fieldset>
 
       <span
         role="status"
