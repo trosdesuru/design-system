@@ -4,13 +4,11 @@ import * as React from "react";
 import { IconSearch } from "@tabler/icons-react";
 import { Input } from "@/registry/atoms/input/input";
 import { cn } from "@/registry/lib/cn";
+import { DataTableBody } from "./data-table-body";
 import { DataTableFooter } from "./data-table-footer";
 import { DataTableHead } from "./data-table-head";
 import {
   DEFAULT_DATA_TABLE_LABELS,
-  getAlignmentClass,
-  renderCellContent,
-  resolveRowKey,
   type DataTableProps,
   type SortDirection,
 } from "./data-table.types";
@@ -86,15 +84,6 @@ export function DataTable<TData>({
     return sortedData.slice(start, start + pageSize);
   }, [sortedData, safePage, pageSize]);
 
-  const skeletonRowIds = React.useMemo(
-    () =>
-      Array.from(
-        { length: Math.min(pageSize, 5) },
-        (_, idx) => `skeleton-row-${idx}`,
-      ),
-    [pageSize],
-  );
-
   const handleSort = (key?: keyof TData) => {
     if (!key) return;
     setPage(1);
@@ -161,68 +150,16 @@ export function DataTable<TData>({
               onSort={handleSort}
             />
 
-            <tbody className="divide-y divide-border-default bg-canvas">
-              {isLoading &&
-                skeletonRowIds.map((skeletonRowId) => (
-                  <tr key={skeletonRowId}>
-                    {columns.map((col) => (
-                      <td
-                        key={`${col.id}-${skeletonRowId}`}
-                        className="px-3.5 py-3 sm:px-4 sm:py-3.5"
-                      >
-                        <div className="h-4 w-3/4 animate-pulse rounded-control bg-subtle" />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-
-              {!isLoading && paginatedData.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={columns.length}
-                    className="px-4 py-12 text-center text-sm text-ink-secondary"
-                  >
-                    {effectiveEmptyMessage}
-                  </td>
-                </tr>
-              )}
-
-              {!isLoading &&
-                paginatedData.map((row, rowIdx) => (
-                  <tr
-                    key={resolveRowKey(row, rowIdx, safePage, getRowId)}
-                    tabIndex={onRowClick ? 0 : undefined}
-                    onClick={onRowClick ? () => onRowClick(row) : undefined}
-                    onKeyDown={
-                      onRowClick
-                        ? (event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault();
-                              onRowClick(row);
-                            }
-                          }
-                        : undefined
-                    }
-                    className={cn(
-                      "transition-colors hover:bg-subtle/50",
-                      onRowClick &&
-                        "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus-ring",
-                    )}
-                  >
-                    {columns.map((col) => (
-                      <td
-                        key={col.id}
-                        className={cn(
-                          "px-3.5 py-3 text-ink-primary sm:px-4 sm:py-3.5",
-                          getAlignmentClass(col.align),
-                        )}
-                      >
-                        {renderCellContent(col, row)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-            </tbody>
+            <DataTableBody
+              columns={columns}
+              rows={paginatedData}
+              safePage={safePage}
+              pageSize={pageSize}
+              isLoading={isLoading}
+              emptyMessage={effectiveEmptyMessage}
+              getRowId={getRowId}
+              onRowClick={onRowClick}
+            />
           </table>
         </div>
 

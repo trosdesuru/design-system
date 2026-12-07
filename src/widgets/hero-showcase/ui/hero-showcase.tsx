@@ -1,10 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { IconActivity, IconShieldCheck } from "@tabler/icons-react";
 import { Badge } from "@/registry/atoms/badge/badge";
 import { Button } from "@/registry/atoms/button/button";
-import { Input } from "@/registry/atoms/input/input";
 import { Label } from "@/registry/atoms/label/label";
 import { Separator } from "@/registry/atoms/separator/separator";
 import {
@@ -14,7 +12,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/registry/molecules/card/card";
-import { StatCard } from "@/registry/molecules/stat-card/stat-card";
 import {
   Select,
   SelectContent,
@@ -23,12 +20,6 @@ import {
   SelectValue,
 } from "@/registry/organisms/select/select";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/registry/organisms/tabs/tabs";
-import {
   DEFAULT_LOCALE,
   formatMessage,
   getDictionary,
@@ -36,11 +27,11 @@ import {
 } from "@/shared/i18n";
 import {
   DEFAULT_RELEASE_ID,
-  LATENCY_BY_ENV,
   SHOWCASE_STACK_SUMMARY,
   type EnvironmentId,
 } from "../model/hero-showcase.data";
 import { HeroShowcaseDialog } from "./hero-showcase-dialog";
+import { HeroShowcaseTabs } from "./hero-showcase-tabs";
 
 export interface HeroShowcaseProps {
   locale?: Locale;
@@ -107,7 +98,10 @@ export function HeroShowcase({
       >
         <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border-default pb-3.5">
           <div className="flex min-w-0 items-center gap-2">
-            <span aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="flex shrink-0 items-center gap-1.5"
+            >
               <span className="size-2.5 rounded-full bg-border-strong" />
               <span className="size-2.5 rounded-full bg-border-strong" />
               <span className="size-2.5 rounded-full bg-accent-brand" />
@@ -137,51 +131,15 @@ export function HeroShowcase({
             </Select>
           </div>
 
-          <Tabs value={activeTab} onValueChange={handleTabChange}>
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="overview" className="min-w-0 truncate">
-                {dict.tabOverview}
-              </TabsTrigger>
-              <TabsTrigger value="controls" className="min-w-0 truncate">
-                {dict.tabControls}
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="overview" className="mt-4 space-y-3">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="min-w-0">
-                  <StatCard
-                    title={dict.kpiLatencyTitle}
-                    value={LATENCY_BY_ENV[environment]}
-                    description={dict.kpiLatencyDesc}
-                    icon={<IconActivity className="size-4 text-accent-brand" />}
-                  />
-                </div>
-                <div className="min-w-0">
-                  <StatCard
-                    title={dict.kpiA11yTitle}
-                    value="100%"
-                    description={dict.kpiA11yDesc}
-                    icon={
-                      <IconShieldCheck className="size-4 text-status-success" />
-                    }
-                  />
-                </div>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="controls" className="mt-4 space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor={inputId}>{dict.inputLabel}</Label>
-                <Input
-                  id={inputId}
-                  value={releaseId}
-                  onChange={(event) => setReleaseId(event.target.value)}
-                  placeholder={dict.inputPlaceholder}
-                />
-              </div>
-            </TabsContent>
-          </Tabs>
+          <HeroShowcaseTabs
+            activeTab={activeTab}
+            onTabChange={handleTabChange}
+            environment={environment}
+            releaseId={releaseId}
+            onReleaseIdChange={setReleaseId}
+            inputId={inputId}
+            copy={dict}
+          />
 
           <Separator />
 

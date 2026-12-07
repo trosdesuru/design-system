@@ -147,6 +147,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "src/registry/organisms/sidebar/sidebar-sections.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "src/registry/organisms/sidebar/sidebar.tsx",
           "type": "registry:ui"
         }
@@ -188,6 +192,10 @@
         },
         {
           "path": "src/registry/organisms/data-table/data-table-head.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/organisms/data-table/data-table-body.tsx",
           "type": "registry:ui"
         },
         {
