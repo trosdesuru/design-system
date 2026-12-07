@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { DataTable } from "@/registry/organisms/data-table/data-table";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarItem,
+  SidebarProvider,
+} from "@/registry/organisms/sidebar/sidebar";
 import { getDictionary } from "@/shared/i18n";
 import { HomeView } from "@/views/home/ui/home-view";
 import { TokensView } from "@/views/tokens/ui/tokens-view";
@@ -84,5 +91,33 @@ describe("Fase 11 · Auditoría Responsive (375px / 768px / 1280px+)", () => {
     const table = tableContainer.querySelector("table");
     expect(wrapper?.className).toContain("min-w-0");
     expect(table?.className).toContain("min-w-[36rem]");
+  });
+
+  it("blinda Sidebar y DataTable modularizados para viewports estrechos (375px)", () => {
+    const { container: sidebarContainer } = render(
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarContent>
+            <SidebarItem active>Inicio</SidebarItem>
+          </SidebarContent>
+        </Sidebar>
+      </SidebarProvider>,
+    );
+    const aside = sidebarContainer.querySelector('[data-slot="sidebar"]');
+    expect(aside?.className).toContain("max-w-[calc(100vw-3rem)]");
+
+    const { container: tableContainer } = render(
+      <DataTable
+        data={[{ id: "1", name: "Button" }]}
+        columns={[{ id: "name", header: "Nombre", accessorKey: "name" }]}
+      />,
+    );
+    const dataTableRoot = tableContainer.querySelector('[data-slot="data-table"]');
+    const dataTableFooter = tableContainer.querySelector(
+      '[data-slot="data-table-footer"]',
+    );
+    expect(dataTableRoot?.className).toContain("min-w-0");
+    expect(dataTableFooter?.className).toContain("flex-col");
+    expect(dataTableFooter?.className).toContain("sm:flex-row");
   });
 });

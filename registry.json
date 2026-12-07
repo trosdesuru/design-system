@@ -33,8 +33,13 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Átomo de acción con variantes semánticas y estado de carga.",
-      "dependencies": ["class-variance-authority", "@tabler/icons-react"],
-      "registryDependencies": ["cn"],
+      "dependencies": [
+        "class-variance-authority",
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/atoms/button/button.tsx",
@@ -47,8 +52,12 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Átomo indicador de estado o categoría.",
-      "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["cn"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/atoms/badge/badge.tsx",
@@ -61,7 +70,9 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Átomo de entrada de texto con soporte de foco y estado aria-invalid.",
-      "registryDependencies": ["cn"],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/atoms/input/input.tsx",
@@ -74,7 +85,9 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Átomo de etiqueta accesible para controles de formulario.",
-      "registryDependencies": ["cn"],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/atoms/label/label.tsx",
@@ -87,7 +100,9 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "Átomo divisor horizontal o vertical.",
-      "registryDependencies": ["cn"],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/atoms/separator/separator.tsx",
@@ -100,7 +115,9 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Molécula de superficie componible con cabecera, contenido y pie.",
-      "registryDependencies": ["cn"],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/molecules/card/card.tsx",
@@ -113,9 +130,22 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "Organismo de navegación lateral colapsable en escritorio y drawer en móvil.",
-      "dependencies": ["@tabler/icons-react"],
-      "registryDependencies": ["cn", "button"],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "cn",
+        "button"
+      ],
       "files": [
+        {
+          "path": "src/registry/organisms/sidebar/sidebar-context.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/organisms/sidebar/sidebar-item.tsx",
+          "type": "registry:ui"
+        },
         {
           "path": "src/registry/organisms/sidebar/sidebar.tsx",
           "type": "registry:ui"
@@ -127,7 +157,10 @@
       "type": "registry:ui",
       "title": "DashboardShell",
       "description": "Template estructural con sidebar, topbar sticky y contenedor principal fluido.",
-      "registryDependencies": ["cn", "sidebar"],
+      "registryDependencies": [
+        "cn",
+        "sidebar"
+      ],
       "files": [
         {
           "path": "src/registry/templates/dashboard-shell/dashboard-shell.tsx",
@@ -140,9 +173,27 @@
       "type": "registry:ui",
       "title": "DataTable",
       "description": "Organismo de tabla genérica tipada con búsqueda, ordenación y paginación.",
-      "dependencies": ["@tabler/icons-react"],
-      "registryDependencies": ["cn", "input", "button"],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "cn",
+        "input",
+        "button"
+      ],
       "files": [
+        {
+          "path": "src/registry/organisms/data-table/data-table.types.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/organisms/data-table/data-table-head.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/organisms/data-table/data-table-footer.tsx",
+          "type": "registry:ui"
+        },
         {
           "path": "src/registry/organisms/data-table/data-table.tsx",
           "type": "registry:ui"
@@ -154,8 +205,14 @@
       "type": "registry:ui",
       "title": "StatCard",
       "description": "Molécula KPI con valor principal, icono opcional e indicador de tendencia.",
-      "dependencies": ["@tabler/icons-react"],
-      "registryDependencies": ["cn", "card", "badge"],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "cn",
+        "card",
+        "badge"
+      ],
       "files": [
         {
           "path": "src/registry/molecules/stat-card/stat-card.tsx",
@@ -168,7 +225,11 @@
       "type": "registry:ui",
       "title": "FormField",
       "description": "Molécula de campo de formulario accesible que combina Label, Input y mensajes de error.",
-      "registryDependencies": ["cn", "label", "input"],
+      "registryDependencies": [
+        "cn",
+        "label",
+        "input"
+      ],
       "files": [
         {
           "path": "src/registry/molecules/form-field/form-field.tsx",
@@ -181,7 +242,9 @@
       "type": "registry:ui",
       "title": "EmptyState",
       "description": "Molécula para comunicar ausencia de datos o estados iniciales con acción principal.",
-      "registryDependencies": ["cn"],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/molecules/empty-state/empty-state.tsx",
@@ -194,8 +257,13 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "Ventana modal accesible con bloqueo de foco, backdrop y cierre por Escape.",
-      "dependencies": ["@radix-ui/react-dialog", "@tabler/icons-react"],
-      "registryDependencies": ["cn"],
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/organisms/dialog/dialog.tsx",
@@ -208,8 +276,13 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "Selector desplegable accesible con navegación por teclado, grupos y estados de validación.",
-      "dependencies": ["@radix-ui/react-select", "@tabler/icons-react"],
-      "registryDependencies": ["cn"],
+      "dependencies": [
+        "@radix-ui/react-select",
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/organisms/select/select.tsx",
@@ -222,8 +295,12 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "Contenedor flotante anclado a un disparador con posicionamiento inteligente y gestión de foco.",
-      "dependencies": ["@radix-ui/react-popover"],
-      "registryDependencies": ["cn"],
+      "dependencies": [
+        "@radix-ui/react-popover"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/organisms/popover/popover.tsx",
@@ -236,8 +313,12 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Navegación por pestañas accesible con soporte de teclado WAI-ARIA y paneles dinámicos.",
-      "dependencies": ["@radix-ui/react-tabs"],
-      "registryDependencies": ["cn"],
+      "dependencies": [
+        "@radix-ui/react-tabs"
+      ],
+      "registryDependencies": [
+        "cn"
+      ],
       "files": [
         {
           "path": "src/registry/organisms/tabs/tabs.tsx",
