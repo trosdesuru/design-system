@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "clean": "rm -rf .next out",
-    "verify:e2e": "node scripts/verify-registry-install.mjs"
+    "verify:e2e": "node scripts/verify-registry-install.mjs",
+    "verify:tokens": "node scripts/verify-tokens.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.2",

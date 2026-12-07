@@ -4,6 +4,7 @@ import {
   SEMANTIC_TOKENS,
 } from "@/entities/token/model/tokens";
 import { CopyButton } from "@/features/copy-snippet/ui/copy-button";
+import { TokenStudio } from "@/features/token-studio/ui/token-studio";
 import { Badge } from "@/registry/atoms/badge/badge";
 import {
   Card,
@@ -49,6 +50,8 @@ export function TokensView({
         </h1>
         <p className="text-sm text-ink-secondary">{dict.description}</p>
       </header>
+
+      <TokenStudio locale={locale} />
 
       <section className="min-w-0 space-y-3">
         <h2 className="text-lg font-semibold text-ink-primary">
