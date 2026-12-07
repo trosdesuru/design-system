@@ -1,6 +1,6 @@
 import * as React from "react";
 import { notFound } from "next/navigation";
-import { DEFAULT_LOCALE, isValidLocale } from "@/shared/i18n";
+import { DEFAULT_LOCALE, isValidLocale, SUPPORTED_LOCALES } from "@/shared/i18n";
 import { isDynamicParamPlaceholder } from "@/shared/lib/next-params";
 import { TokensView } from "@/views/tokens/ui/tokens-view";
 
@@ -20,6 +20,10 @@ async function ResolvedTokensPage({
   }
 
   return <TokensView locale={locale} />;
+}
+
+export function generateStaticParams() {
+  return SUPPORTED_LOCALES.map((locale) => ({ locale }));
 }
 
 export default function LocaleTokensPage({
