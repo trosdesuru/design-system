@@ -16,21 +16,24 @@ export function PropsTable({
   const dict = getDictionary(locale).propsTable;
 
   return (
-    <div className="overflow-hidden rounded-surface border border-border-default bg-surface">
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
+    <div
+      data-slot="props-table"
+      className="w-full min-w-0 overflow-hidden rounded-surface border border-border-default bg-surface"
+    >
+      <div className="w-full overflow-x-auto">
+        <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-border-default bg-subtle/60 text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3">
                 {dict.propCol}
               </th>
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3">
                 {dict.typeCol}
               </th>
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3">
                 {dict.defaultCol}
               </th>
-              <th scope="col" className="px-4 py-3">
+              <th scope="col" className="px-3 py-2.5 sm:px-4 sm:py-3">
                 {dict.descriptionCol}
               </th>
             </tr>
@@ -38,16 +41,16 @@ export function PropsTable({
           <tbody className="divide-y divide-border-default bg-canvas">
             {propsList.map((prop) => (
               <tr key={prop.name}>
-                <td className="px-4 py-3 font-mono text-xs font-semibold text-ink-primary">
+                <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs font-semibold text-ink-primary sm:px-4 sm:py-3">
                   {prop.name}
                 </td>
-                <td className="px-4 py-3 font-mono text-xs text-accent-brand">
+                <td className="px-3 py-2.5 font-mono text-xs text-accent-brand sm:px-4 sm:py-3">
                   {prop.type}
                 </td>
-                <td className="px-4 py-3 font-mono text-xs text-ink-secondary">
+                <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-ink-secondary sm:px-4 sm:py-3">
                   {prop.defaultValue}
                 </td>
-                <td className="px-4 py-3 text-ink-secondary">
+                <td className="min-w-44 px-3 py-2.5 text-ink-secondary sm:px-4 sm:py-3">
                   {prop.description}
                 </td>
               </tr>

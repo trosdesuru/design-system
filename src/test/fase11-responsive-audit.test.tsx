@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { getDictionary } from "@/shared/i18n";
 import { HomeView } from "@/views/home/ui/home-view";
+import { TokensView } from "@/views/tokens/ui/tokens-view";
+import { ComponentPlayground } from "@/widgets/component-playground/ui/component-playground";
 import { DocsShell } from "@/widgets/docs-shell/ui/docs-shell";
+import { PropsTable } from "@/widgets/props-table/ui/props-table";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/es",
@@ -47,5 +50,39 @@ describe("Fase 11 · Auditoría Responsive (375px / 768px / 1280px+)", () => {
     const footer = container.querySelector('[data-slot="docs-footer"]');
     expect(footer).not.toBeNull();
     expect(footer?.className).toContain("min-w-0");
+  });
+
+  it("blinda TokensView, ComponentPlayground y PropsTable en 375px, 768px y 1280px+", () => {
+    const { container: tokensContainer } = render(<TokensView locale="es" />);
+    const cssSnippetPre = tokensContainer.querySelector("pre");
+    expect(cssSnippetPre?.className).toContain("max-w-full");
+    expect(cssSnippetPre?.className).toContain("overflow-x-auto");
+
+    const { container: playgroundContainer } = render(
+      <ComponentPlayground slug="button" controls={[]} locale="es" />,
+    );
+    const playground = playgroundContainer.querySelector(
+      '[data-slot="component-playground"]',
+    );
+    expect(playground?.className).toContain("w-full");
+    expect(playground?.className).toContain("min-w-0");
+
+    const { container: tableContainer } = render(
+      <PropsTable
+        locale="es"
+        propsList={[
+          {
+            name: "variant",
+            type: '"primary" | "secondary"',
+            defaultValue: '"primary"',
+            description: "Variante visual del componente",
+          },
+        ]}
+      />,
+    );
+    const wrapper = tableContainer.querySelector('[data-slot="props-table"]');
+    const table = tableContainer.querySelector("table");
+    expect(wrapper?.className).toContain("min-w-0");
+    expect(table?.className).toContain("min-w-[36rem]");
   });
 });

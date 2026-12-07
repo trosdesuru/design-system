@@ -46,7 +46,7 @@ export function ComponentPlayground({
   >({});
 
   const values = React.useMemo<PreviewValues>(
-    () => ({ ...initialValues, ...(overridesBySlug[slug] ?? {}) }),
+    () => ({ ...initialValues, ...overridesBySlug[slug] }),
     [initialValues, overridesBySlug, slug],
   );
 
@@ -77,7 +77,7 @@ export function ComponentPlayground({
     setOverridesBySlug((prev) => ({
       ...prev,
       [slug]: {
-        ...(prev[slug] ?? {}),
+        ...prev[slug],
         [key]: nextValue,
       },
     }));
@@ -95,11 +95,11 @@ export function ComponentPlayground({
     <div
       data-slot="component-playground"
       className={cn(
-        "overflow-hidden rounded-surface border border-border-default bg-surface",
+        "w-full min-w-0 overflow-hidden rounded-surface border border-border-default bg-surface",
         className,
       )}
     >
-      <div className="flex min-h-56 items-center justify-center bg-canvas p-8">
+      <div className="flex min-h-48 w-full min-w-0 items-center justify-center overflow-x-auto bg-canvas p-4 sm:min-h-56 sm:p-6 lg:p-8">
         {renderComponent ? (
           <ErrorBoundary
             boundaryName={`ComponentPlayground:${slug}`}
@@ -109,7 +109,9 @@ export function ComponentPlayground({
             description={dict.errorDescription}
             retryLabel={dict.errorRetryLabel}
           >
-            {renderComponent(values, locale)}
+            <div className="flex w-full min-w-0 items-center justify-center">
+              {renderComponent(values, locale)}
+            </div>
           </ErrorBoundary>
         ) : (
           <p className="text-sm text-ink-secondary">
@@ -127,11 +129,17 @@ export function ComponentPlayground({
         onReset={resetValues}
       />
 
-      <div className="flex items-center justify-between gap-4 border-t border-border-default bg-canvas px-4 py-3">
-        <pre className="overflow-x-auto font-mono text-xs text-ink-primary">
+      <div className="flex flex-col gap-2.5 border-t border-border-default bg-canvas px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4">
+        <pre className="min-w-0 max-w-full flex-1 overflow-x-auto font-mono text-xs text-ink-primary">
           <code>{liveJsx}</code>
         </pre>
-        <CopyButton value={liveJsx} label={dict.copyJsxLabel} locale={locale} />
+        <div className="shrink-0 self-end sm:self-center">
+          <CopyButton
+            value={liveJsx}
+            label={dict.copyJsxLabel}
+            locale={locale}
+          />
+        </div>
       </div>
     </div>
   );
