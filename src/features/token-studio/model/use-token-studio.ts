@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import {
-  createInitialTokenState,
-  type PrimitiveCategory,
-  type ThreeTierTokenState,
+import { createInitialTokenState } from "@/entities/token/model/three-tier-tokens.data";
+import type {
+  PrimitiveCategory,
+  ThreeTierTokenState,
 } from "@/entities/token/model/three-tier-tokens.types";
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
