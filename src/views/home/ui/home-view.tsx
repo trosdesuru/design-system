@@ -8,10 +8,7 @@ import {
 import { DocsFooter } from "@/widgets/docs-shell/ui/docs-footer";
 import { DocsSidebarNav } from "@/widgets/docs-shell/ui/docs-sidebar-nav";
 import { LandingNavbar } from "@/widgets/docs-shell/ui/landing-navbar";
-import { CommandSpotlightViewport } from "./command-spotlight-viewport";
-import { HomeExploreSection } from "./home-explore-section";
 import { HomeHeroSection } from "./home-hero-section";
-import { HomePillarsSection } from "./home-pillars-section";
 
 export interface HomeViewProps {
   locale?: Locale;
@@ -23,21 +20,29 @@ export function HomeView({ locale = DEFAULT_LOCALE }: Readonly<HomeViewProps>) {
 
   return (
     <SidebarProvider labels={dict.shell.sidebarLabels}>
-      <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-canvas text-ink-primary">
+      <div className="relative flex min-h-dvh w-full flex-col bg-canvas text-ink-primary lg:h-dvh lg:overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_68%_46%,color-mix(in_oklab,var(--accent-brand)_19%,transparent),transparent_72%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_22%_0%,color-mix(in_oklab,var(--accent-brand)_10%,transparent),transparent_68%)]" />
+        </div>
+
         <DocsSidebarNav locale={locale} pathname={homePath} mobileOnly />
         <LandingNavbar locale={locale} />
 
-        <CommandSpotlightViewport>
-          <div className="mx-auto flex min-h-full w-full min-w-0 max-w-7xl flex-col justify-between gap-14 px-4 pt-4 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:gap-20 lg:px-8">
-            <div className="min-w-0 space-y-16 sm:space-y-24">
-              <HomeHeroSection locale={locale} />
-              <HomePillarsSection locale={locale} />
-              <HomeExploreSection locale={locale} />
-            </div>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="relative z-10 flex min-h-0 flex-1 flex-col justify-between overflow-y-auto overscroll-y-contain pt-16 focus:outline-none lg:overflow-hidden"
+        >
+          <HomeHeroSection locale={locale} />
 
+          <div className="mx-auto w-full min-w-0 max-w-7xl shrink-0 px-4 pt-2 pb-3 sm:px-6 lg:px-8">
             <DocsFooter locale={locale} />
           </div>
-        </CommandSpotlightViewport>
+        </main>
       </div>
     </SidebarProvider>
   );
