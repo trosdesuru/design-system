@@ -20,7 +20,7 @@ async function LocaleBoundary({
 
 export default function LocaleLayout(props: Readonly<LocaleLayoutProps>) {
   return (
-    <React.Suspense fallback={null}>
+    <React.Suspense fallback={<>{props.children}</>}>
       <LocaleBoundary {...props} />
     </React.Suspense>
   );

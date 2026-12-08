@@ -7,7 +7,7 @@ import {
 import { isValidLocale, SUPPORTED_LOCALES } from "@/shared/i18n";
 import { isDynamicParamPlaceholder } from "@/shared/lib/next-params";
 import { ComponentDetailView } from "@/views/component-detail/ui/component-detail-view";
-import { DocsShell } from "@/widgets/docs-shell/ui/docs-shell";
+import { DocsContentSkeleton } from "@/widgets/docs-shell/ui/docs-content-skeleton";
 
 export function generateStaticParams() {
   const components = Object.values(getComponentsByCategory()).flat();
@@ -27,7 +27,7 @@ async function ResolvedComponentDetailPage({
   const { locale, slug } = await params;
 
   if (isDynamicParamPlaceholder(locale) || isDynamicParamPlaceholder(slug)) {
-    return <div className="h-96 animate-pulse rounded-surface bg-subtle" />;
+    return <DocsContentSkeleton />;
   }
 
   const doc = getComponentBySlug(slug);
@@ -36,11 +36,7 @@ async function ResolvedComponentDetailPage({
     notFound();
   }
 
-  return (
-    <DocsShell locale={locale}>
-      <ComponentDetailView doc={doc} locale={locale} />
-    </DocsShell>
-  );
+  return <ComponentDetailView doc={doc} locale={locale} />;
 }
 
 export default function LocaleComponentDetailPage({
@@ -49,11 +45,7 @@ export default function LocaleComponentDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }>) {
   return (
-    <React.Suspense
-      fallback={
-        <div className="h-96 animate-pulse rounded-surface bg-subtle" />
-      }
-    >
+    <React.Suspense fallback={<DocsContentSkeleton />}>
       <ResolvedComponentDetailPage params={params} />
     </React.Suspense>
   );

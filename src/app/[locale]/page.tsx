@@ -1,7 +1,12 @@
 import * as React from "react";
 import { notFound } from "next/navigation";
-import { DEFAULT_LOCALE, isValidLocale, SUPPORTED_LOCALES } from "@/shared/i18n";
+import {
+  DEFAULT_LOCALE,
+  isValidLocale,
+  SUPPORTED_LOCALES,
+} from "@/shared/i18n";
 import { isDynamicParamPlaceholder } from "@/shared/lib/next-params";
+import { HomePageSkeleton } from "@/views/home/ui/home-page-skeleton";
 import { HomeView } from "@/views/home/ui/home-view";
 
 async function ResolvedHomePage({
@@ -32,11 +37,7 @@ export default function LocaleHomePage({
   params: Promise<{ locale: string }>;
 }>) {
   return (
-    <React.Suspense
-      fallback={
-        <div className="h-96 animate-pulse rounded-surface bg-subtle" />
-      }
-    >
+    <React.Suspense fallback={<HomePageSkeleton />}>
       <ResolvedHomePage params={params} />
     </React.Suspense>
   );
