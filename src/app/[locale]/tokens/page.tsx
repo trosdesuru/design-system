@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DEFAULT_LOCALE, isValidLocale, SUPPORTED_LOCALES } from "@/shared/i18n";
 import { isDynamicParamPlaceholder } from "@/shared/lib/next-params";
 import { TokensView } from "@/views/tokens/ui/tokens-view";
+import { DocsShell } from "@/widgets/docs-shell/ui/docs-shell";
 
 async function ResolvedTokensPage({
   params,
@@ -12,14 +13,22 @@ async function ResolvedTokensPage({
   const { locale } = await params;
 
   if (isDynamicParamPlaceholder(locale)) {
-    return <TokensView locale={DEFAULT_LOCALE} />;
+    return (
+      <DocsShell locale={DEFAULT_LOCALE}>
+        <TokensView locale={DEFAULT_LOCALE} />
+      </DocsShell>
+    );
   }
 
   if (!isValidLocale(locale)) {
     notFound();
   }
 
-  return <TokensView locale={locale} />;
+  return (
+    <DocsShell locale={locale}>
+      <TokensView locale={locale} />
+    </DocsShell>
+  );
 }
 
 export function generateStaticParams() {

@@ -50,9 +50,11 @@ describe("Fase 11 · Auditoría Responsive (375px / 768px / 1280px+)", () => {
       </DocsShell>,
     );
 
-    const registryTag = screen.getByText(dictEs.shell.registryTag);
-    expect(registryTag.className).toContain("hidden");
-    expect(registryTag.className).toContain("sm:inline-flex");
+    const topbarNav = screen.getByRole("navigation", {
+      name: dictEs.shell.navFundamentals,
+    });
+    expect(topbarNav.className).toContain("hidden");
+    expect(topbarNav.className).toContain("lg:flex");
 
     const footer = container.querySelector('[data-slot="docs-footer"]');
     expect(footer).not.toBeNull();
@@ -112,7 +114,9 @@ describe("Fase 11 · Auditoría Responsive (375px / 768px / 1280px+)", () => {
         columns={[{ id: "name", header: "Nombre", accessorKey: "name" }]}
       />,
     );
-    const dataTableRoot = tableContainer.querySelector('[data-slot="data-table"]');
+    const dataTableRoot = tableContainer.querySelector(
+      '[data-slot="data-table"]',
+    );
     const dataTableFooter = tableContainer.querySelector(
       '[data-slot="data-table-footer"]',
     );

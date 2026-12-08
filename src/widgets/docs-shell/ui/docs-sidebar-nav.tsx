@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import {
+  IconBook,
   IconBox,
   IconComponents,
   IconHome,
@@ -93,6 +94,7 @@ export function DocsSidebarNav({
   const grouped = React.useMemo(() => getComponentsByCategory(), []);
   const dict = getDictionary(locale);
   const homeHref = localizePath(locale, "/");
+  const introHref = localizePath(locale, "/introduction");
   const tokensHref = localizePath(locale, "/tokens");
 
   return (
@@ -109,7 +111,14 @@ export function DocsSidebarNav({
             icon={<IconHome className="size-4" />}
             active={pathname === homeHref}
           >
-            <Link href={homeHref}>{dict.shell.navIntro}</Link>
+            <Link href={homeHref}>{dict.shell.navHome}</Link>
+          </SidebarItem>
+          <SidebarItem
+            asChild
+            icon={<IconBook className="size-4" />}
+            active={pathname === introHref}
+          >
+            <Link href={introHref}>{dict.shell.navIntro}</Link>
           </SidebarItem>
           <SidebarItem
             asChild

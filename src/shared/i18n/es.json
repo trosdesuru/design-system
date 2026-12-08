@@ -15,8 +15,10 @@
     "footerTagline": "Sistema de diseño multi-marca, accesible (WCAG AA) y distribuible mediante shadcn CLI.",
     "footerBuiltWith": "Construido con",
     "navFundamentals": "Fundamentos",
+    "navHome": "Inicio",
     "navIntro": "Introducción",
     "navTokens": "Design Tokens",
+    "navComponents": "Componentes",
     "languageSelectorLabel": "Seleccionar idioma",
     "languageAnnounced": "Idioma cambiado a {language}",
     "sidebarLabels": {
@@ -106,6 +108,59 @@
     "exploreHeading": "Explorar por nivel atómico",
     "exploreDescription": "Selecciona cualquier categoría o componente para probar sus variantes en vivo, consultar sus props y copiar su comando CLI.",
     "exploreCountLabel": "{count} componentes"
+  },
+  "intro": {
+    "badge": "Plataforma & Arquitectura · v0.1",
+    "title": "Introducción a la plataforma designsystemcn",
+    "description": "Plataforma centralizada de ingeniería frontend que unifica primitivas accesibles, tokens CSS de 3 niveles y distribución automatizada mediante shadcn CLI para aplicaciones consumidoras como Buswagen y Dashboard.",
+    "quickStartTitle": "Flujo de integración en aplicaciones consumidoras",
+    "quickStartDescription": "Instala primero el tema base (theme.css + cn) y añade bajo demanda cualquier átomo, molécula, organismo o template.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Instalación del núcleo de tokens",
+        "description": "Ejecuta npx shadcn@latest add con /r/theme.json para incorporar las variables semánticas Light/Dark encapsuladas en @layer base.",
+        "command": "npx shadcn@latest add https://suruestudio.com/r/theme.json"
+      },
+      {
+        "step": "02",
+        "title": "Adopción incremental por componente",
+        "description": "Cada artefacto JSON resuelve sus propias dependencies y registryDependencies sin arrastrar código innecesario.",
+        "command": "npx shadcn@latest add https://suruestudio.com/r/data-table.json"
+      },
+      {
+        "step": "03",
+        "title": "Personalización multi-marca ([data-brand])",
+        "description": "Sobrescribe --accent-brand, --focus-ring y radios en tu app consumidora sin bifurcar el código fuente.",
+        "command": "[data-brand=\"buswagen\"] { --accent-brand: #0284c7; }"
+      }
+    ],
+    "architectureHeading": "Arquitectura de la plataforma",
+    "architectureDescription": "Separación estricta entre el núcleo distribuible y la aplicación expositora bajo Feature-Sliced Design (FSD).",
+    "layers": [
+      {
+        "badge": "src/registry/",
+        "title": "Núcleo Distribuible Aislado",
+        "description": "Contiene exclusivamente átomos, moléculas, organismos, templates y tokens. Cero imports de Next.js o capas de documentación."
+      },
+      {
+        "badge": "public/r/*.json",
+        "title": "Artefactos Estáticos en Edge",
+        "description": "Compilados con shadcn build y validados contra esquemas Zod en CI para garantizar instalaciones deterministas."
+      },
+      {
+        "badge": "FSD · src/",
+        "title": "Plataforma Documental & Studio",
+        "description": "Organizada en app, views, widgets, features, entities y shared con módulos atómicos <200 líneas y soporte i18n nativo."
+      },
+      {
+        "badge": "WCAG AA · CI",
+        "title": "Calidad Verificada en Cada Commit",
+        "description": "Auditoría automática de accesibilidad con vitest-axe, verificación de tokens de 3 niveles y pruebas E2E de instalación CLI."
+      }
+    ],
+    "ctaTokens": "Abrir Token Studio",
+    "ctaComponents": "Explorar catálogo UI"
   },
   "tokens": {
     "badge": "Arquitectura de 3 Niveles",
@@ -218,8 +273,10 @@
       "tokens": "Token"
     },
     "pages": {
-      "homeTitle": "Introducción",
+      "homeTitle": "Inicio",
       "homeSubtitle": "Visión general, vitrina interactiva e instalación rápida",
+      "introTitle": "Introducción",
+      "introSubtitle": "Arquitectura de la plataforma, flujo CLI y capas FSD",
       "tokensTitle": "Design Tokens",
       "tokensSubtitle": "Variables semánticas, escalas de geometría y multi-marca",
       "tokenBadge": "Token CSS"

@@ -1,7 +1,9 @@
 import * as React from "react";
 import { notFound } from "next/navigation";
 import { COMPONENT_CATALOG, getComponentBySlug } from "@/entities/component";
+import { DEFAULT_LOCALE } from "@/shared/i18n";
 import { ComponentDetailView } from "@/views/component-detail/ui/component-detail-view";
+import { DocsShell } from "@/widgets/docs-shell/ui/docs-shell";
 
 export function generateStaticParams() {
   return COMPONENT_CATALOG.map((item) => ({ slug: item.slug }));
@@ -13,7 +15,11 @@ async function ResolvedComponentDetail({
   const { slug } = await params;
   const doc = getComponentBySlug(slug);
   if (!doc) notFound();
-  return <ComponentDetailView doc={doc} />;
+  return (
+    <DocsShell locale={DEFAULT_LOCALE}>
+      <ComponentDetailView doc={doc} locale={DEFAULT_LOCALE} />
+    </DocsShell>
+  );
 }
 
 export default function ComponentDetailPage({

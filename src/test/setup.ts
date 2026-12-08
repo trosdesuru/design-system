@@ -1,4 +1,6 @@
 import "@testing-library/jest-dom/vitest";
+import * as React from "react";
+import { vi } from "vitest";
 
 if (typeof window !== "undefined" && typeof window.matchMedia !== "function") {
   Object.defineProperty(window, "matchMedia", {
@@ -32,6 +34,31 @@ const polyfillTargets = new Set(
     (proto): proto is EventTarget => proto !== undefined,
   ),
 );
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    prefetch: vi.fn(),
+    back: vi.fn(),
+    forward: vi.fn(),
+    refresh: vi.fn(),
+  }),
+  usePathname: () => "/es",
+  useSearchParams: () => new URLSearchParams(),
+  useParams: () => ({ locale: "es" }),
+  redirect: vi.fn(),
+  notFound: vi.fn(),
+}));
+
+vi.mock("next/link", () => ({
+  default: ({
+    href,
+    children,
+    ...props
+  }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) =>
+    React.createElement("a", { href, ...props }, children),
+}));
 
 for (const proto of polyfillTargets) {
   const target = proto as unknown as Record<string, unknown>;

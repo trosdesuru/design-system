@@ -1,5 +1,8 @@
 import { COMPONENT_CATALOG } from "@/entities/component";
-import { GEOMETRY_TOKENS, SEMANTIC_TOKENS } from "@/entities/token/model/tokens";
+import {
+  GEOMETRY_TOKENS,
+  SEMANTIC_TOKENS,
+} from "@/entities/token/model/tokens";
 import type { Locale } from "@/shared/i18n/config";
 
 export type SearchItemGroup = "pages" | "components" | "tokens";
@@ -18,11 +21,19 @@ export function buildCommandSearchIndex(
   labels: {
     homeTitle: string;
     homeSubtitle: string;
+    introTitle?: string;
+    introSubtitle?: string;
     tokensTitle: string;
     tokensSubtitle: string;
     tokenBadge: string;
   },
 ): CommandSearchItem[] {
+  const defaultIntroTitle = locale === "en" ? "Introduction" : "Introducción";
+  const defaultIntroSubtitle =
+    locale === "en"
+      ? "Platform architecture, CLI workflow, and FSD layers"
+      : "Arquitectura de la plataforma, flujo CLI y capas FSD";
+
   const pages: CommandSearchItem[] = [
     {
       id: "page-home",
@@ -30,7 +41,23 @@ export function buildCommandSearchIndex(
       title: labels.homeTitle,
       subtitle: labels.homeSubtitle,
       href: `/${locale}`,
-      keywords: ["inicio", "home", "intro", "overview", "showcase"],
+      keywords: ["inicio", "home", "overview", "showcase", "landing"],
+    },
+    {
+      id: "page-introduction",
+      group: "pages",
+      title: labels.introTitle ?? defaultIntroTitle,
+      subtitle: labels.introSubtitle ?? defaultIntroSubtitle,
+      href: `/${locale}/introduction`,
+      keywords: [
+        "intro",
+        "introducción",
+        "introduction",
+        "arquitectura",
+        "architecture",
+        "cli",
+        "fsd",
+      ],
     },
     {
       id: "page-tokens",

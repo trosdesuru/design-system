@@ -15,8 +15,10 @@
     "footerTagline": "Multi-brand, WCAG AA accessible, CLI-distributable design system.",
     "footerBuiltWith": "Built with",
     "navFundamentals": "Fundamentals",
+    "navHome": "Home",
     "navIntro": "Introduction",
     "navTokens": "Design Tokens",
+    "navComponents": "Components",
     "languageSelectorLabel": "Select language",
     "languageAnnounced": "Language changed to {language}",
     "sidebarLabels": {
@@ -106,6 +108,59 @@
     "exploreHeading": "Explore by atomic tier",
     "exploreDescription": "Pick any category or component to test live variants, inspect its props API, and copy its CLI install command.",
     "exploreCountLabel": "{count} components"
+  },
+  "intro": {
+    "badge": "Platform & Architecture · v0.1",
+    "title": "Introduction to the designsystemcn platform",
+    "description": "Centralized frontend engineering platform unifying accessible primitives, 3-tier CSS tokens, and automated shadcn CLI distribution for consuming applications like Buswagen and Dashboard.",
+    "quickStartTitle": "Integration workflow for consuming applications",
+    "quickStartDescription": "Install the base theme first (theme.css + cn), then add any atom, molecule, organism, or template on demand.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Install base token core",
+        "description": "Run npx shadcn@latest add with /r/theme.json to import Light/Dark semantic variables encapsulated in @layer base.",
+        "command": "npx shadcn@latest add https://suruestudio.com/r/theme.json"
+      },
+      {
+        "step": "02",
+        "title": "Incremental component adoption",
+        "description": "Each JSON artifact resolves its own dependencies and registryDependencies without pulling unused code.",
+        "command": "npx shadcn@latest add https://suruestudio.com/r/data-table.json"
+      },
+      {
+        "step": "03",
+        "title": "Multi-brand customization ([data-brand])",
+        "description": "Override --accent-brand, --focus-ring, and radii in your consuming app without forking component source files.",
+        "command": "[data-brand=\"buswagen\"] { --accent-brand: #0284c7; }"
+      }
+    ],
+    "architectureHeading": "Platform architecture",
+    "architectureDescription": "Strict boundary between the distributable core and the documentation application under Feature-Sliced Design (FSD).",
+    "layers": [
+      {
+        "badge": "src/registry/",
+        "title": "Isolated Distributable Core",
+        "description": "Contains solely atoms, molecules, organisms, templates, and tokens. Zero imports from Next.js or documentation layers."
+      },
+      {
+        "badge": "public/r/*.json",
+        "title": "Edge Static Artifacts",
+        "description": "Compiled via shadcn build and validated against Zod schemas in CI to guarantee deterministic installations."
+      },
+      {
+        "badge": "FSD · src/",
+        "title": "Documentation Platform & Studio",
+        "description": "Structured into app, views, widgets, features, entities, and shared with <200-line modules and native i18n support."
+      },
+      {
+        "badge": "WCAG AA · CI",
+        "title": "Verified Quality on Every Commit",
+        "description": "Automated vitest-axe accessibility audits, 3-tier token verification, and real E2E CLI consumer install checks."
+      }
+    ],
+    "ctaTokens": "Open Token Studio",
+    "ctaComponents": "Browse UI catalog"
   },
   "tokens": {
     "badge": "3-Tier Architecture",
@@ -218,8 +273,10 @@
       "tokens": "Token"
     },
     "pages": {
-      "homeTitle": "Introduction",
+      "homeTitle": "Home",
       "homeSubtitle": "System overview, live interactive showcase, and quick install",
+      "introTitle": "Introduction",
+      "introSubtitle": "Platform architecture, CLI workflow, and FSD layers",
       "tokensTitle": "Design Tokens",
       "tokensSubtitle": "Semantic variables, geometry scales, and multi-brand theming",
       "tokenBadge": "CSS Token"

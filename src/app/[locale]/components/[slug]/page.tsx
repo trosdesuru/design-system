@@ -7,6 +7,7 @@ import {
 import { isValidLocale, SUPPORTED_LOCALES } from "@/shared/i18n";
 import { isDynamicParamPlaceholder } from "@/shared/lib/next-params";
 import { ComponentDetailView } from "@/views/component-detail/ui/component-detail-view";
+import { DocsShell } from "@/widgets/docs-shell/ui/docs-shell";
 
 export function generateStaticParams() {
   const components = Object.values(getComponentsByCategory()).flat();
@@ -35,7 +36,11 @@ async function ResolvedComponentDetailPage({
     notFound();
   }
 
-  return <ComponentDetailView doc={doc} locale={locale} />;
+  return (
+    <DocsShell locale={locale}>
+      <ComponentDetailView doc={doc} locale={locale} />
+    </DocsShell>
+  );
 }
 
 export default function LocaleComponentDetailPage({
