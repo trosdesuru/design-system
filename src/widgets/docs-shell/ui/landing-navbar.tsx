@@ -9,7 +9,7 @@ export interface LandingNavbarProps {
 
 export function LandingNavbar({ locale }: Readonly<LandingNavbarProps>) {
   return (
-    <header className="z-40 flex w-full shrink-0 items-center px-4 pt-3 pb-2 sm:px-6">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-40 flex w-full items-center bg-transparent px-4 pt-3 pb-2 sm:px-6">
       <AppNavbar locale={locale} />
     </header>
   );

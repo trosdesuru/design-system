@@ -41,7 +41,7 @@ export function DocsSidebarNav({
   const tokensHref = localizePath(locale, "/tokens");
 
   return (
-    <Sidebar className="bg-canvas lg:ml-6">
+    <Sidebar className="bg-canvas lg:mt-19 lg:ml-6 lg:max-h-[calc(100dvh-4.75rem)] lg:bg-transparent">
       <SidebarHeader className="h-12 px-3 lg:hidden" />
 
       <SidebarContent className="no-scrollbar px-2 pt-2 pb-4">

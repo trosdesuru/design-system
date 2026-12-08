@@ -52,7 +52,7 @@ export function Sidebar({
         aria-label={ariaLabel ?? labels.navigationLabel}
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex shrink-0 flex-col overflow-hidden border-r border-border-default bg-surface text-ink-primary transition-all duration-200",
-          "lg:static lg:h-full lg:translate-x-0",
+          "lg:static lg:z-30 lg:h-full lg:translate-x-0",
           isMobileOpen ? "translate-x-0" : "-translate-x-full",
           isCollapsed ? "lg:w-16" : "w-64 max-w-[calc(100vw-3rem)]",
           className,

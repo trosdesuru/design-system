@@ -34,34 +34,32 @@ export function DashboardShell({
       <div
         data-slot="dashboard-shell"
         className={cn(
-          "flex h-dvh w-full flex-col overflow-hidden bg-canvas text-ink-primary",
+          "relative flex h-dvh w-full flex-col overflow-hidden bg-canvas text-ink-primary",
           className,
         )}
       >
         <header
           data-slot="dashboard-topbar"
-          className="z-40 flex w-full shrink-0 items-center gap-3 px-4 pt-3 pb-4 sm:px-6"
+          className="pointer-events-none absolute inset-x-0 top-0 z-40 flex w-full items-center gap-3 bg-transparent px-4 pt-3 pb-2 sm:px-6"
         >
-          {!hideSidebarTrigger && <SidebarTrigger />}
+          {!hideSidebarTrigger && (
+            <SidebarTrigger className="pointer-events-auto" />
+          )}
           {topbar ? (
-            <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
+            <div className="pointer-events-auto flex min-w-0 flex-1 items-center justify-between gap-4">
               {topbar}
             </div>
           ) : null}
         </header>
 
-        <div className="relative flex min-h-0 flex-1 overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-nonem inset-x-0 top-0 z-20 h-6 bg-transparent"
-          />
+        <div className="flex min-h-0 flex-1 overflow-hidden">
           {sidebar}
           <main
             id="main-content"
             data-slot="dashboard-main"
             tabIndex={-1}
             className={cn(
-              "min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pt-3 pb-6 focus:outline-none sm:px-8 sm:pt-4 sm:pb-8",
+              "min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pt-20 pb-6 focus:outline-none sm:px-8 sm:pt-22 sm:pb-8",
               mainClassName,
             )}
           >
