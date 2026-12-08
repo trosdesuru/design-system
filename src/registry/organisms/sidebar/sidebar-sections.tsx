@@ -89,7 +89,7 @@ export function SidebarGroupLabel({
     <p
       data-slot="sidebar-group-label"
       className={cn(
-        "px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted",
+        "px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-ink-secondary/60",
         className,
       )}
       {...props}

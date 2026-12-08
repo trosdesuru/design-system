@@ -68,11 +68,11 @@ export function SidebarItem({
   const { isCollapsed, setIsMobileOpen } = useSidebar();
 
   const itemClasses = cn(
-    "group flex w-full cursor-pointer items-center gap-3 rounded-control px-2.5 py-2 text-sm font-medium transition-colors",
+    "group flex w-full cursor-pointer items-center gap-3 rounded-control px-2.5 py-2 text-xs font-medium transition-colors",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
     active
       ? "bg-accent-primary text-accent-primary-fg"
-      : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
+      : "text-ink-primary/70 hover:bg-subtle hover:text-ink-primary",
     isCollapsed && "lg:justify-center lg:px-0",
     className,
   );
