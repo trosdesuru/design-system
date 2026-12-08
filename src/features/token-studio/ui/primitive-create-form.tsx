@@ -31,7 +31,9 @@ export function PrimitiveCreateForm({
   const categoryId = React.useId();
   const hexId = React.useId();
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit: NonNullable<React.ComponentProps<"form">["onSubmit"]> = (
+    event,
+  ) => {
     event.preventDefault();
     const result = onCreate({ rawName: name, category, hex });
     if (result) {
@@ -42,14 +44,12 @@ export function PrimitiveCreateForm({
     setError(null);
   };
 
-  const errorMessage =
-    error === "INVALID_NAME"
-      ? copy.errorInvalidName
-      : error === "DUPLICATE_NAME"
-        ? copy.errorDuplicateName
-        : error === "INVALID_HEX"
-          ? copy.errorInvalidHex
-          : null;
+  const errorMessages: Record<Exclude<CrudErrorCode, null>, string> = {
+    INVALID_NAME: copy.errorInvalidName,
+    DUPLICATE_NAME: copy.errorDuplicateName,
+    INVALID_HEX: copy.errorInvalidHex,
+  };
+  const errorMessage = error ? errorMessages[error] : null;
 
   return (
     <form
@@ -68,7 +68,9 @@ export function PrimitiveCreateForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={copy.namePlaceholder}
-            aria-invalid={error === "INVALID_NAME" || error === "DUPLICATE_NAME"}
+            aria-invalid={
+              error === "INVALID_NAME" || error === "DUPLICATE_NAME"
+            }
           />
         </div>
 
@@ -92,7 +94,7 @@ export function PrimitiveCreateForm({
           <div className="flex items-center gap-2">
             <input
               type="color"
-              aria-label={copy.hexLabel}
+              aria-label={`${copy.hexLabel} (selector)`}
               value={/^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#0284c7"}
               onChange={(e) => setHex(e.target.value)}
               className="h-(--control-height-md) w-10 shrink-0 cursor-pointer rounded-control border border-border-default bg-surface p-1"

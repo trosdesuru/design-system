@@ -9,7 +9,6 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/registry/molecules/card/card";
 import {
   Tabs,
@@ -78,7 +77,12 @@ export function TokenStudio({
               })}
             </Badge>
           </div>
-          <CardTitle className="text-lg">{copy.studioTitle}</CardTitle>
+          <h2
+            data-slot="card-title"
+            className="text-lg font-semibold leading-none tracking-tight"
+          >
+            {copy.studioTitle}
+          </h2>
           <CardDescription>{copy.studioSubtitle}</CardDescription>
         </div>
 

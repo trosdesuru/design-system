@@ -36,9 +36,11 @@ describe("Fase 12 · Tokens de 3 Niveles, CRUD de Primitivos y Sincronización F
   it("sincroniza bidireccionalmente con Figma / Tokens Studio JSON mostrando el Diff", () => {
     render(<TokenStudio locale="es" />);
 
-    fireEvent.click(
-      screen.getByRole("tab", { name: /Sincronización Figma/i }),
-    );
+    const figmaTab = screen.getByRole("tab", {
+      name: /Sincronización Figma/i,
+    });
+    fireEvent.mouseDown(figmaTab, { button: 0 });
+    fireEvent.click(figmaTab);
 
     const payload = JSON.stringify({
       global: {
@@ -47,10 +49,9 @@ describe("Fase 12 · Tokens de 3 Niveles, CRUD de Primitivos y Sincronización F
       },
     });
 
-    fireEvent.change(
-      screen.getByLabelText(/Importar desde Figma/i),
-      { target: { value: payload } },
-    );
+    fireEvent.change(screen.getByLabelText(/Importar desde Figma/i), {
+      target: { value: payload },
+    });
     fireEvent.click(screen.getByRole("button", { name: /Analizar Diff/i }));
 
     expect(screen.getByText(/\[primitive\] indigo-600/i)).toBeInTheDocument();
