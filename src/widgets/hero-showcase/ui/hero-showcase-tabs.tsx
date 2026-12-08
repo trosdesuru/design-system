@@ -10,7 +10,10 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/registry/organisms/tabs/tabs";
-import { LATENCY_BY_ENV, type EnvironmentId } from "../model/hero-showcase.data";
+import {
+  LATENCY_BY_ENV,
+  type EnvironmentId,
+} from "../model/hero-showcase.data";
 
 export interface HeroShowcaseTabsProps {
   activeTab: string;
@@ -42,7 +45,7 @@ export function HeroShowcaseTabs({
 }: Readonly<HeroShowcaseTabsProps>) {
   return (
     <Tabs value={activeTab} onValueChange={onTabChange}>
-      <TabsList className="grid w-full grid-cols-2">
+      <TabsList className="grid w-full grid-cols-2 bg-canvas/70">
         <TabsTrigger value="overview" className="min-w-0 truncate">
           {copy.tabOverview}
         </TabsTrigger>
@@ -51,14 +54,15 @@ export function HeroShowcaseTabs({
         </TabsTrigger>
       </TabsList>
 
-      <TabsContent value="overview" className="mt-4 space-y-3">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <TabsContent value="overview" className="mt-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <div className="min-w-0">
             <StatCard
               title={copy.kpiLatencyTitle}
               value={LATENCY_BY_ENV[environment]}
               description={copy.kpiLatencyDesc}
               icon={<IconActivity className="size-4 text-accent-brand" />}
+              className="border-border-default/80 bg-canvas/65 backdrop-blur-md"
             />
           </div>
           <div className="min-w-0">
@@ -67,13 +71,14 @@ export function HeroShowcaseTabs({
               value="100%"
               description={copy.kpiA11yDesc}
               icon={<IconShieldCheck className="size-4 text-status-success" />}
+              className="border-border-default/80 bg-canvas/65 backdrop-blur-md"
             />
           </div>
         </div>
       </TabsContent>
 
-      <TabsContent value="controls" className="mt-4 space-y-4">
-        <div className="space-y-1.5">
+      <TabsContent value="controls" className="mt-3">
+        <div className="space-y-1.5 rounded-control border border-border-default/80 bg-canvas/60 p-3 backdrop-blur-md">
           <Label htmlFor={inputId}>{copy.inputLabel}</Label>
           <Input
             id={inputId}
