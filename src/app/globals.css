@@ -1,6 +1,27 @@
 @import "tailwindcss";
 @import "../registry/tokens/theme.css";
 
+@keyframes hairline-shimmer {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+@utility animate-hairline-shimmer {
+  animation: hairline-shimmer 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
