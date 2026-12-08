@@ -78,8 +78,8 @@ describe("Fase 7 - Rebranding designsystemcn, Identidad SVG y Scroll Independien
     const logoImg = brandLink.querySelector("img");
     expect(logoImg).not.toBeNull();
     expect(logoImg).toHaveAttribute("src", "/brand/logo.svg");
-    expect(logoImg).toHaveAttribute("width", "28");
-    expect(logoImg).toHaveAttribute("height", "28");
+    expect(logoImg).toHaveAttribute("width", "24");
+    expect(logoImg).toHaveAttribute("height", "24");
 
     await expectNoA11yViolations(container);
   });

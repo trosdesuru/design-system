@@ -19,7 +19,7 @@ const EXPECTED_STACK_NAMES = [
 ];
 
 describe("Fase 8 - Navbar Rediseñado, Controles a la Derecha y Stack Icons", () => {
-  it("renderiza los 5 iconos oficiales del stack en el navbar y en el footer técnico", async () => {
+  it("renderiza el navbar unificado y los 5 iconos oficiales del stack en el footer técnico", async () => {
     const { container } = render(
       <DocsShell locale="es">
         <div>Contenido principal</div>
@@ -36,11 +36,12 @@ describe("Fase 8 - Navbar Rediseñado, Controles a la Derecha y Stack Icons", ()
     expect(topbar).not.toBeNull();
     expect(footer).not.toBeNull();
 
-    for (const techName of EXPECTED_STACK_NAMES) {
-      const topbarLink = within(topbar!).getByRole("link", { name: techName });
-      const footerLink = within(footer!).getByRole("link", { name: techName });
+    expect(
+      within(topbar!).getByRole("link", { name: "designsystemcn" }),
+    ).toBeInTheDocument();
 
-      expect(topbarLink.querySelector("svg")).not.toBeNull();
+    for (const techName of EXPECTED_STACK_NAMES) {
+      const footerLink = within(footer!).getByRole("link", { name: techName });
       expect(footerLink.querySelector("svg")).not.toBeNull();
     }
 

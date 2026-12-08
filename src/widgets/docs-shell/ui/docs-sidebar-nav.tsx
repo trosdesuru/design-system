@@ -8,6 +8,8 @@ import {
   IconComponents,
   IconHome,
   IconLayoutDashboard,
+  IconLayoutSidebarLeftCollapse,
+  IconLayoutSidebarLeftExpand,
   IconPalette,
   IconPuzzle,
 } from "@tabler/icons-react";
@@ -15,6 +17,7 @@ import {
   getComponentsByCategory,
   type ComponentCategory,
 } from "@/entities/component";
+import { Button } from "@/registry/atoms/button/button";
 import {
   Sidebar,
   SidebarContent,
@@ -42,30 +45,33 @@ const ORDERED_CATEGORIES: readonly ComponentCategory[] = [
   "templates",
 ];
 
-function DocsBrandHeader({ href }: Readonly<{ href: string }>) {
-  const { isCollapsed } = useSidebar();
+function DocsSidebarHeader({ locale }: Readonly<{ locale: Locale }>) {
+  const { isCollapsed, setIsCollapsed, labels } = useSidebar();
+  const label = locale === "en" ? "Navigation" : "Navegación";
 
   return (
-    <Link
-      href={href}
-      aria-label={SITE_CONFIG.name}
-      className="flex items-center gap-2.5 rounded-control font-semibold tracking-tight text-ink-primary transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={SITE_CONFIG.brandLogoPath}
-        alt=""
-        width={28}
-        height={28}
-        aria-hidden="true"
-        className="size-7 shrink-0 rounded-control"
-      />
+    <>
       {!isCollapsed && (
-        <span className="truncate text-sm font-semibold text-ink-primary">
-          {SITE_CONFIG.name}
+        <span className="truncate text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          {label}
         </span>
       )}
-    </Link>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label={
+          isCollapsed ? labels.expandSidebarLabel : labels.collapseSidebarLabel
+        }
+        onClick={() => setIsCollapsed((prev) => !prev)}
+        className="hidden lg:inline-flex"
+      >
+        {isCollapsed ? (
+          <IconLayoutSidebarLeftExpand className="size-4" />
+        ) : (
+          <IconLayoutSidebarLeftCollapse className="size-4" />
+        )}
+      </Button>
+    </>
   );
 }
 
@@ -99,8 +105,8 @@ export function DocsSidebarNav({
 
   return (
     <Sidebar>
-      <SidebarHeader>
-        <DocsBrandHeader href={homeHref} />
+      <SidebarHeader className="h-12 px-3">
+        <DocsSidebarHeader locale={locale} />
       </SidebarHeader>
 
       <SidebarContent>

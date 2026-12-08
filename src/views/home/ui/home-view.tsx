@@ -11,19 +11,21 @@ export interface HomeViewProps {
 
 export function HomeView({ locale = DEFAULT_LOCALE }: Readonly<HomeViewProps>) {
   return (
-    <div className="flex min-h-dvh w-full flex-col bg-canvas text-ink-primary">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-canvas text-ink-primary">
       <LandingNavbar locale={locale} />
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col justify-between gap-14 px-4 pt-8 pb-10 focus:outline-none sm:px-6 sm:pt-12"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain focus:outline-none"
       >
-        <div className="min-w-0 space-y-12 sm:space-y-16">
-          <HomeHeroSection locale={locale} />
-          <HomePillarsSection locale={locale} />
-          <HomeExploreSection locale={locale} />
+        <div className="mx-auto flex min-h-full w-full min-w-0 max-w-6xl flex-col justify-between gap-14 px-4 pt-6 pb-10 sm:px-6 sm:pt-10">
+          <div className="min-w-0 space-y-12 sm:space-y-16">
+            <HomeHeroSection locale={locale} />
+            <HomePillarsSection locale={locale} />
+            <HomeExploreSection locale={locale} />
+          </div>
+          <DocsFooter locale={locale} />
         </div>
-        <DocsFooter locale={locale} />
       </main>
     </div>
   );
