@@ -1,3 +1,4 @@
+import { cn } from "@/registry/lib/cn";
 import { SITE_CONFIG } from "@/shared/config/env";
 import { getDictionary, type Locale } from "@/shared/i18n";
 import {
@@ -7,15 +8,25 @@ import {
 
 export interface DocsFooterProps {
   locale: Locale;
+  fullBleed?: boolean;
+  className?: string;
 }
 
-export function DocsFooter({ locale }: Readonly<DocsFooterProps>) {
+export function DocsFooter({
+  locale,
+  fullBleed = false,
+  className,
+}: Readonly<DocsFooterProps>) {
   const dict = getDictionary(locale);
 
   return (
     <footer
       data-slot="docs-footer"
-      className="min-w-0 border-t border-border-default pt-6 pb-2"
+      className={cn(
+        "min-w-0 border-t border-border-default",
+        fullBleed ? "w-full shrink-0 px-4 pt-4 pb-3 sm:px-6" : "pt-6 pb-2",
+        className,
+      )}
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 space-y-1.5">

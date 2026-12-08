@@ -40,10 +40,7 @@ export function HomePageSkeleton({
           className="relative z-10 flex min-h-0 flex-1 flex-col justify-between overflow-y-auto overscroll-y-contain pt-16 focus:outline-none lg:overflow-hidden"
         >
           <HomeHeroSkeleton />
-
-          <div className="mx-auto w-full min-w-0 max-w-7xl shrink-0 px-4 pt-2 pb-3 sm:px-6 lg:px-8">
-            <DocsFooter locale={locale} />
-          </div>
+          <DocsFooter locale={locale} fullBleed />
         </main>
       </div>
     </SidebarProvider>
