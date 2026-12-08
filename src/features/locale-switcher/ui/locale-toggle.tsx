@@ -46,7 +46,7 @@ export function LocaleToggle({
     persistClientLocale(locale);
   }, [locale]);
 
-  const handleSelectLocale = (nextLocale: Locale) => {
+  const applyLocaleChange = (nextLocale: Locale) => {
     if (nextLocale === locale) return;
 
     persistClientLocale(nextLocale);
@@ -65,6 +65,24 @@ export function LocaleToggle({
 
     const targetPath = switchLocaleInPathname(pathname || "/", nextLocale);
     router.push(targetPath);
+  };
+
+  const handleOptionClick = (clickedLocale: Locale) => {
+    if (clickedLocale === locale) {
+      const isMobileViewport =
+        typeof window !== "undefined" && window.innerWidth < 640;
+      if (!isMobileViewport) return;
+
+      const currentIndex = LOCALE_OPTIONS.findIndex(
+        (opt) => opt.value === locale,
+      );
+      const nextOption =
+        LOCALE_OPTIONS[(currentIndex + 1) % LOCALE_OPTIONS.length];
+      applyLocaleChange(nextOption.value);
+      return;
+    }
+
+    applyLocaleChange(clickedLocale);
   };
 
   return (
@@ -88,13 +106,13 @@ export function LocaleToggle({
               type="button"
               aria-pressed={isActive}
               aria-label={option.name}
-              onClick={() => handleSelectLocale(option.value)}
+              onClick={() => handleOptionClick(option.value)}
               className={cn(
-                "inline-flex h-6.5 items-center justify-center rounded-[calc(var(--radius-control)-2px)] px-2 font-mono text-[11px] font-semibold uppercase tracking-wide transition-colors cursor-pointer",
+                "h-6.5 items-center justify-center rounded-[calc(var(--radius-control)-2px)] px-2 font-mono text-[11px] font-semibold uppercase tracking-wide transition-colors cursor-pointer",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
                 isActive
-                  ? "bg-accent-primary text-accent-primary-fg shadow-2xs"
-                  : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
+                  ? "inline-flex bg-accent-primary text-accent-primary-fg shadow-2xs"
+                  : "hidden text-ink-secondary hover:bg-subtle hover:text-ink-primary sm:inline-flex",
               )}
             >
               {option.shortLabel}

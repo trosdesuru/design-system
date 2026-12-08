@@ -40,7 +40,10 @@ export interface CommandSearchDialogProps {
   copy: CommandSearchCopy;
 }
 
-export function CommandSearchDialog({ locale, copy }: CommandSearchDialogProps) {
+export function CommandSearchDialog({
+  locale,
+  copy,
+}: CommandSearchDialogProps) {
   const items = React.useMemo(
     () => buildCommandSearchIndex(locale, copy.pages),
     [locale, copy.pages],
@@ -69,11 +72,11 @@ export function CommandSearchDialog({ locale, copy }: CommandSearchDialogProps) 
         type="button"
         onClick={() => handleOpenChange(true)}
         aria-label={copy.triggerLabel}
-        className="inline-flex h-control-sm items-center gap-2 rounded-control border border-border-default bg-surface px-2.5 text-xs text-ink-secondary transition-colors hover:border-border-strong hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+        className="inline-flex size-8 items-center justify-center rounded-control border border-border-default bg-surface text-xs text-ink-secondary transition-colors hover:border-border-strong hover:text-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:h-control-sm sm:w-auto sm:gap-2 sm:px-2.5"
       >
         <IconSearch className="size-3.5 shrink-0" aria-hidden="true" />
         <span className="hidden sm:inline">{copy.triggerLabel}</span>
-        <kbd className="rounded border border-border-default bg-subtle px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
+        <kbd className="hidden rounded border border-border-default bg-subtle px-1.5 py-0.5 font-mono text-[10px] text-ink-muted sm:inline">
           ⌘K
         </kbd>
       </button>

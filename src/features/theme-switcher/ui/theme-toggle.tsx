@@ -114,7 +114,9 @@ export function ThemeToggle({
     { value: "system", label: dict.system },
   ];
 
-  const handleSelect = (nextTheme: ThemeMode) => {
+  const activeTheme = theme ?? "system";
+
+  const applyThemeSelection = (nextTheme: ThemeMode) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, nextTheme);
     } catch (error) {
@@ -140,6 +142,23 @@ export function ThemeToggle({
     }
   };
 
+  const handleOptionClick = (clickedTheme: ThemeMode) => {
+    if (clickedTheme === activeTheme) {
+      const isMobileViewport =
+        typeof window !== "undefined" && window.innerWidth < 640;
+      if (isMobileViewport) {
+        const currentIndex = options.findIndex(
+          (opt) => opt.value === activeTheme,
+        );
+        const nextOption = options[(currentIndex + 1) % options.length];
+        applyThemeSelection(nextOption.value);
+        return;
+      }
+    }
+
+    applyThemeSelection(clickedTheme);
+  };
+
   return (
     <>
       <fieldset
@@ -150,20 +169,22 @@ export function ThemeToggle({
       >
         <legend className="sr-only">{dict.groupLabel}</legend>
         {options.map(({ value, label }) => {
-          const isActive = theme === value;
+          const isPressed = theme === value;
+          const isVisibleOnMobile = activeTheme === value;
           const Icon = THEME_ICONS[value];
           return (
             <button
               key={value}
               type="button"
-              aria-pressed={isActive}
+              aria-pressed={isPressed}
               aria-label={label}
               title={label}
-              onClick={() => handleSelect(value)}
+              onClick={() => handleOptionClick(value)}
               className={cn(
-                "inline-flex size-6.5 items-center justify-center rounded-[calc(var(--radius-control)-2px)] text-xs font-medium transition-colors cursor-pointer",
+                "size-6.5 items-center justify-center rounded-[calc(var(--radius-control)-2px)] text-xs font-medium transition-colors cursor-pointer",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
-                isActive
+                isVisibleOnMobile ? "inline-flex" : "hidden sm:inline-flex",
+                isPressed
                   ? "bg-accent-primary text-accent-primary-fg shadow-2xs"
                   : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
               )}

@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CommandSearchDialog } from "@/features/command-search";
@@ -11,16 +12,19 @@ import { FloatingNavLinks } from "./floating-nav-links";
 
 export interface AppNavbarProps {
   locale: Locale;
+  leadingSlot?: React.ReactNode;
 }
 
-export function AppNavbar({ locale }: Readonly<AppNavbarProps>) {
+export function AppNavbar({ locale, leadingSlot }: Readonly<AppNavbarProps>) {
   const dict = getDictionary(locale);
   const pathname = usePathname() ?? `/${locale}`;
   const homeHref = localizePath(locale, "/");
 
   return (
-    <div className="pointer-events-auto flex w-full min-w-0 items-center justify-between gap-2 rounded-full border border-border-default/80 bg-surface/40 px-3 py-1.5 shadow-xs backdrop-blur-md sm:px-4">
-      <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+    <div className="pointer-events-auto flex w-full min-w-0 items-center justify-between gap-2 rounded-full border border-border-default/80 bg-surface/70 px-2.5 py-1.5 shadow-xs backdrop-blur-md sm:px-4">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+        {leadingSlot}
+
         <Link
           href={homeHref}
           aria-label={SITE_CONFIG.name}
@@ -35,7 +39,7 @@ export function AppNavbar({ locale }: Readonly<AppNavbarProps>) {
             aria-hidden="true"
             className="size-6 shrink-0 rounded-control"
           />
-          <span className="truncate text-sm font-semibold">
+          <span className="hidden truncate text-sm font-semibold sm:inline">
             {SITE_CONFIG.name}
           </span>
         </Link>
