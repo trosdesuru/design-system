@@ -62,13 +62,15 @@ export function HomeHeroSection({ locale }: Readonly<HomeHeroSectionProps>) {
 
           <div className="min-w-0 rounded-surface border border-border-default/80 bg-surface/75 p-3 shadow-xs backdrop-blur-xl">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="flex min-w-0 items-center gap-1.5 font-mono text-[11px] font-medium text-ink-secondary">
+              <div className="flex min-w-0 items-center gap-1.5">
                 <IconTerminal2
                   className="size-3.5 shrink-0 text-accent-brand"
                   aria-hidden="true"
                 />
-                <span className="truncate">{dict.home.quickInstallTitle}</span>
-              </span>
+                <h2 className="truncate font-mono text-[11px] font-medium text-ink-secondary">
+                  {dict.home.quickInstallTitle}
+                </h2>
+              </div>
               <CopyButton
                 value={themeCliCommand}
                 label={dict.home.copyCliLabel}
