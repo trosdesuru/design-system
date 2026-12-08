@@ -12,7 +12,7 @@
     "registryTag": "designsystemcn Registry v0.1",
     "stackTag": "Tailwind CSS v4, React 19 y Next.js 16",
     "stackAriaLabel": "Stack tecnológico oficial",
-    "footerTagline": "Sistema de diseño multimarca, accesible WCAG 2.1 AA y distribuible mediante shadcn CLI.",
+    "footerTagline": "Construye sistemas de diseño escalables gobernados por tokens semánticos.",
     "footerBuiltWith": "Desarrollado con",
     "navFundamentals": "Fundamentos",
     "navHome": "Inicio",
@@ -28,7 +28,9 @@
       "openSidebarLabel": "Abrir menú lateral",
       "expandSidebarLabel": "Expandir barra lateral",
       "collapseSidebarLabel": "Colapsar barra lateral"
-    }
+    },
+    "footerCreatedBy": "Creado por",
+    "authorLinkedInAriaLabel": "Perfil de LinkedIn de Eduard Hernández"
   },
   "categories": {
     "atoms": "Átomos",

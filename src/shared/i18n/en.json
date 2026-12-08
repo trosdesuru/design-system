@@ -28,7 +28,9 @@
       "openSidebarLabel": "Open sidebar menu",
       "expandSidebarLabel": "Expand sidebar",
       "collapseSidebarLabel": "Collapse sidebar"
-    }
+    },
+    "footerCreatedBy": "Created by",
+    "authorLinkedInAriaLabel": "Eduard Hernández LinkedIn profile"
   },
   "categories": {
     "atoms": "Atoms",

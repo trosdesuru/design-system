@@ -11,6 +11,7 @@ import {
 
 export {
   FigmaIcon,
+  LinkedInIcon,
   NextJsIcon,
   RadixUiIcon,
   ReactIcon,
@@ -93,7 +94,7 @@ export function StackIconStrip({
             title={name}
             aria-label={name}
             className={cn(
-              "inline-flex items-center justify-center rounded-control border border-transparent text-ink-secondary transition-colors",
+              "group inline-flex items-center justify-center rounded-control border border-transparent text-ink-secondary transition-colors",
               "hover:border-border-default hover:bg-subtle hover:text-ink-primary",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
               compact ? "size-7" : "size-8",

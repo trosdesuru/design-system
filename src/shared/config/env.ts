@@ -9,4 +9,8 @@ export const SITE_CONFIG = {
   brandLogoPath: "/brand/logo.svg",
   description:
     "Sistema de diseño modular gobernado por tokens CSS y distribuido mediante shadcn registry.",
+  author: {
+    name: "Eduard Hernández",
+    linkedinUrl: "https://www.linkedin.com/in/eduard-hernandez-ventos/",
+  },
 } as const;

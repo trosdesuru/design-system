@@ -11,6 +11,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 const EXPECTED_STACK_NAMES = [
+  "Figma",
   "Next.js 16",
   "React 19",
   "TypeScript",
@@ -19,7 +20,7 @@ const EXPECTED_STACK_NAMES = [
 ];
 
 describe("Fase 8 - Navbar Rediseñado, Controles a la Derecha y Stack Icons", () => {
-  it("renderiza el navbar unificado y los 5 iconos oficiales del stack en el footer técnico", async () => {
+  it("renderiza el navbar unificado, los 6 iconos oficiales del stack y la autoría con LinkedIn en el footer", async () => {
     const { container } = render(
       <DocsShell locale="es">
         <div>Contenido principal</div>
@@ -47,6 +48,16 @@ describe("Fase 8 - Navbar Rediseñado, Controles a la Derecha y Stack Icons", ()
 
     expect(within(footer!).getByText("designsystemcn")).toBeInTheDocument();
     expect(within(footer!).getByText(/suruestudio\.com/)).toBeInTheDocument();
+    expect(within(footer!).getByText("Eduard Hernández")).toBeInTheDocument();
+
+    const linkedinLink = within(footer!).getByRole("link", {
+      name: "Perfil de LinkedIn de Eduard Hernández",
+    });
+    expect(linkedinLink).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/eduard-hernandez-ventos/",
+    );
+    expect(linkedinLink.querySelector("svg")).not.toBeNull();
 
     await expectNoA11yViolations(container);
   });
