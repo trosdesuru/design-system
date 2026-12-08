@@ -24,7 +24,7 @@ describe("Fase 9 - HomeView Rediseñada y Vitrina Interactiva en Vivo", () => {
       screen.getByRole("link", { name: "Explorar componentes" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Explorar Design Tokens" }),
+      screen.getByRole("link", { name: "Crear Design Tokens" }),
     ).toBeInTheDocument();
 
     await expectNoA11yViolations(container);
