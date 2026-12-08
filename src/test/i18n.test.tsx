@@ -86,7 +86,9 @@ describe("Fase 4 - Internacionalización (i18n) y Props labels", () => {
     expect(
       screen.getByRole("button", { name: "Collapse sidebar" }),
     ).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
+    expect(
+      screen.getByPlaceholderText("Search records..."),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Showing/)).toHaveTextContent(
       "Showing 1 of 1 records",
     );
@@ -100,13 +102,13 @@ describe("Fase 4 - Internacionalización (i18n) y Props labels", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Build design systems governed by semantic tokens.",
+        name: "Build scalable design systems governed by semantic tokens.",
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "Quick base theme installation",
+        name: "Interactive Component Preview",
       }),
     ).toBeInTheDocument();
     unmount();
@@ -121,7 +123,7 @@ describe("Fase 4 - Internacionalización (i18n) y Props labels", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "Microfrontend Governance & Multi-Brand Theming",
+        name: "Microfrontend Governance and Multi-Brand Theming",
       }),
     ).toBeInTheDocument();
   });

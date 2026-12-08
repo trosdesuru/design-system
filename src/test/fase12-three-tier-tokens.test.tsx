@@ -24,9 +24,9 @@ describe("Fase 12 · Tokens de 3 Niveles, CRUD de Primitivos y Sincronización F
     );
     expect(screen.queryByText("--palette-sky-600")).not.toBeInTheDocument();
 
-    // 3. Intentar eliminar primitivo referenciado (--palette-indigo-600) bloquea y avisa
+    // 3. Intentar eliminar primitivo referenciado (--palette-blue-600) bloquea y avisa
     fireEvent.click(
-      screen.getByRole("button", { name: "Eliminar --palette-indigo-600" }),
+      screen.getByRole("button", { name: "Eliminar --palette-blue-600" }),
     );
     expect(screen.getByRole("alert")).toHaveTextContent("--accent-brand");
 

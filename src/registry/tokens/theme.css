@@ -19,8 +19,8 @@
     --palette-neutral-900: #18181b;
     --palette-neutral-950: #09090b;
 
-    --palette-indigo-500: #6366f1;
-    --palette-indigo-600: #4f46e5;
+    --palette-blue-500: #109be6;
+    --palette-blue-600: #0e7497;
     --palette-emerald-600: #059669;
     --palette-amber-600: #d97706;
     --palette-rose-600: #e11d48;
@@ -32,7 +32,7 @@
     --bg-surface: var(--palette-neutral-50);
     --bg-subtle: var(--palette-neutral-100);
 
-    --ink-primary: var(--palette-neutral-950);
+    --ink-primary: var(--palette-neutral-800);
     --ink-secondary: var(--palette-neutral-600);
     --ink-muted: var(--palette-neutral-500);
 
@@ -42,7 +42,7 @@
     --accent-primary: var(--palette-neutral-900);
     --accent-primary-fg: var(--palette-neutral-0);
 
-    --accent-brand: var(--palette-indigo-600);
+    --accent-brand: var(--palette-blue-600);
     --accent-brand-fg: var(--palette-neutral-0);
 
     --status-success: var(--palette-emerald-600);
@@ -50,7 +50,16 @@
     --status-danger: var(--palette-rose-600);
     --status-danger-fg: var(--palette-neutral-0);
 
-    --focus-ring: var(--palette-indigo-600);
+    --focus-ring: var(--palette-blue-600);
+
+    /* Tipografia semantica */
+    --font-sans: var(--font-poppins, ui-sans-serif, system-ui, sans-serif);
+    --font-mono: var(
+      --font-jetbrains-mono,
+      ui-monospace,
+      SFMono-Regular,
+      monospace
+    );
 
     /* ==========================================================================
        NIVEL 3: TOKENS DE GEOMETRIA Y ESPACIADO DE COMPONENTE
@@ -63,11 +72,11 @@
   }
 
   .dark {
-    --bg-canvas: var(--palette-neutral-950);
+    --bg-canvas: var(--palette-neutral-900);
     --bg-surface: var(--palette-neutral-900);
     --bg-subtle: var(--palette-neutral-800);
 
-    --ink-primary: var(--palette-neutral-50);
+    --ink-primary: var(--palette-neutral-200);
     --ink-secondary: var(--palette-neutral-400);
     --ink-muted: var(--palette-neutral-500);
 
@@ -77,10 +86,10 @@
     --accent-primary: var(--palette-neutral-50);
     --accent-primary-fg: var(--palette-neutral-950);
 
-    --accent-brand: var(--palette-indigo-500);
+    --accent-brand: var(--palette-blue-500);
     --accent-brand-fg: var(--palette-neutral-0);
 
-    --focus-ring: var(--palette-indigo-500);
+    --focus-ring: var(--palette-blue-500);
   }
 
   * {
@@ -90,6 +99,7 @@
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
+    font-family: var(--font-sans);
   }
 }
 
@@ -120,6 +130,9 @@
   --color-status-danger-fg: var(--status-danger-fg);
 
   --color-focus-ring: var(--focus-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 
   --radius-control: var(--radius-control);
   --radius-surface: var(--radius-surface);

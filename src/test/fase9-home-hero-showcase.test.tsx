@@ -5,26 +5,26 @@ import { expectNoA11yViolations } from "@/test/a11y";
 import { HomeView } from "@/views/home/ui/home-view";
 
 describe("Fase 9 - HomeView Rediseñada y Vitrina Interactiva en Vivo", () => {
-  it("renderiza el hero, pilares de arquitectura y exploración atómica en ES y EN sin violaciones WCAG", async () => {
+  it("renderiza el hero, accesos principales y vitrina interactiva en ES y EN sin violaciones WCAG", async () => {
     const { container, rerender } = render(<HomeView locale="es" />);
 
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Construye sistemas de diseño gobernados por tokens/i,
+        name: /Construye sistemas de diseño escalables gobernados por tokens semánticos/i,
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "Arquitectura diseñada para escalar",
+        name: "Vista previa interactiva de componentes",
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", {
-        level: 2,
-        name: "Explorar por nivel atómico",
-      }),
+      screen.getByRole("link", { name: "Explorar componentes" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Explorar Design Tokens" }),
     ).toBeInTheDocument();
 
     await expectNoA11yViolations(container);
@@ -33,7 +33,7 @@ describe("Fase 9 - HomeView Rediseñada y Vitrina Interactiva en Vivo", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Build design systems governed by semantic tokens/i,
+        name: /Build scalable design systems governed by semantic tokens/i,
       }),
     ).toBeInTheDocument();
 
@@ -51,11 +51,11 @@ describe("Fase 9 - HomeView Rediseñada y Vitrina Interactiva en Vivo", () => {
 
     // 1. Cambiar entorno con Select
     const envTrigger = within(showcase!).getByRole("combobox", {
-      name: "Entorno operativo",
+      name: "Entorno de despliegue",
     });
     await user.click(envTrigger);
     const stagingOption = await screen.findByRole("option", {
-      name: /Staging · Buswagen Multi-Brand/i,
+      name: /Staging - Buswagen Multimarca/i,
     });
     await user.click(stagingOption);
     expect(within(showcase!).getByText("24 ms")).toBeInTheDocument();
@@ -67,7 +67,7 @@ describe("Fase 9 - HomeView Rediseñada y Vitrina Interactiva en Vivo", () => {
     await user.click(controlsTab);
 
     const releaseInput = within(showcase!).getByRole("textbox", {
-      name: "Identificador de despliegue",
+      name: "Identificador de versión",
     });
     await user.clear(releaseInput);
     await user.type(releaseInput, "v2.0.0-rc1");
@@ -75,13 +75,13 @@ describe("Fase 9 - HomeView Rediseñada y Vitrina Interactiva en Vivo", () => {
 
     // 3. Abrir Dialog desde Button y confirmar acción
     const inspectBtn = within(showcase!).getByRole("button", {
-      name: "Inspeccionar artefacto",
+      name: "Inspeccionar componente",
     });
     await user.click(inspectBtn);
 
     const dialog = await screen.findByRole("dialog");
     expect(
-      within(dialog).getByText("Artefacto verificado por contrato Zod"),
+      within(dialog).getByText("Artefacto verificado por contrato de esquema"),
     ).toBeInTheDocument();
     expect(within(dialog).getByText("v2.0.0-rc1")).toBeInTheDocument();
 

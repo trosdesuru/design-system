@@ -52,7 +52,7 @@ describe("Fase 6 - Gobernanza Microfrontend y Theming Multi-Marca", () => {
     const { container, rerender } = render(<TokensView locale="es" />);
     expect(
       screen.getByRole("heading", {
-        name: "Gobernanza Microfrontend y Theming Multi-Marca",
+        name: "Gobernanza Microfrontend y Tematización Multimarca",
       }),
     ).toBeInTheDocument();
     await expectNoA11yViolations(container);
@@ -60,7 +60,7 @@ describe("Fase 6 - Gobernanza Microfrontend y Theming Multi-Marca", () => {
     rerender(<TokensView locale="en" />);
     expect(
       screen.getByRole("heading", {
-        name: "Microfrontend Governance & Multi-Brand Theming",
+        name: "Microfrontend Governance and Multi-Brand Theming",
       }),
     ).toBeInTheDocument();
     await expectNoA11yViolations(container);

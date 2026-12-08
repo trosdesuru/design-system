@@ -105,3 +105,11 @@ if (
   window.ResizeObserver = ResizeObserverMock;
   globalThis.ResizeObserver = ResizeObserverMock;
 }
+
+if (typeof HTMLCanvasElement !== "undefined") {
+  Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+    value: () => null,
+    configurable: true,
+    writable: true,
+  });
+}

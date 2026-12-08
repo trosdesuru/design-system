@@ -1,19 +1,19 @@
 {
   "metadata": {
-    "title": "designsystemcn · Registry",
-    "description": "Sistema de diseño modular gobernado por tokens CSS y distribuido mediante shadcn registry."
+    "title": "designsystemcn - Sistema de Diseño para React y Tailwind CSS v4",
+    "description": "Sistema de diseño modular para React 19 y Tailwind CSS v4 gobernado por tokens CSS de tres niveles, accesible WCAG 2.1 AA y distribuido por shadcn CLI."
   },
   "brand": {
     "name": "designsystemcn",
     "domain": "suruestudio.com",
-    "tagline": "Sistema de Diseño · Registry"
+    "tagline": "Sistema de Diseño y Registry de Componentes"
   },
   "shell": {
-    "registryTag": "designsystemcn · Registry v0.1",
-    "stackTag": "Tailwind CSS v4 · React 19 · Next.js 16",
+    "registryTag": "designsystemcn Registry v0.1",
+    "stackTag": "Tailwind CSS v4, React 19 y Next.js 16",
     "stackAriaLabel": "Stack tecnológico oficial",
-    "footerTagline": "Sistema de diseño multi-marca, accesible (WCAG AA) y distribuible mediante shadcn CLI.",
-    "footerBuiltWith": "Construido con",
+    "footerTagline": "Sistema de diseño multimarca, accesible WCAG 2.1 AA y distribuible mediante shadcn CLI.",
+    "footerBuiltWith": "Desarrollado con",
     "navFundamentals": "Fundamentos",
     "navHome": "Inicio",
     "navIntro": "Introducción",
@@ -37,163 +37,163 @@
     "templates": "Templates"
   },
   "home": {
-    "badge": "Single Source of Truth · v0.1",
-    "title": "Construye sistemas de diseño gobernados por tokens.",
-    "description": "designsystemcn es un registry modular de componentes accesibles (WCAG AA), multi-marca y gobernados por tokens CSS de 3 niveles en Tailwind v4, listo para instalar con shadcn CLI.",
+    "badge": "Fuente Única de Verdad, v0.1",
+    "title": "Construye sistemas de diseño escalables gobernados por tokens semánticos.",
+    "description": "designsystemcn es un registry modular de componentes React y Tailwind CSS v4 diseñado para productos multimarca, accesibilidad WCAG 2.1 AA e instalación directa mediante shadcn CLI.",
     "primaryCta": "Explorar componentes",
-    "secondaryCta": "Ver Design Tokens",
-    "quickInstallTitle": "Instalación rápida del tema base",
-    "quickInstallDescription": "Incorpora la paleta semántica (Light/Dark) encapsulada en @layer base y la geometría de controles en tu proyecto.",
+    "secondaryCta": "Explorar Design Tokens",
+    "quickInstallTitle": "Instala el tema base mediante CLI",
+    "quickInstallDescription": "Incorpora la paleta semántica Claro y Oscuro encapsulada en @layer base junto con los tokens de geometría en tu proyecto.",
     "copyCliLabel": "Copiar comando CLI",
     "stats": {
       "componentsLabel": "Componentes",
       "componentsValue": "16",
       "tokensLabel": "Tokens semánticos",
       "tokensValue": "24",
-      "wcagLabel": "Conformidad",
+      "wcagLabel": "Accesibilidad",
       "wcagValue": "WCAG AA"
     },
     "heroShowcase": {
-      "windowTitle": "Vitrina interactiva en vivo · Dogfooding",
+      "windowTitle": "Vista previa interactiva de componentes",
       "liveBadge": "En vivo",
       "tabOverview": "Métricas y Estado",
       "tabControls": "Controles y Modal",
-      "selectLabel": "Entorno operativo",
-      "selectPlaceholder": "Selecciona entorno",
-      "envProduction": "Producción · suruestudio.com",
-      "envStaging": "Staging · Buswagen Multi-Brand",
-      "envPreview": "Preview · Canary Build",
-      "kpiLatencyTitle": "Latencia P95 Registry",
-      "kpiLatencyDesc": "Artefactos JSON estáticos en edge",
-      "kpiA11yTitle": "Auditoría axe-core",
-      "kpiA11yDesc": "0 violaciones críticas o serias",
-      "inputLabel": "Identificador de despliegue",
+      "selectLabel": "Entorno de despliegue",
+      "selectPlaceholder": "Selecciona un entorno",
+      "envProduction": "Producción - suruestudio.com",
+      "envStaging": "Staging - Buswagen Multimarca",
+      "envPreview": "Preview - Versión Candidata",
+      "kpiLatencyTitle": "Latencia Edge del Registry",
+      "kpiLatencyDesc": "Artefactos JSON estáticos servidos en red global",
+      "kpiA11yTitle": "Auditoría de Accesibilidad",
+      "kpiA11yDesc": "Cero incidencias críticas o graves en axe-core",
+      "inputLabel": "Identificador de versión",
       "inputPlaceholder": "Ej. release-2026.12",
-      "openDialogButton": "Inspeccionar artefacto",
+      "openDialogButton": "Inspeccionar componente",
       "resetButton": "Restablecer",
-      "dialogTitle": "Artefacto verificado por contrato Zod",
-      "dialogDescription": "El componente y sus dependencias transitivas cumplen el esquema Zero Trust y están listos para distribución CLI.",
+      "dialogTitle": "Artefacto verificado por contrato de esquema",
+      "dialogDescription": "Este componente y sus dependencias transitivas superan la validación estricta de esquema y están listos para distribución determinista por CLI.",
       "dialogEnvironmentLabel": "Entorno activo",
-      "dialogReleaseLabel": "Identificador",
+      "dialogReleaseLabel": "Identificador de versión",
       "dialogConfirmButton": "Confirmar despliegue",
       "dialogCloseLabel": "Cerrar ventana de inspección",
       "announcedTab": "Pestaña activa: {tab}",
       "announcedEnv": "Entorno cambiado a {env}",
-      "announcedConfirmed": "Despliegue {release} confirmado en {env}"
+      "announcedConfirmed": "Versión {release} confirmada en {env}"
     },
-    "pillarsHeading": "Arquitectura diseñada para escalar",
-    "pillarsDescription": "Cada pieza del sistema separa estrictamente la lógica de interfaz, los tokens visuales y la capa documental.",
+    "pillarsHeading": "Arquitectura frontend diseñada para escalar",
+    "pillarsDescription": "Cada capa establece una frontera clara entre primitivas de interfaz, tokens semánticos y flujos de documentación.",
     "pillars": [
       {
-        "badge": "Tokens · 3 Niveles",
-        "title": "Single Source of Truth",
-        "description": "Primitivos aislados, variables semánticas Light/Dark en @layer base y puente @theme inline sin colores hardcodeados."
+        "badge": "Tokens de 3 Niveles",
+        "title": "Fuente Única de Verdad",
+        "description": "Escalas primitivas aisladas, variables semánticas Claro y Oscuro en @layer base y puente @theme inline sin colores fijos en el código."
       },
       {
-        "badge": "FSD + Registry",
-        "title": "Núcleo 100 % desacoplado",
-        "description": "src/registry/ no importa Next.js ni lógica de aplicación: cada componente se compila a JSON autocontenido."
+        "badge": "FSD y Registry",
+        "title": "Núcleo de Componentes Desacoplado",
+        "description": "El paquete del registry carece de dependencias de framework: cada componente se compila en un artefacto JSON autocontenido listo para cualquier proyecto React."
       },
       {
-        "badge": "Zero Trust · CI",
-        "title": "Contratos Zod y E2E CLI",
-        "description": "Validación bidireccional entre catálogo, esquemas Zod, pruebas WCAG AA con vitest-axe e instalación real en CI."
+        "badge": "Esquemas y CI",
+        "title": "Contratos Validados y CLI",
+        "description": "Sincronización automatizada entre el catálogo, esquemas de validación Zod, auditorías WCAG 2.1 AA y pruebas reales de instalación por CLI."
       },
       {
-        "badge": "Multi-Marca",
+        "badge": "Multimarca",
         "title": "Gobernanza Microfrontend",
-        "description": "Adapta cualquier producto mediante [data-brand] sobrescribiendo acentos y radios sin bifurcar componentes."
+        "description": "Adapta cualquier producto digital mediante el atributo data-brand sobrescribiendo acentos y radios de borde sin duplicar el código de los componentes."
       }
     ],
     "exploreHeading": "Explorar por nivel atómico",
-    "exploreDescription": "Selecciona cualquier categoría o componente para probar sus variantes en vivo, consultar sus props y copiar su comando CLI.",
+    "exploreDescription": "Selecciona cualquier categoría o componente para probar sus variantes en vivo, consultar su API en TypeScript y copiar su comando de instalación.",
     "exploreCountLabel": "{count} componentes"
   },
   "intro": {
-    "badge": "Plataforma & Arquitectura · v0.1",
-    "title": "Introducción a la plataforma designsystemcn",
-    "description": "Plataforma centralizada de ingeniería frontend que unifica primitivas accesibles, tokens CSS de 3 niveles y distribución automatizada mediante shadcn CLI para aplicaciones consumidoras como Buswagen y Dashboard.",
-    "quickStartTitle": "Flujo de integración en aplicaciones consumidoras",
-    "quickStartDescription": "Instala primero el tema base (theme.css + cn) y añade bajo demanda cualquier átomo, molécula, organismo o template.",
+    "badge": "Arquitectura de Plataforma, v0.1",
+    "title": "Introducción a designsystemcn",
+    "description": "Plataforma centralizada de ingeniería frontend que unifica primitivas React accesibles WCAG 2.1 AA, tokens CSS de tres niveles y distribución automatizada con shadcn CLI para ecosistemas multiproducto.",
+    "quickStartTitle": "Flujo de integración para aplicaciones consumidoras",
+    "quickStartDescription": "Instala primero el tema base para configurar las variables semánticas y utilidades, y añade después átomos, moléculas, organismos o templates bajo demanda.",
     "steps": [
       {
         "step": "01",
-        "title": "Instalación del núcleo de tokens",
-        "description": "Ejecuta npx shadcn@latest add con /r/theme.json para incorporar las variables semánticas Light/Dark encapsuladas en @layer base.",
+        "title": "Instala el núcleo base de tokens",
+        "description": "Ejecuta shadcn CLI con theme.json para importar las variables CSS semánticas Claro y Oscuro encapsuladas dentro de @layer base.",
         "command": "npx shadcn@latest add https://suruestudio.com/r/theme.json"
       },
       {
         "step": "02",
-        "title": "Adopción incremental por componente",
-        "description": "Cada artefacto JSON resuelve sus propias dependencies y registryDependencies sin arrastrar código innecesario.",
+        "title": "Adopta componentes de forma incremental",
+        "description": "Cada artefacto JSON del registry resuelve automáticamente sus paquetes npm y dependencias internas sin arrastrar código innecesario.",
         "command": "npx shadcn@latest add https://suruestudio.com/r/data-table.json"
       },
       {
         "step": "03",
-        "title": "Personalización multi-marca ([data-brand])",
-        "description": "Sobrescribe --accent-brand, --focus-ring y radios en tu app consumidora sin bifurcar el código fuente.",
+        "title": "Personaliza cada marca con data-brand",
+        "description": "Sobrescribe acentos de marca, anillos de foco y radios en tu hoja de estilos anfitriona sin modificar los archivos fuente de los componentes.",
         "command": "[data-brand=\"buswagen\"] { --accent-brand: #0284c7; }"
       }
     ],
-    "architectureHeading": "Arquitectura de la plataforma",
-    "architectureDescription": "Separación estricta entre el núcleo distribuible y la aplicación expositora bajo Feature-Sliced Design (FSD).",
+    "architectureHeading": "Arquitectura del sistema",
+    "architectureDescription": "Separación arquitectónica estricta entre el núcleo distribuible de componentes y el estudio de documentación bajo Feature-Sliced Design.",
     "layers": [
       {
         "badge": "src/registry/",
         "title": "Núcleo Distribuible Aislado",
-        "description": "Contiene exclusivamente átomos, moléculas, organismos, templates y tokens. Cero imports de Next.js o capas de documentación."
+        "description": "Contiene exclusivamente átomos, moléculas, organismos, templates y tokens CSS sin dependencias de Next.js ni del enrutado de la aplicación."
       },
       {
         "badge": "public/r/*.json",
-        "title": "Artefactos Estáticos en Edge",
-        "description": "Compilados con shadcn build y validados contra esquemas Zod en CI para garantizar instalaciones deterministas."
+        "title": "Artefactos Estáticos Deterministas",
+        "description": "Compilados mediante shadcn build y verificados contra esquemas Zod estrictos en integración continua para garantizar instalaciones reproducibles."
       },
       {
-        "badge": "FSD · src/",
-        "title": "Plataforma Documental & Studio",
-        "description": "Organizada en app, views, widgets, features, entities y shared con módulos atómicos <200 líneas y soporte i18n nativo."
+        "badge": "Feature-Sliced Design",
+        "title": "Plataforma Documental y Token Studio",
+        "description": "Estructurada en capas modulares entre app, views, widgets, features, entities y shared con soporte bilingüe nativo."
       },
       {
-        "badge": "WCAG AA · CI",
-        "title": "Calidad Verificada en Cada Commit",
-        "description": "Auditoría automática de accesibilidad con vitest-axe, verificación de tokens de 3 niveles y pruebas E2E de instalación CLI."
+        "badge": "WCAG 2.1 AA",
+        "title": "Aseguramiento Continuo de Calidad",
+        "description": "Cada commit ejecuta auditorías automáticas de accesibilidad con axe-core, verificación de tokens de tres niveles y pruebas reales de consumo por CLI."
       }
     ],
     "ctaTokens": "Abrir Token Studio",
-    "ctaComponents": "Explorar catálogo UI"
+    "ctaComponents": "Explorar catálogo de componentes"
   },
   "tokens": {
-    "badge": "Arquitectura de 3 Niveles",
+    "badge": "Arquitectura de Tres Niveles",
     "title": "Design Tokens",
-    "description": "Ningún componente referencia valores hexadecimales directos. Toda clase de Tailwind v4 consume variables semánticas adaptables a modo Claro y Oscuro.",
-    "semanticHeading": "Nivel 2 · Tokens Semánticos de Color",
-    "geometryHeading": "Nivel 3 · Tokens de Geometría y Altura",
-    "multiBrandHeading": "Gobernanza Microfrontend y Theming Multi-Marca",
-    "multiBrandDescription": "Todas las variables base y resets de theme.css están encapsulados en @layer base para convivir en arquitecturas Multi-Zones o Module Federation sin colisiones de especificidad. Para adaptar el sistema a otra marca (por ejemplo, Buswagen), sobrescribe exclusivamente los tokens semánticos y de geometría sin modificar componentes.",
-    "multiBrandCardTitle": "Patrón de personalización por producto ([data-brand])",
-    "multiBrandCardDescription": "Declara un selector de ámbito en tu hoja de estilos consumidora manteniendo intactos los primitivos de Nivel 1 y la accesibilidad WCAG.",
-    "multiBrandCopyLabel": "Copiar CSS multi-marca",
+    "description": "Los componentes nunca referencian valores hexadecimales directos. Cada utilidad de Tailwind CSS v4 resuelve variables semánticas que se adaptan automáticamente a los modos Claro y Oscuro.",
+    "semanticHeading": "Nivel 2: Tokens Semánticos de Color",
+    "geometryHeading": "Nivel 3: Tokens de Geometría y Altura de Controles",
+    "multiBrandHeading": "Gobernanza Microfrontend y Tematización Multimarca",
+    "multiBrandDescription": "Todas las variables base y resets de elementos en theme.css están encapsulados dentro de @layer base para que múltiples microfrontends convivan sin colisiones de especificidad CSS. Para adaptar el sistema a otra marca, sobrescribe únicamente los tokens semánticos y de geometría manteniendo intacta la lógica de los componentes.",
+    "multiBrandCardTitle": "Patrón de personalización por producto con data-brand",
+    "multiBrandCardDescription": "Define sobrescrituras de variables con ámbito en la hoja de estilos de tu aplicación preservando las escalas primitivas de Nivel 1 y los ratios de contraste WCAG 2.1 AA.",
+    "multiBrandCopyLabel": "Copiar CSS multimarca",
     "multiBrandRules": [
-      "Encapsulación @layer base: los estilos anfitriones o utilidades de cada microfrontend mantienen prioridad predecible.",
-      "Sobrescritura exclusiva de Nivel 2/3: modifica --accent-brand, --focus-ring, --radius-control y --radius-surface; nunca edites el código fuente de src/registry/.",
-      "Paridad Light/Dark automática: redefine variantes oscuras bajo .dark [data-brand='...'] preservando el contraste mínimo 4.5:1."
+      "Encapsulación en @layer base: las hojas de estilo anfitrionas y las utilidades de cada microfrontend conservan una prioridad de cascada predecible.",
+      "Sobrescritura exclusiva de Nivel 2 y 3: personaliza --accent-brand, --focus-ring, --radius-control y --radius-surface sin editar los archivos de src/registry/.",
+      "Paridad automática Claro y Oscuro: define variantes oscuras bajo .dark [data-brand='...'] manteniendo un ratio de contraste mínimo de 4.5:1."
     ],
     "semanticUsage": {
-      "--bg-canvas": "Fondo principal de la aplicación y lienzos base.",
-      "--bg-surface": "Superficies elevadas: tarjetas, sidebar y cabeceras.",
-      "--bg-subtle": "Estados hover suaves, cabeceras de tabla y fondos secundarios.",
-      "--accent-primary": "Acciones principales de alto contraste e ítems activos.",
-      "--accent-brand": "Acento de marca, interruptores activos e indicadores destacados.",
-      "--status-success": "Confirmaciones, estados operativos y métricas positivas.",
-      "--status-warning": "Alertas preventivas y estados pendientes.",
-      "--status-danger": "Errores de validación, estados críticos y acciones destructivas."
+      "--bg-canvas": "Fondo principal de la aplicación y lienzos base de página.",
+      "--bg-surface": "Contenedores elevados como tarjetas, barras laterales y cabeceras flotantes.",
+      "--bg-subtle": "Estados hover suaves, cabeceras de tabla y superficies secundarias.",
+      "--accent-primary": "Acciones principales de alto contraste y estados activos de navegación.",
+      "--accent-brand": "Acentos de identidad de marca, selectores activos y elementos destacados.",
+      "--status-success": "Confirmaciones positivas, estados operativos saludables y métricas favorables.",
+      "--status-warning": "Avisos preventivos, indicadores de precaución y estados pendientes.",
+      "--status-danger": "Errores de validación, alertas críticas y acciones destructivas."
     },
     "geometryDescription": {
-      "--radius-control": "Radio de controles interactivos (botones, inputs, badges).",
-      "--radius-surface": "Radio de contenedores estructurales (cards, tablas, modales).",
-      "--control-height-sm": "Altura compacta (32px) para acciones en tablas o toolbars.",
-      "--control-height-md": "Altura estándar (38px) para formularios y acciones principales.",
-      "--control-height-lg": "Altura ampliada (44px) para áreas táctiles o hero actions."
+      "--radius-control": "Radio de borde para controles interactivos como botones, campos de texto e insignias.",
+      "--radius-surface": "Radio de borde para contenedores estructurales como tarjetas, tablas y diálogos.",
+      "--control-height-sm": "Altura compacta de 32px diseñada para tablas densas y barras de herramientas.",
+      "--control-height-md": "Altura estándar de 38px para formularios y controles principales de interfaz.",
+      "--control-height-lg": "Altura ampliada de 44px optimizada para áreas táctiles y botones principales de llamada a la acción."
     }
   },
   "componentDetail": {
@@ -203,16 +203,16 @@
     "propsHeading": "Referencia de propiedades"
   },
   "playground": {
-    "unavailablePreview": "Vista previa no disponible para este componente.",
+    "unavailablePreview": "La vista previa interactiva no está disponible para este componente.",
     "copyJsxLabel": "Copiar código JSX",
     "controlsHeading": "Controles interactivos",
     "resetLabel": "Restablecer",
-    "errorTitle": "Error en la vista previa de {slug}",
-    "errorDescription": "La excepción ha quedado aislada en este contenedor para proteger el resto de la aplicación.",
-    "errorRetryLabel": "Restablecer vista previa"
+    "errorTitle": "Error al renderizar la vista previa de {slug}",
+    "errorDescription": "La excepción en tiempo de ejecución ha quedado aislada dentro de este contenedor para proteger el resto de la aplicación.",
+    "errorRetryLabel": "Recargar vista previa"
   },
   "propsTable": {
-    "propCol": "Prop",
+    "propCol": "Propiedad",
     "typeCol": "Tipo",
     "defaultCol": "Por defecto",
     "descriptionCol": "Descripción"
@@ -233,8 +233,8 @@
     "announcedChanged": "Tema de color cambiado a {theme}"
   },
   "dataTable": {
-    "searchPlaceholder": "Buscar...",
-    "emptyMessage": "No se encontraron resultados.",
+    "searchPlaceholder": "Buscar registros...",
+    "emptyMessage": "No se encontraron registros coincidentes.",
     "showing": "Mostrando",
     "of": "de",
     "records": "registros",
@@ -243,29 +243,29 @@
     "nextPageLabel": "Página siguiente"
   },
   "catalogDescriptions": {
-    "button": "Átomo de acción principal con variantes semánticas, tamaños gobernados por tokens y estado de carga accesible.",
-    "badge": "Indicador compacto de estado operativo, prioridad o categoría semántica.",
-    "input": "Campo de entrada de texto con foco de alto contraste y soporte nativo para aria-invalid.",
-    "label": "Etiqueta semántica vinculable a controles de formulario mediante htmlFor.",
-    "separator": "Divisor visual y semántico horizontal o vertical con role='separator'.",
-    "card": "Superficie componible con cabecera, descripción, cuerpo y pie para agrupar información.",
-    "stat-card": "Tarjeta KPI para métricas operativas con valor destacado, icono opcional y tendencia.",
-    "form-field": "Campo de formulario completo que vincula Label, Input, descripción y mensajes de error WCAG.",
-    "empty-state": "Estado vacío estructurado para listas sin resultados o vistas iniciales sin datos.",
-    "sidebar": "Navegación lateral colapsable en escritorio y drawer accesible en móvil con cierre por Escape.",
-    "data-table": "Tabla genérica tipada con búsqueda, ordenación, paginación y reconciliación estable por fila.",
-    "dashboard-shell": "Esqueleto estructural completo que orquesta SidebarProvider, barra superior fija y área principal fluida.",
-    "dialog": "Ventana modal accesible con bloqueo de foco, backdrop y cierre por Escape.",
-    "select": "Selector desplegable accesible con navegación por teclado, grupos y estados de validación.",
+    "button": "Botón de acción principal con variantes semánticas, tamaños gobernados por tokens y estados de carga accesibles.",
+    "badge": "Indicador compacto para estados operativos, prioridades y categorías semánticas.",
+    "input": "Campo de entrada de texto con anillo de foco de alto contraste y soporte nativo para validación aria-invalid.",
+    "label": "Etiqueta accesible de formulario asociada programáticamente a controles de entrada mediante htmlFor.",
+    "separator": "Divisor visual y semántico horizontal o vertical que implementa role='separator'.",
+    "card": "Contenedor componible con cabecera, descripción, cuerpo y pie para estructurar contenido.",
+    "stat-card": "Tarjeta de indicadores clave que muestra métricas destacadas, iconos opcionales y contexto de tendencia.",
+    "form-field": "Campo de formulario completo que integra Label, Input, textos de ayuda y alertas de error conformes a WCAG.",
+    "empty-state": "Vista estructurada de estado vacío para búsquedas sin resultados y colecciones aún sin datos.",
+    "sidebar": "Barra lateral de navegación colapsable en escritorio y cajón accesible en móvil con cierre mediante Escape.",
+    "data-table": "Tabla genérica tipada con búsqueda en vivo, ordenación por columnas, paginación y claves estables por fila.",
+    "dashboard-shell": "Estructura completa de aplicación que coordina SidebarProvider, barra superior flotante y área principal desplazable.",
+    "dialog": "Ventana modal accesible con retención de foco, superposición de fondo y cierre mediante la tecla Escape.",
+    "select": "Selector desplegable navegable por teclado con opciones agrupadas y estados de validación accesibles.",
     "popover": "Contenedor flotante anclado a un disparador con posicionamiento inteligente y gestión de foco.",
-    "tabs": "Navegación por pestañas accesible con soporte de teclado WAI-ARIA y paneles dinámicos."
+    "tabs": "Navegación por pestañas conforme a WAI-ARIA con cambio mediante flechas de teclado y paneles dinámicos."
   },
   "search": {
     "triggerLabel": "Buscar...",
     "dialogTitle": "Búsqueda rápida",
-    "dialogDescription": "Navega por componentes, tokens de diseño y guías del sistema.",
-    "placeholder": "Escribe un componente, token o clase CSS...",
-    "emptyState": "No se encontraron resultados para tu búsqueda.",
+    "dialogDescription": "Accede directamente a componentes UI, tokens de diseño y guías de arquitectura.",
+    "placeholder": "Busca por componente, token o utilidad CSS...",
+    "emptyState": "No se encontraron resultados para tu consulta.",
     "resultsAnnouncement": "{count} resultados disponibles",
     "groups": {
       "pages": "Sección",
@@ -274,11 +274,11 @@
     },
     "pages": {
       "homeTitle": "Inicio",
-      "homeSubtitle": "Visión general, vitrina interactiva e instalación rápida",
+      "homeSubtitle": "Visión general de la plataforma, vitrina interactiva e instalación rápida por CLI",
       "introTitle": "Introducción",
-      "introSubtitle": "Arquitectura de la plataforma, flujo CLI y capas FSD",
+      "introSubtitle": "Arquitectura del sistema, flujo de adopción por CLI y Feature-Sliced Design",
       "tokensTitle": "Design Tokens",
-      "tokensSubtitle": "Variables semánticas, escalas de geometría y multi-marca",
+      "tokensSubtitle": "Variables semánticas de color, escalas de geometría y tematización multimarca",
       "tokenBadge": "Token CSS"
     }
   }

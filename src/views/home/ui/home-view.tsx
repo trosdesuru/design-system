@@ -25,8 +25,8 @@ export function HomeView({ locale = DEFAULT_LOCALE }: Readonly<HomeViewProps>) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_68%_46%,color-mix(in_oklab,var(--accent-brand)_19%,transparent),transparent_72%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_22%_0%,color-mix(in_oklab,var(--accent-brand)_10%,transparent),transparent_68%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_68%_46%,color-mix(in_oklab,var(--accent-brand)_30%,transparent),transparent_72%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_40%_at_22%_10%,color-mix(in_oklab,var(--accent-brand)_20%,transparent),transparent_68%)]" />
         </div>
 
         <DocsSidebarNav locale={locale} pathname={homePath} mobileOnly />

@@ -1,18 +1,18 @@
 {
   "metadata": {
-    "title": "designsystemcn · Registry",
-    "description": "Modular design system governed by CSS tokens and distributed via shadcn registry."
+    "title": "designsystemcn - Enterprise React & Tailwind CSS v4 Design System",
+    "description": "Modular React 19 and Tailwind CSS v4 design system governed by three-tier CSS tokens, WCAG 2.1 AA accessible, and distributed via shadcn CLI."
   },
   "brand": {
     "name": "designsystemcn",
     "domain": "suruestudio.com",
-    "tagline": "Design System · Registry"
+    "tagline": "Design System and Component Registry"
   },
   "shell": {
-    "registryTag": "designsystemcn · Registry v0.1",
-    "stackTag": "Tailwind CSS v4 · React 19 · Next.js 16",
+    "registryTag": "designsystemcn Registry v0.1",
+    "stackTag": "Tailwind CSS v4, React 19 and Next.js 16",
     "stackAriaLabel": "Official technology stack",
-    "footerTagline": "Multi-brand, WCAG AA accessible, CLI-distributable design system.",
+    "footerTagline": "Multi-brand, WCAG 2.1 AA accessible design system distributed via shadcn CLI.",
     "footerBuiltWith": "Built with",
     "navFundamentals": "Fundamentals",
     "navHome": "Home",
@@ -37,163 +37,163 @@
     "templates": "Templates"
   },
   "home": {
-    "badge": "Single Source of Truth · v0.1",
-    "title": "Build design systems governed by semantic tokens.",
-    "description": "designsystemcn is a modular registry of accessible (WCAG AA), multi-brand components powered by 3-tier CSS tokens in Tailwind v4 and distributed via shadcn CLI.",
+    "badge": "Single Source of Truth, v0.1",
+    "title": "Build scalable design systems governed by semantic tokens.",
+    "description": "designsystemcn is a modular React and Tailwind CSS v4 component registry engineered for multi-brand applications, WCAG 2.1 AA accessibility, and instant installation via shadcn CLI.",
     "primaryCta": "Explore components",
-    "secondaryCta": "View Design Tokens",
-    "quickInstallTitle": "Quick base theme installation",
-    "quickInstallDescription": "Add the semantic palette (Light/Dark) encapsulated in @layer base and control geometry tokens to your project.",
+    "secondaryCta": "Explore Design Tokens",
+    "quickInstallTitle": "Install the base theme via CLI",
+    "quickInstallDescription": "Import the Light and Dark semantic color palette encapsulated in @layer base along with control geometry tokens into your project.",
     "copyCliLabel": "Copy CLI command",
     "stats": {
       "componentsLabel": "Components",
       "componentsValue": "16",
       "tokensLabel": "Semantic tokens",
       "tokensValue": "24",
-      "wcagLabel": "Compliance",
+      "wcagLabel": "Accessibility",
       "wcagValue": "WCAG AA"
     },
     "heroShowcase": {
-      "windowTitle": "Live interactive showcase · Dogfooding",
+      "windowTitle": "Interactive Component Preview",
       "liveBadge": "Live",
-      "tabOverview": "Metrics & Status",
-      "tabControls": "Controls & Modal",
-      "selectLabel": "Operational environment",
-      "selectPlaceholder": "Select environment",
-      "envProduction": "Production · suruestudio.com",
-      "envStaging": "Staging · Buswagen Multi-Brand",
-      "envPreview": "Preview · Canary Build",
-      "kpiLatencyTitle": "Registry P95 Latency",
-      "kpiLatencyDesc": "Static JSON artifacts at the edge",
-      "kpiA11yTitle": "axe-core Audit",
-      "kpiA11yDesc": "0 critical or serious violations",
-      "inputLabel": "Deployment identifier",
+      "tabOverview": "Metrics and Status",
+      "tabControls": "Controls and Modal",
+      "selectLabel": "Deployment environment",
+      "selectPlaceholder": "Select an environment",
+      "envProduction": "Production - suruestudio.com",
+      "envStaging": "Staging - Buswagen Multi-Brand",
+      "envPreview": "Preview - Release Candidate",
+      "kpiLatencyTitle": "Registry Edge Latency",
+      "kpiLatencyDesc": "Static JSON artifacts served globally",
+      "kpiA11yTitle": "Accessibility Audit",
+      "kpiA11yDesc": "Zero critical or serious axe-core issues",
+      "inputLabel": "Release identifier",
       "inputPlaceholder": "e.g. release-2026.12",
-      "openDialogButton": "Inspect artifact",
+      "openDialogButton": "Inspect component",
       "resetButton": "Reset",
-      "dialogTitle": "Artifact verified by Zod contract",
-      "dialogDescription": "The component and its transitive dependencies satisfy the Zero Trust schema and are ready for CLI distribution.",
+      "dialogTitle": "Artifact verified by schema contract",
+      "dialogDescription": "This component and its transitive dependencies pass strict schema validation and are ready for deterministic CLI installation.",
       "dialogEnvironmentLabel": "Active environment",
-      "dialogReleaseLabel": "Identifier",
-      "dialogConfirmButton": "Confirm deployment",
+      "dialogReleaseLabel": "Release identifier",
+      "dialogConfirmButton": "Confirm release",
       "dialogCloseLabel": "Close inspection dialog",
       "announcedTab": "Active tab: {tab}",
       "announcedEnv": "Environment switched to {env}",
-      "announcedConfirmed": "Deployment {release} confirmed in {env}"
+      "announcedConfirmed": "Release {release} confirmed in {env}"
     },
-    "pillarsHeading": "Architecture engineered to scale",
-    "pillarsDescription": "Every layer strictly separates UI primitives, visual tokens, and documentation workflows.",
+    "pillarsHeading": "Frontend architecture engineered to scale",
+    "pillarsDescription": "Every layer enforces a clean boundary between UI primitives, semantic design tokens, and documentation workflows.",
     "pillars": [
       {
-        "badge": "Tokens · 3 Tiers",
+        "badge": "Three-Tier Tokens",
         "title": "Single Source of Truth",
-        "description": "Isolated primitives, Light/Dark semantic variables inside @layer base, and @theme inline bridge with zero raw hex values."
+        "description": "Isolated primitive scales, Light and Dark semantic variables inside @layer base, and a @theme inline bridge without hardcoded colors."
       },
       {
-        "badge": "FSD + Registry",
-        "title": "100% Decoupled Core",
-        "description": "src/registry/ imports zero Next.js or app-layer modules: every component compiles into a self-contained JSON artifact."
+        "badge": "FSD and Registry",
+        "title": "Decoupled Component Core",
+        "description": "The registry package has zero framework lock-in: every component compiles into a self-contained JSON artifact ready for any React codebase."
       },
       {
-        "badge": "Zero Trust · CI",
-        "title": "Zod Contracts & E2E CLI",
-        "description": "Bidirectional sync across catalog, Zod schemas, WCAG AA vitest-axe suites, and real CLI consumer installs in CI."
+        "badge": "Schema and CI",
+        "title": "Validated Contracts and CLI",
+        "description": "Automated synchronization across component catalogs, Zod validation schemas, WCAG 2.1 AA audits, and end-to-end CLI installation tests."
       },
       {
         "badge": "Multi-Brand",
         "title": "Microfrontend Governance",
-        "description": "Theme any product via [data-brand] by overriding brand accents and radii without forking component source files."
+        "description": "Adapt any digital product using the data-brand attribute by overriding brand accents and border radii without duplicating component code."
       }
     ],
-    "exploreHeading": "Explore by atomic tier",
-    "exploreDescription": "Pick any category or component to test live variants, inspect its props API, and copy its CLI install command.",
+    "exploreHeading": "Browse by atomic tier",
+    "exploreDescription": "Select any category or component to test interactive variants, inspect its TypeScript API, and copy the CLI installation command.",
     "exploreCountLabel": "{count} components"
   },
   "intro": {
-    "badge": "Platform & Architecture · v0.1",
-    "title": "Introduction to the designsystemcn platform",
-    "description": "Centralized frontend engineering platform unifying accessible primitives, 3-tier CSS tokens, and automated shadcn CLI distribution for consuming applications like Buswagen and Dashboard.",
+    "badge": "Platform Architecture, v0.1",
+    "title": "Introduction to designsystemcn",
+    "description": "An enterprise frontend engineering platform that unifies WCAG 2.1 AA accessible React primitives, three-tier CSS design tokens, and automated shadcn CLI distribution for multi-product ecosystems.",
     "quickStartTitle": "Integration workflow for consuming applications",
-    "quickStartDescription": "Install the base theme first (theme.css + cn), then add any atom, molecule, organism, or template on demand.",
+    "quickStartDescription": "Install the foundational theme first to configure semantic variables and utilities, then add atoms, molecules, organisms, or templates on demand.",
     "steps": [
       {
         "step": "01",
-        "title": "Install base token core",
-        "description": "Run npx shadcn@latest add with /r/theme.json to import Light/Dark semantic variables encapsulated in @layer base.",
+        "title": "Install the foundational token theme",
+        "description": "Run the shadcn CLI with theme.json to import Light and Dark semantic CSS variables encapsulated within @layer base.",
         "command": "npx shadcn@latest add https://suruestudio.com/r/theme.json"
       },
       {
         "step": "02",
-        "title": "Incremental component adoption",
-        "description": "Each JSON artifact resolves its own dependencies and registryDependencies without pulling unused code.",
+        "title": "Adopt components incrementally",
+        "description": "Each JSON registry artifact automatically resolves its npm packages and internal dependencies without bundling unused code.",
         "command": "npx shadcn@latest add https://suruestudio.com/r/data-table.json"
       },
       {
         "step": "03",
-        "title": "Multi-brand customization ([data-brand])",
-        "description": "Override --accent-brand, --focus-ring, and radii in your consuming app without forking component source files.",
+        "title": "Apply multi-brand theming via data-brand",
+        "description": "Override brand accents, focus rings, and corner radii in your host stylesheet without modifying component source files.",
         "command": "[data-brand=\"buswagen\"] { --accent-brand: #0284c7; }"
       }
     ],
-    "architectureHeading": "Platform architecture",
-    "architectureDescription": "Strict boundary between the distributable core and the documentation application under Feature-Sliced Design (FSD).",
+    "architectureHeading": "System architecture",
+    "architectureDescription": "Strict architectural separation between the distributable component core and the documentation studio under Feature-Sliced Design.",
     "layers": [
       {
         "badge": "src/registry/",
         "title": "Isolated Distributable Core",
-        "description": "Contains solely atoms, molecules, organisms, templates, and tokens. Zero imports from Next.js or documentation layers."
+        "description": "Contains exclusively atoms, molecules, organisms, templates, and CSS tokens with zero dependencies on Next.js or application routing."
       },
       {
         "badge": "public/r/*.json",
-        "title": "Edge Static Artifacts",
-        "description": "Compiled via shadcn build and validated against Zod schemas in CI to guarantee deterministic installations."
+        "title": "Deterministic Static Artifacts",
+        "description": "Compiled via shadcn build and verified against strict Zod schemas in continuous integration for reproducible installations."
       },
       {
-        "badge": "FSD · src/",
-        "title": "Documentation Platform & Studio",
-        "description": "Structured into app, views, widgets, features, entities, and shared with <200-line modules and native i18n support."
+        "badge": "Feature-Sliced Design",
+        "title": "Documentation Platform and Token Studio",
+        "description": "Structured into modular layers across app, views, widgets, features, entities, and shared with native bilingual support."
       },
       {
-        "badge": "WCAG AA · CI",
-        "title": "Verified Quality on Every Commit",
-        "description": "Automated vitest-axe accessibility audits, 3-tier token verification, and real E2E CLI consumer install checks."
+        "badge": "WCAG 2.1 AA",
+        "title": "Continuous Quality Assurance",
+        "description": "Every commit runs automated axe-core accessibility audits, three-tier token integrity checks, and real CLI consumer tests."
       }
     ],
     "ctaTokens": "Open Token Studio",
-    "ctaComponents": "Browse UI catalog"
+    "ctaComponents": "Browse component catalog"
   },
   "tokens": {
-    "badge": "3-Tier Architecture",
+    "badge": "Three-Tier Architecture",
     "title": "Design Tokens",
-    "description": "No component references raw hexadecimal colors. Every Tailwind v4 utility consumes semantic variables adaptable to Light and Dark modes.",
-    "semanticHeading": "Tier 2 · Semantic Color Tokens",
-    "geometryHeading": "Tier 3 · Geometry & Height Tokens",
-    "multiBrandHeading": "Microfrontend Governance & Multi-Brand Theming",
-    "multiBrandDescription": "All base variables and element resets in theme.css are wrapped inside @layer base so multiple microfrontends (Multi-Zones or Module Federation) coexist without CSS specificity collisions. To adapt the system to another brand (such as Buswagen), override only semantic and geometry tokens without forking components.",
-    "multiBrandCardTitle": "Product-scoped theming pattern ([data-brand])",
-    "multiBrandCardDescription": "Scope semantic overrides in your consuming application stylesheet while keeping Tier 1 primitives and WCAG contrast intact.",
+    "description": "Components never reference raw hexadecimal colors. Every Tailwind CSS v4 utility resolves semantic variables that adapt seamlessly to Light and Dark themes.",
+    "semanticHeading": "Tier 2: Semantic Color Tokens",
+    "geometryHeading": "Tier 3: Geometry and Control Height Tokens",
+    "multiBrandHeading": "Microfrontend Governance and Multi-Brand Theming",
+    "multiBrandDescription": "All base variables and element resets in theme.css are encapsulated inside @layer base so multiple microfrontends coexist without CSS specificity conflicts. To theme a distinct product brand, override only semantic and geometry tokens while keeping component logic untouched.",
+    "multiBrandCardTitle": "Product-scoped theming pattern with data-brand",
+    "multiBrandCardDescription": "Define scoped variable overrides in your application stylesheet while preserving Tier 1 primitive scales and WCAG 2.1 AA contrast ratios.",
     "multiBrandCopyLabel": "Copy multi-brand CSS",
     "multiBrandRules": [
-      "@layer base encapsulation: host styles and microfrontend utilities retain predictable cascade priority.",
-      "Tier 2/3 overrides only: customize --accent-brand, --focus-ring, --radius-control, and --radius-surface without editing src/registry/ source files.",
-      "Automatic Light/Dark parity: provide dark mode overrides under .dark [data-brand='...'] while preserving 4.5:1 contrast."
+      "Encapsulation in @layer base: host stylesheets and microfrontend utilities retain predictable cascade priority.",
+      "Semantic and geometry overrides only: customize --accent-brand, --focus-ring, --radius-control, and --radius-surface without editing src/registry/ files.",
+      "Automatic Light and Dark parity: define dark mode overrides under .dark [data-brand='...'] while maintaining a minimum 4.5:1 contrast ratio."
     ],
     "semanticUsage": {
-      "--bg-canvas": "Main application background and base canvases.",
-      "--bg-surface": "Elevated surfaces: cards, sidebar, and headers.",
-      "--bg-subtle": "Soft hover states, table headers, and secondary backgrounds.",
-      "--accent-primary": "High-contrast primary actions and active navigation items.",
-      "--accent-brand": "Brand accent, active switches, and highlighted indicators.",
-      "--status-success": "Confirmations, operational statuses, and positive metrics.",
-      "--status-warning": "Preventive alerts and pending statuses.",
-      "--status-danger": "Validation errors, critical states, and destructive actions."
+      "--bg-canvas": "Primary application background and foundational page canvases.",
+      "--bg-surface": "Elevated containers including cards, navigation sidebars, and floating headers.",
+      "--bg-subtle": "Soft interactive hover states, table headers, and secondary surfaces.",
+      "--accent-primary": "High-contrast primary actions and active navigation states.",
+      "--accent-brand": "Brand identity accents, active toggles, and key visual highlights.",
+      "--status-success": "Positive confirmations, healthy system states, and favorable metrics.",
+      "--status-warning": "Preventive notices, caution indicators, and pending states.",
+      "--status-danger": "Validation errors, critical alerts, and destructive actions."
     },
     "geometryDescription": {
-      "--radius-control": "Corner radius for interactive controls (buttons, inputs, badges).",
-      "--radius-surface": "Corner radius for structural containers (cards, tables, modals).",
-      "--control-height-sm": "Compact height (32px) for actions inside tables or toolbars.",
-      "--control-height-md": "Standard height (38px) for forms and primary actions.",
-      "--control-height-lg": "Expanded height (44px) for touch targets or hero actions."
+      "--radius-control": "Border radius for interactive controls such as buttons, inputs, and badges.",
+      "--radius-surface": "Border radius for structural containers such as cards, data tables, and dialogs.",
+      "--control-height-sm": "Compact 32px height tailored for dense tables and toolbars.",
+      "--control-height-md": "Standard 38px height for forms and primary interface controls.",
+      "--control-height-lg": "Expanded 44px height optimized for touch targets and primary call-to-action buttons."
     }
   },
   "componentDetail": {
@@ -203,16 +203,16 @@
     "propsHeading": "Properties reference"
   },
   "playground": {
-    "unavailablePreview": "Preview is not available for this component.",
+    "unavailablePreview": "Interactive preview is not available for this component.",
     "copyJsxLabel": "Copy JSX code",
     "controlsHeading": "Interactive controls",
     "resetLabel": "Reset",
     "errorTitle": "Error rendering {slug} preview",
-    "errorDescription": "The exception has been isolated inside this container to protect the rest of the application.",
-    "errorRetryLabel": "Reset preview"
+    "errorDescription": "The runtime exception has been isolated inside this container to protect the rest of the application.",
+    "errorRetryLabel": "Reload preview"
   },
   "propsTable": {
-    "propCol": "Prop",
+    "propCol": "Property",
     "typeCol": "Type",
     "defaultCol": "Default",
     "descriptionCol": "Description"
@@ -233,8 +233,8 @@
     "announcedChanged": "Color theme changed to {theme}"
   },
   "dataTable": {
-    "searchPlaceholder": "Search...",
-    "emptyMessage": "No results found.",
+    "searchPlaceholder": "Search records...",
+    "emptyMessage": "No matching records found.",
     "showing": "Showing",
     "of": "of",
     "records": "records",
@@ -243,29 +243,29 @@
     "nextPageLabel": "Next page"
   },
   "catalogDescriptions": {
-    "button": "Primary action atom with semantic variants, token-governed sizes, and accessible loading state.",
-    "badge": "Compact indicator for operational status, priority, or semantic category.",
-    "input": "Text input field with high-contrast focus ring and native support for aria-invalid.",
-    "label": "Semantic label associable with form controls via htmlFor.",
-    "separator": "Horizontal or vertical visual and semantic divider with role='separator'.",
-    "card": "Composable surface with header, description, body, and footer to group information.",
-    "stat-card": "KPI card for operational metrics with prominent value, optional icon, and trend badge.",
-    "form-field": "Complete form field linking Label, Input, helper text, and WCAG error messages.",
-    "empty-state": "Structured empty state for lists without results or initial views without data.",
-    "sidebar": "Collapsible desktop navigation sidebar and accessible mobile drawer with Escape support.",
-    "data-table": "Typed generic table with search, sorting, pagination, and stable row reconciliation.",
-    "dashboard-shell": "Complete structural layout orchestrating SidebarProvider, sticky topbar, and fluid main area.",
-    "dialog": "Accessible modal window with focus trap, backdrop overlay, and Escape key dismissal.",
-    "select": "Accessible dropdown selector with keyboard navigation, option groups, and validation states.",
-    "popover": "Floating container anchored to a trigger with smart positioning and focus management.",
-    "tabs": "Accessible tabbed navigation with WAI-ARIA keyboard support and dynamic panels."
+    "button": "Primary action button with semantic variants, token-governed sizes, and accessible loading states.",
+    "badge": "Compact status indicator for operational states, priorities, and semantic categories.",
+    "input": "Text input control featuring a high-contrast focus ring and native aria-invalid validation support.",
+    "label": "Accessible form label programmatically associated with input controls via htmlFor.",
+    "separator": "Horizontal or vertical visual and semantic divider implementing role='separator'.",
+    "card": "Composable container with header, description, body, and footer slots for structured content.",
+    "stat-card": "Key performance indicator card displaying prominent metrics, optional icons, and trend context.",
+    "form-field": "Complete form field uniting Label, Input, helper descriptions, and WCAG-compliant error alerts.",
+    "empty-state": "Structured empty state view for zero-result searches and uninitialized data collections.",
+    "sidebar": "Collapsible desktop navigation sidebar and accessible mobile drawer with Escape key support.",
+    "data-table": "Typed generic data table with live search, column sorting, pagination, and stable row keys.",
+    "dashboard-shell": "Full application layout orchestrating SidebarProvider, floating top navigation, and scrollable content.",
+    "dialog": "Accessible modal dialog with focus trapping, backdrop overlay, and Escape key dismissal.",
+    "select": "Keyboard-navigable dropdown selector with grouped options and accessible validation states.",
+    "popover": "Floating overlay anchored to a trigger element with smart positioning and focus management.",
+    "tabs": "WAI-ARIA compliant tabbed navigation supporting keyboard arrow switching and dynamic panels."
   },
   "search": {
     "triggerLabel": "Search...",
     "dialogTitle": "Quick search",
-    "dialogDescription": "Jump to components, design tokens, and system documentation.",
-    "placeholder": "Type a component, token, or CSS utility...",
-    "emptyState": "No results matched your search.",
+    "dialogDescription": "Jump directly to UI components, design tokens, and architecture guides.",
+    "placeholder": "Search by component, token, or CSS utility...",
+    "emptyState": "No results matched your query.",
     "resultsAnnouncement": "{count} results available",
     "groups": {
       "pages": "Section",
@@ -274,11 +274,11 @@
     },
     "pages": {
       "homeTitle": "Home",
-      "homeSubtitle": "System overview, live interactive showcase, and quick install",
+      "homeSubtitle": "Platform overview, live component showcase, and CLI quick install",
       "introTitle": "Introduction",
-      "introSubtitle": "Platform architecture, CLI workflow, and FSD layers",
+      "introSubtitle": "System architecture, CLI adoption workflow, and Feature-Sliced Design",
       "tokensTitle": "Design Tokens",
-      "tokensSubtitle": "Semantic variables, geometry scales, and multi-brand theming",
+      "tokensSubtitle": "Semantic color variables, geometry scales, and multi-brand theming",
       "tokenBadge": "CSS Token"
     }
   }

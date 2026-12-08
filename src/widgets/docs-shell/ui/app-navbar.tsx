@@ -24,7 +24,7 @@ export function AppNavbar({
   const homeHref = localizePath(locale, "/");
 
   return (
-    <div className="pointer-events-auto flex w-full min-w-0 items-center justify-between gap-2 rounded-full border border-border-default/80 bg-surface/65 px-2.5 py-1.5 shadow-sm ring-1 ring-inset ring-ink-primary/5 backdrop-blur-xl sm:px-4">
+    <div className="pointer-events-auto flex w-full min-w-0 items-center justify-between gap-2 rounded-full border border-border-default/80 bg-surface/10 px-2.5 py-1.5 shadow-sm ring-1 ring-inset ring-ink-primary/5 backdrop-blur-sm sm:px-4">
       <div className="flex min-w-0 items-center gap-2 sm:gap-4">
         {leadingSlot}
 

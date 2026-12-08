@@ -18,7 +18,7 @@ export const DialogOverlay = React.forwardRef<
     ref={ref}
     data-slot="dialog-overlay"
     className={cn(
-      "fixed inset-0 z-50 bg-ink-primary/50 backdrop-blur-xs transition-opacity",
+      "fixed inset-0 z-50 bg-ink-secondary/10 backdrop-blur-xs transition-opacity",
       className,
     )}
     {...props}

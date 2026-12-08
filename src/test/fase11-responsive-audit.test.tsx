@@ -32,10 +32,9 @@ describe("Fase 11 · Auditoría Responsive (375px / 768px / 1280px+)", () => {
     expect(showcase?.className).toContain("min-w-0");
     expect(showcase?.className).toContain("overflow-hidden");
 
-    const preBlock = container.querySelector("pre");
-    expect(preBlock).not.toBeNull();
-    expect(preBlock?.className).toContain("overflow-x-auto");
-    expect(preBlock?.className).toContain("max-w-full");
+    const tableWrapper = showcase?.querySelector("table")?.parentElement;
+    expect(tableWrapper).not.toBeNull();
+    expect(tableWrapper?.className).toContain("overflow-x-auto");
 
     const statsList = container.querySelector("dl");
     expect(statsList?.className).toContain("grid-cols-1");

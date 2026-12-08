@@ -149,7 +149,9 @@ describe("Fase 3 - Resiliencia, Telemetría y Regiones aria-live", () => {
     render(<ComponentPlayground slug="componente-inexistente" controls={[]} />);
 
     expect(
-      screen.getByText("Vista previa no disponible para este componente."),
+      screen.getByText(
+        "La vista previa interactiva no está disponible para este componente.",
+      ),
     ).toBeInTheDocument();
     expect(
       events.some(
