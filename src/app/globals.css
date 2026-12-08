@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "../registry/tokens/theme.css";
 
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
