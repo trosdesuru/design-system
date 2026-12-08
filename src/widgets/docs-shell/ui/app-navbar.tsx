@@ -19,7 +19,7 @@ export function AppNavbar({ locale }: Readonly<AppNavbarProps>) {
   const homeHref = localizePath(locale, "/");
 
   return (
-    <div className="pointer-events-auto flex w-full min-w-0 items-center justify-between gap-2 rounded-full border border-border-default/80 bg-surface/70 px-3 py-1.5 shadow-xs backdrop-blur-md sm:px-4">
+    <div className="pointer-events-auto flex w-full min-w-0 items-center justify-between gap-2 rounded-full border border-border-default/80 bg-surface/40 px-3 py-1.5 shadow-xs backdrop-blur-md sm:px-4">
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <Link
           href={homeHref}

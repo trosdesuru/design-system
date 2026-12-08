@@ -19,7 +19,7 @@ export function HomeView({ locale = DEFAULT_LOCALE }: Readonly<HomeViewProps>) {
         tabIndex={-1}
         className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain focus:outline-none"
       >
-        <div className="flex min-h-full w-full min-w-0 flex-col justify-between pt-14 sm:pt-16">
+        <div className="flex min-h-full w-full min-w-0 flex-col justify-between">
           <div className="min-w-0">
             <HomeHeroSection locale={locale} />
 

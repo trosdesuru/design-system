@@ -29,7 +29,7 @@ export function HomeHeroSection({ locale }: Readonly<HomeHeroSectionProps>) {
 
   return (
     <section className="relative w-full overflow-hidden border-b border-border-default bg-[radial-gradient(ellipse_75%_60%_at_50%_-10%,color-mix(in_oklab,var(--accent-brand)_14%,transparent),transparent)]">
-      <div className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-16 lg:px-8">
+      <div className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-22 pb-12 sm:px-6 sm:pt-30 sm:pb-16 lg:px-8">
         <div className="mx-auto flex max-w-4xl flex-col items-start text-left lg:items-center lg:text-center">
           <Badge variant="neutral" className="gap-1.5 px-3 py-1">
             <IconSparkles
