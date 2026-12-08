@@ -51,7 +51,7 @@ export function FloatingNavLinks({
           className={cn(
             "rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
             item.active
-              ? "bg-accent-primary text-accent-primary-fg"
+              ? "bg-accent-primary/90 text-accent-primary-fg/80"
               : "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
           )}
         >

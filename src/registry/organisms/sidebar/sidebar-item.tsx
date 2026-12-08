@@ -71,7 +71,7 @@ export function SidebarItem({
     "group flex w-full cursor-pointer items-center gap-3 rounded-control px-2.5 py-2 text-xs font-medium transition-colors",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring",
     active
-      ? "bg-accent-primary text-accent-primary-fg"
+      ? "bg-accent-primary/90 text-accent-primary-fg/80"
       : "text-ink-primary/70 hover:bg-subtle hover:text-ink-primary",
     isCollapsed && "lg:justify-center lg:px-0",
     className,

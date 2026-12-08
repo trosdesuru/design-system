@@ -4,7 +4,7 @@ import { DEFAULT_LOCALE, getDictionary, type Locale } from "@/shared/i18n";
 import { type ComponentDoc } from "@/entities/component";
 import { CopyButton } from "@/features/copy-snippet/ui/copy-button";
 import { ComponentPlayground } from "@/widgets/component-playground/ui/component-playground";
-import { PropsTable} from "@/widgets/props-table/ui/props-table";
+import { PropsTable } from "@/widgets/props-table/ui/props-table";
 import { Badge } from "@/registry/atoms/badge/badge";
 
 export interface ComponentDetailViewProps {
@@ -34,22 +34,6 @@ export function ComponentDetailView({
         <p className="text-base text-ink-secondary">{localizedDescription}</p>
       </header>
 
-      <section className="space-y-2">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          {dict.componentDetail.cliHeading}
-        </h2>
-        <div className="flex flex-col gap-3 rounded-surface border border-border-default bg-surface p-3 sm:flex-row sm:items-center sm:justify-between">
-          <code className="overflow-x-auto font-mono text-xs text-ink-primary">
-            {installCommand}
-          </code>
-          <CopyButton
-            value={installCommand}
-            label={dict.componentDetail.copyInstallLabel}
-            locale={locale}
-          />
-        </div>
-      </section>
-
       <section className="space-y-3">
         <h2 className="text-lg font-semibold text-ink-primary">
           {dict.componentDetail.previewHeading}
@@ -59,6 +43,22 @@ export function ComponentDetailView({
           controls={doc.controls}
           locale={locale}
         />
+      </section>
+      <section className="space-y-2">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          {dict.componentDetail.cliHeading}
+        </h3>
+
+        <div className="flex flex-col gap-3 rounded-surface border border-border-default bg-surface p-3 sm:flex-row sm:items-center sm:justify-between">
+          <code className="overflow-x-auto font-mono text-xs text-ink-secondary">
+            {installCommand}
+          </code>
+          <CopyButton
+            value={installCommand}
+            label={dict.componentDetail.copyInstallLabel}
+            locale={locale}
+          />
+        </div>
       </section>
 
       <section className="space-y-3">

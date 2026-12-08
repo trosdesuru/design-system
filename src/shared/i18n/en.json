@@ -41,7 +41,7 @@
     "title": "Build scalable design systems governed by semantic tokens.",
     "description": "designsystemcn is a modular React and Tailwind CSS v4 component registry engineered for multi-brand applications, WCAG 2.1 AA accessibility, and instant installation via shadcn CLI.",
     "primaryCta": "Explore components",
-    "secondaryCta": "Explore Design Tokens",
+    "secondaryCta": "Create Design Tokens",
     "quickInstallTitle": "Install the base theme via CLI",
     "quickInstallDescription": "Import the Light and Dark semantic color palette encapsulated in @layer base along with control geometry tokens into your project.",
     "copyCliLabel": "Copy CLI command",
